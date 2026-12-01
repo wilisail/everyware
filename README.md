@@ -1,6 +1,10 @@
 # Everyware
 
-Project notes for learning embedded software and industrial integration through a **fully virtual conveyor separator**.
+**Everyware explores how AI can become useful across connected equipment in factories, warehouses and shops.** The aim is to help people see what is happening, spot exceptions and coordinate useful actions across devices. We begin with a fully virtual conveyor separator to learn the control, communication and monitoring behind that vision. This workbench is a foundation for later camera-based inspection and AI-assisted operations, with defined controller behaviour, visible alarms and clear points for operator intervention.
+
+![A worker hesitates to report a blue circular item among red triangles on a conveyor.](assets/conveyor-quality-meme.jpg)
+
+*Make exceptions visible, and give people a clear next action.*
 
 **Status: planning and documentation only.** No controller implementation, QNX toolchain installation, QNX build or VM execution has been verified for this repository. The percentages in the plan are future targets.
 
@@ -28,10 +32,12 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | --- | --- | --- |
 | Conveyor services, Linux controller build, Modbus, MQTT and tests | GitHub Codespaces cloud Linux | Browser editor, prepared startup task and browser dashboard |
 | Conveyor animation and HMI display | Laptop browser | Click controls and observe results; browser rendering still uses some local memory |
-| Genuine QNX cross-compilation | Supported local Windows/Linux host with licensed QNX SDP | Prepared build action or short command; share its report |
-| QNX OS execution | Optional supported local VM, after a resource check | Replay recorded sensor events and capture the resulting controller output |
+| Genuine QNX cross-compilation | Prefer a supported, licensed cloud build host within the free allowance if verified; otherwise a small build on a supported local host | Prepared build action or short command; share its report |
+| QNX OS execution | Prefer an available supported, licensed cloud target within the free allowance if verified; optional local VM is a resource-checked fallback | Replay recorded sensor events and capture the resulting controller output |
 
-The base plan does not assume that QNX is installed in Codespaces. A Codespaces Linux terminal executes commands on the remote machine, rather than in the laptop's Windows/WSL environment.
+**Cloud execution is the first choice for Day 4 and all other suitable work.** A terminal is only an interface: a Codespaces terminal runs commands on the remote cloud machine, while a local terminal runs them on the laptop. A Codespace provides both a cloud development environment and a place to run our ordinary Linux services.
+
+A free, supported QNX cloud build/runtime route has not been verified. We will check host support, licence conditions, availability and quota before selecting one. QNX is not assumed to be installed in Codespaces, and a local VM is not the default. If cloud QNX validation is unavailable, prefer a small genuine local QNX build/report over a heavy local runtime.
 
 ## Cloud workspace and free usage
 
@@ -51,13 +57,15 @@ The assistant can work on authorized repository changes and ordinary tests in it
 
 ## Resource constraints
 
-Protect the existing laptop work by keeping simulation services in cloud Linux.
+**Cloud first; local execution only where needed and within checked capacity.** Protect the existing laptop work by keeping simulation services in cloud Linux. These are implementation constraints for the coming build, not controls already deployed.
 
-- Check local Windows version, RAM and free storage before installing QNX or attempting a VM.
-- Keep VM execution optional. Do not start or allocate a VM automatically.
+- Run the conveyor controller simulation, Modbus, MQTT and ordinary tests remotely; the browser displays the HMI and a lightweight animation.
+- Keep ML model loading, training and inference out of the laptop browser. This conveyor iteration uses predefined item labels, so it needs no model weights or GPU runtime.
+- Check the actual host requirements, local Windows version, available RAM and free storage before any required local QNX installation or execution.
+- Keep local VM execution an optional fallback. Do not start or allocate a VM automatically.
 - Select VM CPU/RAM limits only after confirming both host headroom and image requirements; do not assume that a desktop image works with a smaller allocation.
 - Start with a small C build and one build job. Avoid a full graphical QNX desktop or extra OS setup solely for the conveyor demonstration.
-- Keep the animation, polling, event history and logs bounded.
+- Keep the animation, item count, polling frequency, event history and logs bounded. A cloud backend does not remove the browser's own rendering and memory use.
 - If VM validation does not fit available resources or time, retain genuine QNX cross-compilation and working host build/report functionality, and label host-only tests accurately.
 
 No workflow can guarantee zero crashes. These choices reduce local resource pressure and isolate ordinary simulation failures from the laptop's development processes.
@@ -88,7 +96,7 @@ The [official rules](https://qnx.devpost.com/rules) allow host developer tools w
 - A public repository with an appropriate open-source licence and retained third-party notices.
 - Reproducible build/run instructions identifying the QNX version, toolchain and target.
 - Genuine QNX build output for the implemented controller and evidence that the host workbench functions.
-- QNX runtime/replay evidence if the optional VM succeeds.
+- QNX runtime/replay evidence if a supported cloud target or the optional local VM succeeds.
 - An English description and a publicly visible YouTube demonstration under three minutes.
 - Clear labels separating cloud Linux simulation, QNX cross-compilation and actual QNX execution.
 
