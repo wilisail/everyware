@@ -4,7 +4,7 @@
 
 Five three-hour build sessions on **7–11 December**, followed by up to three hours for final checks and submission on **12 December**: **18 hours planned maximum**. Dates use Asia/Jakarta (WIB).
 
-QNX licence/toolchain actions are included in this budget. Cloud execution is the first choice throughout the week. A supported, licensed and free QNX cloud route remains unverified; local compilation is the fallback, and local VM execution is optional after checking capacity. Downloads, licence processing or installation problems can still delay the schedule. This is an estimate, not a guarantee.
+QNX licence/toolchain actions are included in this budget. Cloud execution is the active choice throughout the week. A supported, licensed and free QNX cloud route remains unverified. The host-simulation adapter allows learning and interface work to continue while the QNX gate is blocked; local installation and VM work are not selected. Downloads, licence processing or installation problems can still delay the schedule. This is an estimate, not a guarantee.
 
 This reduces the previous 28-hour plan by using existing HMI/protocol tools, one simulated-device implementation, a small shared C controller and recorded-event replay. New upstream porting work, model training, hardware assembly and a full industrial PLC runtime are outside this iteration.
 
@@ -14,10 +14,10 @@ These percentages describe planned completion of the delivery, not current verif
 
 | Day | Assistant work | User work | Running result / target | Learning and later AI relevance |
 | --- | --- | --- | --- | --- |
-| Day 1 — 7 Dec, 3h | 90 min: repository/workspace configuration, starter C controller, QNX build/report scripts | 90 min: licence activation, check availability of a supported/licensed free cloud build route, otherwise use a supported local toolchain; first build/report | Browser workbench opens; genuine first QNX build. 15% | Host vs target, compiler vs runtime, and how an embedded executable is produced |
+| Day 1 — 7 Dec, 3h | 90 min: repository/workspace configuration, starter C controller, QNX build/report scripts | 90 min: licence activation and a supported/licensed free cloud build route if available; open the host preview and record the separate QNX build gate | Browser workbench opens; genuine first QNX build. 15% | Host vs target, compiler vs runtime, and how an embedded executable is produced |
 | Day 2 — 8 Dec, 3h | 135 min: controller states, timers/interlocks, conveyor animation and a short equivalent Structured Text example | 45 min: operate both item types, start/stop and change one timing value | Items reach correct bins; implemented controller builds for QNX. 35% | PLC-style sequencing separates AI classification from gate timing and actuation |
 | Day 3 — 9 Dec, 3h | 135 min: real Modbus TCP reads/writes and browser HMI integration | 45 min: inspect registers and trace sensor → controller → gate → bin count | Integrated HMI, controller and simulated device. 60% | Reading instruments/PLC values and connecting an AI application to industrial equipment |
-| Day 4 — 10 Dec, 3h | 120 min: cloud MQTT status/events and identical recorded-event replay for host/QNX | 60 min: observe pub/sub; use a verified free cloud QNX target if available, otherwise consider a capacity-checked local VM; run available validation and capture output | MQTT works; QNX runtime evidence if a supported target is available, otherwise verified QNX build-tool evidence. 80% | Distributed equipment reporting and repeatable native-controller validation |
+| Day 4 — 10 Dec, 3h | 120 min: cloud MQTT status/events and identical recorded-event replay for host/QNX | 60 min: observe pub/sub; use a verified free cloud QNX target if available, otherwise retain blocked QNX status and run the host replay; capture genuine output | MQTT works; QNX runtime evidence if a supported target is available, otherwise verified QNX build-tool evidence. 80% | Distributed equipment reporting and repeatable native-controller validation |
 | Day 5 — 11 Dec, 3h | 135 min: jam/reset and connection-loss checks, alarm history, reproduction instructions, evidence and video preparation | 45 min: reproduce demo, review explanation and record narration | Tested workbench and submission material ready. 95% | SCADA-style visibility, fault diagnosis and reproducible deployment |
 | Day 6 — 12 Dec, up to 3h | 60 min: final repository/video checks, submission text and corrections | 120 min: review, account-bound uploads and Devpost submission | Public evidence and submission confirmation. 100% | Packaging a tool another developer or user can evaluate |
 
@@ -30,18 +30,30 @@ The allocations are within each shared session budget; they do not imply unatten
 - QNX cloud support, licensing, access and free quota must be verified before relying on it. No free QNX cloud runtime is confirmed yet.
 - No ML model is loaded or inferred in the browser for this iteration. Keep animation, item count, polling and logs bounded to protect local browser memory.
 - The same small C control core is used by the host runner and the QNX-targeted replay runner.
-- The planned QNX runner processes recorded sensor events and produces controller decisions on an available QNX target, without requiring live cloud-to-local-VM networking.
+- The prepared controller runner reads recorded events and emits decisions. Host execution is tested; its QNX build/runtime still need real toolchain/target validation.
 - Modbus/MQTT working in cloud Linux does not establish that those protocol stacks execute inside QNX.
 - The initial item classification is supplied by the simulator. A future vision model can replace that input after appropriate validation.
 - A Structured Text/Ladder explanation provides familiarity with PLC concepts. This iteration does not claim to commission a physical PLC or certify industrial safety.
 
 ## Two checkpoints
 
-**Day 1: genuine QNX compilation.** First check for an already available, supported/licensed cloud build route within the free allowance. If none is verified promptly, use the small local compiler route rather than turn this learning week into a cloud provisioning project. Confirm the selected SDP supports the actual host OS. The published SDP 8.0.6 host list includes Windows 11, Ubuntu Desktop 22.04/24.04 and RHEL 9; WSL Ubuntu 26.04 should not be assumed supported. Produce an actual QNX executable/build log, then repeat for the implemented controller on Day 2.
+**Day 1: host preview plus separate QNX compilation gate.** The host C controller and browser preview are implemented. The licence/account email problem blocks QNX toolchain access. The QNX adapter reports this as blocked and exits nonzero. It does not generate a substitute success report. The original 15% milestone requires a genuine QNX build and therefore is not fully achieved by the host preview.
 
-**Day 4: cloud-first validation; optional local runtime, time-boxed.** Run ordinary simulation/replay tests in cloud Linux. Use a cloud QNX target only if support, licensing, access and the free allowance have been verified. If a local VM remains useful as a fallback, check available RAM, storage, image requirements and existing workloads before starting. Allow at most 45 minutes of additional runtime troubleshooting within the day's allocation. Skip heavy execution rather than risk the existing laptop/browser work. Choose a documented host/VM combination: the mkqnximage support table lists Windows with VirtualBox/VMware, and Ubuntu with QEMU. Do not assume Windows/QEMU support from that table.
+**Day 4: cloud target validation if available.** Continue ordinary simulation and replay tests in cloud Linux. Use a QNX cloud compiler/runtime only after support, licensing and the free allowance are verified. Local installation and local VM execution are not part of the selected workaround.
 
-A working QNX target should execute the controller replay and show actual output. A local VM is not required by this plan. If runtime remains blocked, prioritize a functioning host developer tool that genuinely builds QNX software and generates useful evidence. Describe its capabilities precisely. If genuine QNX functionality cannot be established, keep the learning result but do not label it submission-ready.
+A functioning host tool with meaningful QNX support may fit Developer Tooling, but a mock adapter or Linux-only conveyor is not sufficient evidence by itself. Genuine QNX build/integration evidence remains unresolved. Keep the learning demo useful and label the submission status accurately.
+
+## 7 December implementation checkpoint
+
+- Native C controller and a real Linux build/run adapter added.
+- Visible browser conveyor, counters, queue and fault controls added.
+- Ten control/simulation tests passed.
+- A live HTTP exercise sorted one plastic and one other item, verified jam/reset, and rejected an unknown command.
+- Browser JavaScript and workspace JSON parse successfully; full browser rendering/interaction review is pending in the user's Codespace.
+- Real Modbus/MQTT integration remains pending and is labelled as such in the UI.
+- QNX build attempt returns blocked because qcc is unavailable; no QNX runtime is claimed.
+
+See [adapter guide](adapter-guide.md) for commands and the evidence boundary.
 
 ## Final review
 
@@ -58,3 +70,4 @@ A working QNX target should execute the controller replay and show actual output
 - [ ] Devpost submission is confirmed.
 
 Our target is **12 December 2026**. The published competition deadline, checked on 1 December, is **15 December at 14:00 EST = 16 December at 02:00 WIB**. Recheck the [official rules](https://qnx.devpost.com/rules) before submitting.
+

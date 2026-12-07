@@ -1,0 +1,19 @@
+{
+  "name": "Everyware cloud learning workspace",
+  "postCreateCommand": "python3 tools/workbench.py build --target host",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Everyware conveyor preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.autoSave": "afterDelay"
+      }
+    }
+  }
+}
+

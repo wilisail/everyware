@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyware · Conveyor Workbench</title>
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#192a35;background:#f2f5f6;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header{background:#142c38;color:#fff;padding:25px max(24px,calc((100vw - 1160px)/2));display:flex;gap:18px;justify-content:space-between;align-items:center}
+.brand{font-size:25px;font-weight:750;letter-spacing:-1px}.sub{font-size:12px;color:#b7cbd6;margin-top:5px}.tag{font-size:12px;border:1px solid #496571;border-radius:30px;padding:8px 12px;white-space:nowrap}
+main{max-width:1208px;margin:25px auto;padding:0 24px}.intro{display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:26px;margin:0 0 8px;letter-spacing:-.7px}p{font-size:14px;color:#5a6e7b;line-height:1.6;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.panel{background:#fff;border:1px solid #dce4e7;border-radius:10px}.card{padding:15px 20px}.label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6a7e89}.value{font-size:27px;font-weight:700;margin-top:7px}.value.small{font-size:18px;padding-top:7px}.green{color:#197e5b}.blue{color:#2066a3}.red{color:#b33232}
+.panel{padding:20px;margin:16px 0}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;border-radius:6px;border:1px solid #cad6dd;background:#fff;padding:10px 15px;cursor:pointer;color:#233d4b}button:hover{background:#eef4f6}button:disabled{opacity:.5;cursor:wait}.primary{background:#156b51;border-color:#156b51;color:white}.primary:hover{background:#10513e}.danger{border-color:#e0b6b6;color:#a52c2c}.notice{min-height:22px;color:#a43131;font-size:13px;margin-top:12px}
+svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:inherit;font-size:13px;fill:#526775}.belt{fill:none;stroke:#d9e3e7;stroke-width:60;stroke-linejoin:round;stroke-linecap:round}.track{fill:none;stroke:#8d9fa9;stroke-width:1.5;stroke-dasharray:8 9}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lower .panel{margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{font-size:11px;border:1px solid #d4dfe4;padding:6px 9px;border-radius:5px;background:#f5f8f9}.events{list-style:none;padding:0;margin:12px 0 0;max-height:225px;overflow:auto}.events li{font-size:12px;padding:9px 0;border-bottom:1px solid #edf1f3;display:flex;gap:12px}.time{font-variant-numeric:tabular-nums;color:#758994;min-width:48px}h2{font-size:15px;margin:0}.help{font-size:12px;color:#647984;line-height:1.6;margin-top:12px}.state{display:flex;align-items:center;gap:8px}footer{padding:20px 0;font-size:12px;color:#7b8d97}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.tag{display:none}header{padding:20px 24px}h1{font-size:23px}.panel{padding:14px}main{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Everyware</div><div class="sub">Conveyor Workbench / Day 1 learning preview</div></div><span class="tag">Linux host simulation · native C controller</span></header>
+<main>
+<div class="intro"><div><h1>See the signal. Follow the decision.</h1><p>A virtual sorting line for learning states, timers, interlocks and developer tooling.</p></div></div>
+<div class="cards">
+<div class="card"><div class="label">Controller state</div><div class="value small" id="state">Connecting…</div></div>
+<div class="card"><div class="label">Plastic bin</div><div class="value green" id="plastic">0</div></div>
+<div class="card"><div class="label">Other bin</div><div class="value blue" id="other">0</div></div>
+<div class="card"><div class="label">Waiting items</div><div class="value" id="queued">0</div></div>
+</div>
+<section class="panel">
+<div class="row"><div class="controls">
+<button class="primary" data-cmd="start">Start belt</button><button data-cmd="stop">Stop belt</button><button data-cmd="reset">Reset fault</button>
+</div><div class="controls"><button data-cmd="add_plastic">+ Plastic bottle</button><button data-cmd="add_other">+ Other item</button></div></div>
+<svg viewBox="0 0 1000 390" role="img" aria-label="Animated conveyor with an inspection sensor, diverter and two bins">
+<defs><pattern id="rollers" width="30" height="50" patternUnits="userSpaceOnUse"><path d="M15 0v50" stroke="#b5c6ce" stroke-width="2"/></pattern></defs>
+<path class="belt" d="M90 205H710L850 90M710 205L850 320"/><path class="track" d="M90 205H710L850 90M710 205L850 320"/>
+<rect x="74" y="165" width="95" height="80" rx="8" fill="#213f4e"/><text x="85" y="150">Feed station</text>
+<line x1="648" y1="158" x2="648" y2="251" stroke="#d18a27" stroke-width="3" stroke-dasharray="4 5"/><rect x="638" y="145" width="20" height="14" rx="3" fill="#d18a27"/><text x="590" y="130">Virtual photoeye</text>
+<line id="gate" x1="703" y1="205" x2="752" y2="180" stroke="#394f5d" stroke-width="10" stroke-linecap="round"/>
+<rect x="850" y="42" width="115" height="90" rx="7" fill="#eaf2fb" stroke="#7aa3cd"/><text x="871" y="75">OTHER BIN</text><text id="otherSvg" x="897" y="104" style="font-size:23px;fill:#2066a3">0</text>
+<rect x="850" y="278" width="115" height="90" rx="7" fill="#e6f5ec" stroke="#79b89c"/><text x="865" y="312">PLASTIC BIN</text><text id="plasticSvg" x="897" y="342" style="font-size:23px;fill:#197e5b">0</text>
+<text id="gateText" x="686" y="260">Gate: other</text><g id="items"></g>
+</svg>
+<div class="row"><span class="help" id="sensor">Photoeye: clear</span><span class="help" id="connection">Simulated input link: healthy</span><span class="help" id="fault">No active fault</span></div>
+<div id="message" class="notice" role="status" aria-live="polite"></div>
+</section>
+<div class="lower">
+<section class="panel"><h2>Fault exercises</h2><p class="help">Queue an item and start the belt. A fault stops movement. Clear its cause, reset, then start again.</p>
+<div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Lose input link</button><button data-cmd="reconnect">Restore input link</button></div>
+<div class="chips"><span class="chip">QNX: not validated</span><span class="chip">Modbus: not connected</span><span class="chip">MQTT: not connected</span></div>
+<div class="help">This preview runs the C controller on Linux with software sensor inputs. Protocol connections and QNX verification are separate milestones.</div>
+</section>
+<section class="panel"><h2>Local simulation event log</h2><ul class="events" id="events"></ul></section>
+</div>
+<footer>No physical hardware or ML model. Simulation updates in cloud Linux; this page renders a bounded 2D display.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var busy=false, svgNS='http://www.w3.org/2000/svg';
+function text(id,value){document.getElementById(id).textContent=value;}
+function drawItem(item){
+ var container=document.getElementById('items');container.replaceChildren();
+ if(!item)return;
+ var x,y=205;
+ if(item.position<=70){x=90+(item.position/70)*620;}else{
+   var fraction=(item.position-70)/30;x=710+fraction*150;
+   y=205+fraction*(item.route==='plastic'?115:-115);
+ }
+ var group=document.createElementNS(svgNS,'g');group.setAttribute('transform','translate('+x+','+y+')');
+ var shape=document.createElementNS(svgNS,'rect');shape.setAttribute('x',-11);shape.setAttribute('y',-18);
+ shape.setAttribute('width',22);shape.setAttribute('height',36);shape.setAttribute('rx',item.kind===1?7:2);
+ shape.setAttribute('fill',item.kind===1?'#21a577':'#3c7eb8');shape.setAttribute('stroke','#fff');shape.setAttribute('stroke-width','2');
+ group.appendChild(shape);
+ if(item.kind===1){var neck=document.createElementNS(svgNS,'rect');neck.setAttribute('x',-5);neck.setAttribute('y',-25);neck.setAttribute('width',10);neck.setAttribute('height',9);neck.setAttribute('fill','#167b57');group.appendChild(neck);}
+ container.appendChild(group);
+}
+function render(data){
+ text('state',data.controller.state);document.getElementById('state').className='value small '+(data.controller.state==='FAULT'?'red':data.controller.state==='RUNNING'?'green':'');
+ text('plastic',data.plastic);text('other',data.other);text('queued',data.queued);
+ text('plasticSvg',data.plastic);text('otherSvg',data.other);
+ text('sensor','Photoeye: '+(data.item&&data.item.position>=65&&data.item.position<68?'item present':'clear'));
+ text('connection','Simulated input link: '+(data.link_ok?'healthy':'lost'));
+ text('fault',data.controller.fault?'Fault: '+data.controller.fault:'No active fault');
+ var isPlastic=data.controller.gate_plastic;
+ document.getElementById('gate').setAttribute('y2',isPlastic?230:180);
+ text('gateText','Gate: '+(isPlastic?'plastic':'other'));
+ drawItem(data.item);
+ var events=document.getElementById('events');events.replaceChildren();
+ data.events.forEach(function(event){var li=document.createElement('li'),t=document.createElement('span'),m=document.createElement('span');
+ t.className='time';t.textContent=event.time_s.toFixed(1)+'s';m.textContent=event.message;li.append(t,m);events.appendChild(li);});
+ if(data.error)text('message',data.error);
+}
+async function poll(){
+ if(busy)return;busy=true;
+ try{var response=await fetch('/api/state');if(!response.ok)throw new Error('Preview server unavailable');render(await response.json());}
+ catch(error){text('message','Connection paused. Check the Codespace is running.');}
+ finally{busy=false;}
+}
+document.querySelectorAll('[data-cmd]').forEach(function(button){button.addEventListener('click',async function(){
+ button.disabled=true;text('message','');
+ try{var response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:button.dataset.cmd})});
+ var result=await response.json();if(!response.ok)throw new Error(result.error||'Command failed');render(result);}
+ catch(error){text('message',error.message);}finally{button.disabled=false;}
+});});
+function schedule(){setTimeout(async function(){await poll();schedule();},document.hidden?1500:200);}
+poll();schedule();
+})();
+</script>
+</body></html>
+

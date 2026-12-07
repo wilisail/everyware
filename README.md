@@ -6,7 +6,30 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: planning and documentation only.** No controller implementation, QNX toolchain installation, QNX build or VM execution has been verified for this repository. The percentages in the plan are future targets.
+**Status: Day 1 host-simulation starter implemented.** The native C controller, lightweight browser preview and target build adapter are available. Ten controller/simulation tests and a live HTTP exercise passed in the development cloud environment. QNX compilation and runtime remain **blocked / not validated**. Modbus and MQTT are **not connected yet**.
+
+## Open the working preview in your Codespace
+
+Use the terminal inside your existing Everyware Codespace:
+
+```sh
+git pull --ff-only
+python3 tools/workbench.py serve
+```
+
+The startup action builds the C controller for cloud Linux and serves the preview. Open **Ports → 8000 → Open in Browser**. Keep the port private for your own learning session.
+
+1. Click **+ Plastic bottle** and **+ Other item**.
+2. Click **Start belt** and watch them reach their bins.
+3. Try **Simulate jam**: movement stops.
+4. Click **Clear jam**, then **Reset fault**, then **Start belt**.
+5. Try **Lose input link**, restore it, reset, and start again.
+
+This starter needs Python 3.10+ and a C compiler in the cloud workspace; it has no third-party Python/JavaScript dependencies or model downloads. The default Codespaces Linux image is the intended starting environment. A new Codespace can use the included configuration; an existing one can use the commands above without rebuilding its container.
+
+Use **Ctrl+C** to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
+
+See [adapter behaviour and verification](docs/adapter-guide.md).
 
 ## Current project: QNX Conveyor Workbench
 
@@ -28,16 +51,19 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 
 ## Where the work runs
 
-| Work | Location | User interaction |
+| Work | Location | Status |
 | --- | --- | --- |
-| Conveyor services, Linux controller build, Modbus, MQTT and tests | GitHub Codespaces cloud Linux | Browser editor, prepared startup task and browser dashboard |
-| Conveyor animation and HMI display | Laptop browser | Click controls and observe results; browser rendering still uses some local memory |
-| Genuine QNX cross-compilation | Prefer a supported, licensed cloud build host within the free allowance if verified; otherwise a small build on a supported local host | Prepared build action or short command; share its report |
-| QNX OS execution | Prefer an available supported, licensed cloud target within the free allowance if verified; optional local VM is a resource-checked fallback | Replay recorded sensor events and capture the resulting controller output |
+| Native C controller and virtual device model | Cloud Linux / Codespaces | Implemented and tested in the development cloud environment |
+| Browser HMI and SVG conveyor | Browser connected to the cloud preview | Implemented; manual review in the user's Codespace is next |
+| Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Adapter command prepared; compiler access blocked |
+| QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
+| Real Modbus TCP and MQTT connections | Cloud Linux | Planned; current badges correctly show not connected |
 
-**Cloud execution is the first choice for Day 4 and all other suitable work.** A terminal is only an interface: a Codespaces terminal runs commands on the remote cloud machine, while a local terminal runs them on the laptop. A Codespace provides both a cloud development environment and a place to run our ordinary Linux services.
+**Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
-A free, supported QNX cloud build/runtime route has not been verified. We will check host support, licence conditions, availability and quota before selecting one. QNX is not assumed to be installed in Codespaces, and a local VM is not the default. If cloud QNX validation is unavailable, prefer a small genuine local QNX build/report over a heavy local runtime.
+The host simulation and QNX build adapter share the same C source. The host path builds and runs real code; it does not emulate QNX, its scheduler or its native APIs. The QNX path invokes the real qcc compiler only when it is present. If it is absent or compilation fails, the command returns a failure/blocked report instead of substituting a Linux binary or inventing success.
+
+A free, supported and licensed QNX cloud build/runtime route is still unverified. A working simulation does not establish QNX submission eligibility.
 
 ## Cloud workspace and free usage
 
@@ -57,18 +83,17 @@ The assistant can work on authorized repository changes and ordinary tests in it
 
 ## Resource constraints
 
-**Cloud first; local execution only where needed and within checked capacity.** Protect the existing laptop work by keeping simulation services in cloud Linux. These are implementation constraints for the coming build, not controls already deployed.
+**Cloud development only for this iteration.** The starter runs the controller and device model remotely; the laptop renders a small browser page.
 
-- Run the conveyor controller simulation, Modbus, MQTT and ordinary tests remotely; the browser displays the HMI and a lightweight animation.
-- Keep ML model loading, training and inference out of the laptop browser. This conveyor iteration uses predefined item labels, so it needs no model weights or GPU runtime.
-- Check the actual host requirements, local Windows version, available RAM and free storage before any required local QNX installation or execution.
-- Keep local VM execution an optional fallback. Do not start or allocate a VM automatically.
-- Select VM CPU/RAM limits only after confirming both host headroom and image requirements; do not assume that a desktop image works with a smaller allocation.
-- Start with a small C build and one build job. Avoid a full graphical QNX desktop or extra OS setup solely for the conveyor demonstration.
-- Keep the animation, item count, polling frequency, event history and logs bounded. A cloud backend does not remove the browser's own rendering and memory use.
-- If VM validation does not fit available resources or time, retain genuine QNX cross-compilation and working host build/report functionality, and label host-only tests accurately.
+- No browser-based ML model loading, training or inference.
+- One active item and a queue of at most 12 items.
+- A maximum of 60 in-memory log entries.
+- Simulation ticks at 10 Hz; visible browser polling is about 5 Hz, reduced when the page is hidden.
+- No per-poll terminal logging, external font downloads or graphics frameworks.
+- One small C compile per explicit startup/build action.
+- No QNX SDK download, account login, VM boot or paid cloud provisioning is performed by the starter.
 
-No workflow can guarantee zero crashes. These choices reduce local resource pressure and isolate ordinary simulation failures from the laptop's development processes.
+These limits reduce resource pressure; they do not guarantee that every browser/environment is crash-free. Stop the Codespace between sessions.
 
 ## Reusable components
 
@@ -79,7 +104,7 @@ No workflow can guarantee zero crashes. These choices reduce local resource pres
 | node-red-contrib-modbus | https://github.com/BiancoRoyal/node-red-contrib-modbus | Modbus TCP clients/server and learning examples; BSD-3-Clause |
 | Mosquitto | https://github.com/eclipse-mosquitto/mosquitto | MQTT broker; retain applicable upstream notices |
 
-Use the included Modbus client/server examples to avoid maintaining a second simulated-device implementation. Using the open-source FlowFuse Dashboard component does not require purchasing FlowFuse's hosted service.
+These are planned integration components. The current Day 1 preview uses a small Python HTTP server and SVG while the C controller and adapter interface are established. It does not yet use Node-RED or connect the protocol packages. For the next integration stage, use the included Modbus client/server examples to avoid maintaining a second network-device implementation. Using the open-source FlowFuse Dashboard component does not require purchasing FlowFuse's hosted service.
 
 Our original work will be the controller, conveyor scenarios, integration, replay/testing workflow and QNX build/report functionality. An upstream contribution is not a separate requirement of the chosen Developer Tooling category.
 
@@ -96,7 +121,7 @@ The [official rules](https://qnx.devpost.com/rules) allow host developer tools w
 - A public repository with an appropriate open-source licence and retained third-party notices.
 - Reproducible build/run instructions identifying the QNX version, toolchain and target.
 - Genuine QNX build output for the implemented controller and evidence that the host workbench functions.
-- QNX runtime/replay evidence if a supported cloud target or the optional local VM succeeds.
+- QNX runtime/replay evidence if a supported cloud target becomes available.
 - An English description and a publicly visible YouTube demonstration under three minutes.
 - Clear labels separating cloud Linux simulation, QNX cross-compilation and actual QNX execution.
 
@@ -113,4 +138,5 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Planning checkpoint: **1 December 2026**, Asia/Jakarta.
+Latest implementation checkpoint: **7 December 2026**. The QNX gate remains blocked; the host preview is ready for the user's Codespace check.
+
