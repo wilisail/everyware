@@ -44,9 +44,26 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <div class="row"><span class="help" id="sensor">Photoeye: clear</span><span class="help" id="connection">Simulated input link: healthy</span><span class="help" id="fault">No active fault</span></div>
 <div id="message" class="notice" role="status" aria-live="polite"></div>
 </section>
+<section class="panel" aria-labelledby="plc-heading">
+<h2 id="plc-heading">PLC scan: inputs → logic → outputs</h2>
+<p class="help">Live values from the C controller. The model normally scans every 100 ms; operator commands also trigger a scan. Add-item buttons queue goods; the photoeye triggers the sorting decision.</p>
+<div class="chips">
+<span class="chip">Scan <b id="plcScan">—</b></span>
+<span class="chip">Photoeye <b id="plcEye">—</b></span>
+<span class="chip">Class input <b id="plcClass">—</b></span>
+<span class="chip">Belt output <b id="plcBelt">—</b></span>
+<span class="chip">Gate output <b id="plcGate">—</b></span>
+<span class="chip">Gate hold <b id="plcHold">—</b></span>
+<span class="chip">Gate remaining <b id="plcRemaining">—</b></span>
+<span class="chip">Eye elapsed while running <b id="plcElapsed">—</b></span>
+<span class="chip">Eye timeout <b id="plcTimeout">—</b></span>
+</div>
+<p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/plc-controller.md" target="_blank" rel="noopener">PLC exercise and timer settings</a> · <a href="https://github.com/wilisail/everyware/blob/main/plc/ConveyorControl.st" target="_blank" rel="noopener">Structured Text comparison</a>. The executed controller is C on cloud Linux; the ST file is a reading example.</p>
+</section>
 <div class="lower">
 <section class="panel"><h2>Fault exercises</h2><p class="help">Queue an item and start the belt. A fault stops movement. Clear its cause, reset, then start again.</p>
-<div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Lose input link</button><button data-cmd="reconnect">Restore input link</button></div>
+<div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Lose input link</button><button data-cmd="reconnect">Restore input link</button><button class="danger" data-cmd="hold_sensor">Hold photoeye</button><button data-cmd="release_sensor">Release photoeye</button></div>
+<p class="help">Hold photoeye forces a valid presence/class input for the exercise. After 3 seconds of running it trips SENSOR_STUCK. Release the eye, reset, then press Start. Reset cannot bypass a held eye.</p>
 <div class="chips"><span class="chip">QNX: not validated</span><span class="chip">Modbus: not connected</span><span class="chip">MQTT: not connected</span></div>
 <div class="help">This preview runs the C controller on Linux with software sensor inputs. Protocol connections and QNX verification are separate milestones.</div>
 </section>
@@ -54,7 +71,7 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </div>
 <section class="panel learning-note">
 <details><summary>Learning notes: what each piece adds</summary>
-<p class="help">These exercises run in cloud Linux and this browser. The C controller and HMI are working; Modbus and MQTT are planned integrations. PLC-style logic here is a C program, with a Structured Text reading example planned.</p>
+<p class="help">These exercises run in cloud Linux and this browser. The C controller and HMI are working; Modbus and MQTT are planned integrations. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
 <div class="learning-scroll"><table class="learning-table">
 <caption class="help">Roles in the conveyor and alternatives in a real factory</caption>
 <thead><tr><th scope="col">Piece</th><th scope="col">Conveyor impact</th><th scope="col">Without this piece</th></tr></thead>
@@ -96,7 +113,15 @@ function render(data){
  text('state',data.controller.state);document.getElementById('state').className='value small '+(data.controller.state==='FAULT'?'red':data.controller.state==='RUNNING'?'green':'');
  text('plastic',data.plastic);text('other',data.other);text('queued',data.queued);
  text('plasticSvg',data.plastic);text('otherSvg',data.other);
- text('sensor','Photoeye: '+(data.item&&data.item.position>=65&&data.item.position<68?'item present':'clear'));
+ var plc=data.controller, inputs=plc.inputs||{}, timers=plc.timers||{};
+ text('sensor','Photoeye: '+(inputs.photoeye?'item present':'clear')+(data.photoeye_forced?' (held for exercise)':''));
+ text('plcScan',plc.scan===undefined?'—':plc.scan);
+ text('plcEye',inputs.photoeye?'ON':'OFF');
+ text('plcClass',!inputs.photoeye?'none':inputs.item_kind===1?'1 / plastic':inputs.item_kind===2?'2 / other':'unknown');
+ text('plcBelt',plc.belt?'ON':'OFF');text('plcGate',plc.gate_plastic?'plastic':'other');
+ function ms(value){return value===undefined?'—':value+' ms';}
+ text('plcHold',ms(timers.gate_hold_ms));text('plcRemaining',ms(timers.gate_remaining_ms));
+ text('plcElapsed',ms(timers.sensor_elapsed_ms));text('plcTimeout',ms(timers.sensor_timeout_ms));
  text('connection','Simulated input link: '+(data.link_ok?'healthy':'lost'));
  text('fault',data.controller.fault?'Fault: '+data.controller.fault:'No active fault');
  var isPlastic=data.controller.gate_plastic;
@@ -125,4 +150,5 @@ poll();schedule();
 })();
 </script>
 </body></html>
+
 

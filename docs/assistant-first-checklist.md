@@ -6,7 +6,8 @@ Checkpoint: **9 December 2026 (WIB)**. This supplements the [daily plan](qnx-con
 
 - [x] The user has opened and operated the cloud browser preview; the supplied screenshot shows both bins receiving items.
 - [x] The shared C controller and cloud Linux simulation have been implemented.
-- [x] Ten controller/simulation tests and a live HTTP exercise passed at the 7 December implementation checkpoint. No new code test is claimed by this planning update.
+- [x] **Part 1 controller / PLC concepts complete, 9 December:** states, editable timers, interlocks, live scan values and an explanatory Structured Text file. [Exercise and evidence](plc-controller.md).
+- [x] **18 controller/simulation tests** and a live HTTP exercise passed at the 9 December implementation checkpoint.
 - [x] The user reports that the myQNX account is active.
 - [ ] QNX SDP 8 licence acceptance/deployment is confirmed.
 - [ ] Genuine QNX compilation succeeds.
@@ -21,9 +22,11 @@ The add-item buttons currently supply a known class label. The virtual photoeye 
 
 This replaces the original daily plan's percentage targets. Items remain open until their stated evidence exists. The table pairs related activities; it does not require doing your activity immediately after each assistant activity.
 
+**Current delivered milestone: 15/100.** The first assistant row is complete. The user's corresponding 15–20 minute exercise remains pending; the later user targets below still assume all assistant preparation is complete.
+
 | Part | What you will receive from the assistant | What you will do later | Assistant cumulative target | Your later cumulative target | Assistant work block | Your work block |
 | --- | --- | --- | --- | --- | --- | --- |
-| Controller / PLC concepts | States, timers, interlocks; short Structured Text equivalent | Change one timer; exercise stop, jam, clear/reset/start | 15% | 60% | 30–45 min | 15–20 min |
+| Controller / PLC concepts | **Complete:** states, timers, interlocks, live scan values; Structured Text reading comparison | Change one timer; exercise stop, jam, clear/reset/start | 15% | 60% | 30–45 min — delivered | 15–20 min |
 | Modbus TCP | Real client/server traffic; register map; visible I/O values | Read presence/class registers and trace the gate output | 23% | 65% | 90–120 min | 15–20 min |
 | MQTT | Broker, publisher, subscriber; status and event topics | Subscribe; see a sorted-item event; observe broker loss | 29% | 69% | 45–75 min | 10–15 min |
 | HMI / SCADA concepts | Sensor-to-decision display, counts, connection state, bounded alarms/history | Operate from the screen; diagnose one jam from its alarm | 36% | 74% | 45–60 min | 10–15 min |
@@ -36,9 +39,9 @@ This replaces the original daily plan's percentage targets. Items remain open un
 
 ### Remaining active time
 
-- Assistant preparation: **375–555 minutes = 6 h 15 min–9 h 15 min**.
+- Assistant preparation remaining after Part 1: **345–510 minutes = 5 h 45 min–8 h 30 min**.
 - Your guided work: **160–280 minutes = 2 h 40 min–4 h 40 min**.
-- Combined remaining active work: **8 h 55 min–13 h 55 min**.
+- Combined remaining active work: **8 h 25 min–13 h 10 min**.
 - These estimates exclude account processing, download waiting, an optional QNX cloud runtime investigation and extra troubleshooting. The QNX row is a planning allowance, not an installation-time guarantee.
 - At roughly three hours per session, allow **3–4 assistant preparation sessions**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
 - The QNX licence/status check can be done early in a short visit even if the rest of your hands-on work is deferred.
@@ -47,7 +50,7 @@ Use loopback/private cloud services for the protocol demonstration. Keep item qu
 
 [Learning notes: what PLC, Modbus, MQTT, HMI and SCADA do, and what changes without them](industrial-learning-notes.md).
 
-The PLC activity currently uses a C control core and a planned explanatory Structured Text example. A real PLC-language execution exercise would additionally require a PLC compiler/runtime; it is not established by importing a Python package. Modbus/MQTT working in Linux do not establish execution of those stacks on QNX.
+The PLC activity uses a tested C control core and an available [Structured Text reading comparison](../plc/ConveyorControl.st). A real PLC-language execution exercise would additionally require a PLC compiler/runtime; it is not established by this example or by importing a Python package. Modbus/MQTT working in Linux do not establish execution of those stacks on QNX.
 
 ## The user's later guided batch
 
@@ -70,3 +73,4 @@ Ordinary guided review/demo actions can be grouped together. Licence processing,
 - A complete Linux learning workbench can be prepared first. Submission readiness still requires meaningful, genuine QNX functionality and the organizer's eligibility decision.
 - Repository preparation does not require keeping the user's Codespace open. The assistant works during active sessions; it does not keep working unattended after a reply.
 - Preserve the 12 December submission target, subject to the remaining real QNX setup and verification gate.
+

@@ -8,7 +8,7 @@ These names describe different jobs, rather than four interchangeable imported f
 
 | Piece | What it is | What the exercise runs in the cloud |
 | --- | --- | --- |
-| PLC / control logic | A PLC is a programmable controller implemented on industrial hardware or a suitable software runtime. Its application repeatedly reads inputs, evaluates logic and updates outputs. | Our current native C program models states, timers and interlocks. A short Structured Text example is planned for reading/comparison. This is PLC-style control; a real PLC-language execution exercise needs an additional compiler/runtime. |
+| PLC / control logic | A PLC is a programmable controller implemented on industrial hardware or a suitable software runtime. Its application repeatedly reads inputs, evaluates logic and updates outputs. | The native C program models states, timers and interlocks. The [PLC exercise](plc-controller.md) includes live scan values, editable timing and a [Structured Text reading comparison](../plc/ConveyorControl.st). A real PLC-language execution exercise needs an additional compiler/runtime. |
 | Modbus TCP | A request/reply communications protocol for reading and writing device values such as coils and registers over TCP. | A reusable client library and a running software device/server exchange real messages. The protocol needs register mapping and integration with the controller, beyond an import statement. |
 | MQTT | A publish/subscribe messaging protocol with clients and a broker that routes messages by topic. | A broker process plus publisher/subscriber clients report status and events. A library import alone does not start a broker. |
 | HMI | The human-machine interface: controls and process values shown to an operator. | The existing browser screen connects to the cloud backend; it displays and sends commands to the running model. |
@@ -44,7 +44,7 @@ Movement is a constant-speed, one-active-item model and gate response is simplif
 
 ## Your small learning exercises
 
-- **PLC-style control:** change a timer; stop before the eye; cause a jam; clear the cause, reset and restart. Read the corresponding Structured Text example when added.
+- **PLC-style control:** follow the [Part 1 exercise](plc-controller.md): change a timer; stop before the eye; cause a jam or stuck eye; clear the cause, reset and restart. Compare the C and Structured Text examples.
 - **Modbus (after integration):** identify the presence register, read its changing value and inspect the gate command. Disconnect the input link and observe the intended fault behaviour.
 - **MQTT (after integration):** subscribe to the status/event topics, sort one item and inspect the received message. Distinguish telemetry loss from loss of the controller's input link.
 - **HMI / SCADA:** explain an observed alarm using the state and event history, then recover using the documented sequence.
@@ -57,3 +57,4 @@ Movement is a constant-speed, one-active-item model and gate response is simplif
 - [MQTT: protocol and broker terminology](https://mqtt.org/faq/)
 - [Siemens: HMI/SCADA visualisation and simulation](https://www.siemens.com/en-us/products/simatic-wincc/unified-engineering/)
 - [QNX: qcc compiler](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
+

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Keep the conveyor learning work moving while myQNX account/licence access is blocked. Both build paths use src/controller.c and src/runner.c.
+Keep the conveyor learning work moving while a genuine QNX SDK build remains unverified. The user reports an active myQNX account; that alone does not establish an installed/licensed compiler. Both build paths use src/controller.c and src/runner.c.
 
 | Path | Actual behaviour | Evidence boundary |
 | --- | --- | --- |
@@ -59,9 +59,13 @@ time_ms,start,stop,reset,jam,input_link_ok,item_present,item_kind
 
 Booleans are 0 or 1. Item kind is 1 for plastic, 2 for other, 0 for unknown. The runner emits one JSON decision per input line.
 
-The control core includes STOPPED/RUNNING/FAULT states, a 500 ms gate timer, a 3 s stuck-sensor timer, stop precedence, latched jam/link faults and separate reset/start actions. This is PLC-style learning logic, not a commissioned or safety-certified industrial PLC.
+The control core includes STOPPED/RUNNING/FAULT states, a configurable 500 ms gate timer, a configurable 3 s stuck-sensor timer, stop precedence, latched faults and cause-aware reset. Start is rising-edge triggered: a held Start cannot bypass stop/reset. Timer settings are in `src/controller.h`; restarting `serve` rebuilds them.
 
-## Current verification
+Each JSON response also includes `scan`, `start_rising`, `sensor_rising`, `inputs` and `timers`. These values feed the PLC scan panel. [Part 1 exercise and ST comparison](plc-controller.md).
+
+This is PLC-style learning logic, not a commissioned or safety-certified industrial PLC.
+
+## Initial verification — historical
 
 Verified on 7 December 2026 in the development cloud environment:
 
@@ -74,6 +78,14 @@ An automated browser-rendering check could not run because this execution enviro
 
 No QNX compilation or runtime has succeeded. No actual Modbus/MQTT connection exists yet. The preview explicitly displays these states.
 
+## Part 1 verification — 9 December 2026
+
+- Native C compilation with warnings treated as errors and **18 controller/simulation tests** passed.
+- The tests cover fresh Start after stop/reset, unresolved sensor faults, queue/photoeye independence and actual route changes after shortening the gate pulse.
+- Live HTTP startup, both bins, PLC values, held-eye timeout and clear/reset/separate-start recovery passed; an unknown command returned HTTP 400.
+- Browser JavaScript syntax passed. A new rendered-browser visual review and execution of the explanatory ST file are not claimed.
+- QNX compilation/runtime and Modbus/MQTT connectivity retain their separate unvalidated/unconnected statuses.
+
 ## Submission scope
 
 The mock path is useful for learning and developing interfaces. It does not by itself satisfy QNX hackathon evidence requirements. The Developer Tooling category allows host tools, but a meaningful, verifiable QNX connection is still needed.
@@ -81,4 +93,5 @@ The mock path is useful for learning and developing interfaces. It does not by i
 References:
 - [Official QNX hackathon rules](https://qnx.devpost.com/rules)
 - [QNX qcc documentation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
+
 

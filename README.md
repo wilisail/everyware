@@ -2,13 +2,13 @@
 
 [Workbench](#open-the-working-preview-in-your-codespace) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
-**Everyware explores how AI can become useful across connected equipment in factories, warehouses and shops.** The aim is to help people see what is happening, spot exceptions and coordinate useful actions across devices. We begin with a fully virtual conveyor separator to learn the control, communication and monitoring behind that vision. This workbench is a foundation for later camera-based inspection and AI-assisted operations, with defined controller behaviour, visible alarms and clear points for operator intervention.
+**Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
 
 ![A worker hesitates to report a blue circular item among red triangles on a conveyor.](assets/conveyor-quality-meme.jpg)
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Day 1 host-simulation starter implemented.** The native C controller, lightweight browser preview and target build adapter are available. Ten controller/simulation tests and a live HTTP exercise passed in the development cloud environment. QNX compilation and runtime remain **blocked / not validated**. Modbus and MQTT are **not connected yet**.
+**Status: Part 1 — controller / PLC concepts complete, 9 December 2026.** The native C controller, live PLC scan panel, editable timer settings, held-photoeye exercise and [Structured Text comparison](plc/ConveyorControl.st) are available. **18 controller/simulation tests** and a live HTTP exercise passed in the development cloud environment. The ST file is explanatory; the executed runtime is C on Linux. QNX compilation and runtime remain **blocked / not validated**. Modbus and MQTT are **not connected yet**.
 
 ## Open the working preview in your Codespace
 
@@ -26,6 +26,9 @@ The startup action builds the C controller for cloud Linux and serves the previe
 3. Try **Simulate jam**: movement stops.
 4. Click **Clear jam**, then **Reset fault**, then **Start belt**.
 5. Try **Lose input link**, restore it, reset, and start again.
+6. Inspect **PLC scan: inputs → logic → outputs**. Try **Hold photoeye**, then **Release photoeye → Reset fault → Start belt**.
+
+[Part 1 PLC exercise](docs/plc-controller.md): follow a decision, read the state transitions and change one timer in the Codespaces editor.
 
 This starter needs Python 3.10+ and a C compiler in the cloud workspace; it has no third-party Python/JavaScript dependencies or model downloads. The default Codespaces Linux image is the intended starting environment. A new Codespace can use the included configuration; an existing one can use the commands above without rebuilding its container.
 
@@ -42,8 +45,8 @@ Target category: **Developer Tooling & Host Tools** in the [QNX Global Hackathon
 - Animated plastic/non-plastic items, one belt, a diverter and two bins.
 - Start, stop and reset; item counts; one jam condition.
 - Defined states, timers and interlocks; stop on lost or stale inputs.
-- Actual Modbus TCP traffic between software components.
-- Actual MQTT publish/subscribe for status and events.
+- Planned: actual Modbus TCP traffic between software components.
+- Planned: actual MQTT publish/subscribe for status and events.
 - Browser HMI, alarms and a small event history.
 - A shared C control core, host simulation and genuine QNX build/report functionality.
 
@@ -144,5 +147,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **7 December 2026**. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Planning update: **9 December** — remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **9 December 2026** — the first controller/PLC-concepts preparation milestone is complete; see the [PLC guide](docs/plc-controller.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+
 

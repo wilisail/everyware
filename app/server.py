@@ -47,6 +47,8 @@ class Conveyor:
         self.now = 0
         self.jam = False
         self.link_ok = True
+        self.hold_sensor = False
+        self.held_kind = 2
         self.queue = deque(maxlen=12)
         self.item = None
         self.next_id = 1
@@ -58,8 +60,8 @@ class Conveyor:
     def log(self, message):
         self.events.appendleft({"time_s": round(self.now / 1000, 1), "message": message})
     def control(self, **flags):
-        sensor = bool(self.item and 65 <= self.item["position"] < 68)
-        kind = self.item["kind"] if sensor else 0
+        sensor = self.hold_sensor or bool(self.item and 65 <= self.item["position"] < 68)
+        kind = self.held_kind if self.hold_sensor else (self.item["kind"] if sensor else 0)
         old_state = self.output.get("state")
         self.output = self.controller.step(self.now, jam=self.jam, link_ok=self.link_ok,
                                            sensor=sensor, kind=kind, **flags)
@@ -83,6 +85,12 @@ class Conveyor:
                 else:
                     self.link_ok = command == "reconnect"
                 self.log(command)
+                self.control()
+            elif command in ("hold_sensor", "release_sensor"):
+                self.hold_sensor = command == "hold_sensor"
+                if self.hold_sensor:
+                    self.held_kind = self.item["kind"] if self.item else 2
+                self.log("Photoeye held for exercise" if self.hold_sensor else "Photoeye released")
                 self.control()
             else:
                 raise ValueError("Unknown command")
@@ -113,6 +121,7 @@ class Conveyor:
                     "modbus": "not connected", "mqtt": "not connected",
                     "controller": dict(self.output), "jam": self.jam,
                     "link_ok": self.link_ok, "queued": len(self.queue),
+                    "photoeye_forced": self.hold_sensor,
                     "item": dict(self.item) if self.item else None,
                     "plastic": self.plastic, "other": self.other,
                     "events": list(self.events), "error": self.last_error}
@@ -187,4 +196,5 @@ def serve(binary, port):
         worker.join(timeout=3)
         server.server_close()
         model.close()
+
 
