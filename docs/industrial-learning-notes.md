@@ -1,0 +1,59 @@
+# Everyware: Garbage Collector — industrial learning notes
+
+## What runs in Codespaces?
+
+The learning workbench runs on cloud Linux. The browser is the operator screen; its terminal also executes on that cloud machine. The existing C controller and software conveyor are running components. Modbus and MQTT integrations remain planned until implemented and checked.
+
+These names describe different jobs, rather than four interchangeable imported functions:
+
+| Piece | What it is | What the exercise runs in the cloud |
+| --- | --- | --- |
+| PLC / control logic | A PLC is a programmable controller implemented on industrial hardware or a suitable software runtime. Its application repeatedly reads inputs, evaluates logic and updates outputs. | Our current native C program models states, timers and interlocks. A short Structured Text example is planned for reading/comparison. This is PLC-style control; a real PLC-language execution exercise needs an additional compiler/runtime. |
+| Modbus TCP | A request/reply communications protocol for reading and writing device values such as coils and registers over TCP. | A reusable client library and a running software device/server exchange real messages. The protocol needs register mapping and integration with the controller, beyond an import statement. |
+| MQTT | A publish/subscribe messaging protocol with clients and a broker that routes messages by topic. | A broker process plus publisher/subscriber clients report status and events. A library import alone does not start a broker. |
+| HMI | The human-machine interface: controls and process values shown to an operator. | The existing browser screen connects to the cloud backend; it displays and sends commands to the running model. |
+| SCADA | Supervisory control and data acquisition across equipment, typically combining monitoring, alarms, history and supervisory commands. | The workbench provides a small introductory subset: state, counts, alarms and bounded in-memory history. It is not a complete industrial SCADA deployment or durable historian. |
+| QNX | A target operating system and development toolchain. | Prepared scripts can invoke real qcc after licensed SDK setup. A Linux Codespace is not itself the QNX operating system. Target OS execution is separate from cross-compilation. |
+
+The user exercises for control logic, Modbus, MQTT, HMI and replay can all be performed in the Codespace and its browser preview. No physical PLC or laptop installation is needed for that scope. QNX SDK installation still depends on host compatibility and the user's private licence setup. A supported, licensed free cloud QNX OS target is not established.
+
+## Impact on the conveyor, and what changes without each piece
+
+The following applications and omission cases describe our planned architecture and real-factory analogies. They do not claim those protocol integrations are already implemented or that every factory uses these particular technologies.
+
+| Piece | Conveyor example | Without it in our exercise | Real factory implication or alternative | Useful later AI connection |
+| --- | --- | --- | --- | --- |
+| Control logic / PLC role | An item reaches the photoeye; apply the class input, time the gate, stop on a jam and require clear/reset/start. | No automatic sorting or interlock decisions unless another controller supplies them. | A PLC, embedded controller, industrial PC, relays or another appropriate control system supplies the sequence. Removing a specific PLC brand does not remove the need for control. | An AI classifier can propose a category while defined control logic performs timed actuation and fault handling. |
+| Modbus TCP | Read item presence/class and write belt/gate commands through an explicit register map. | The existing direct Python/C interface can still operate the simulated line; the industrial-style device link is absent. | Another supported protocol or direct wiring can provide the link. Device register addresses, types and meanings must agree. Modbus is an interoperability choice, not a universal requirement. | An AI application or gateway can exchange bounded measurements/decisions with compatible equipment instead of controlling its private internal code. |
+| MQTT | Publish sorted-item counts, running state and jam events to subscribers. | The local sorting loop can still operate; other subscribers lose this event feed. | A warehouse dashboard, maintenance service or other equipment needs another messaging/data path. MQTT does not replace the controller's timing/interlock loop. | Multiple monitoring or AI services can consume the same events without being embedded in the controller. |
+| HMI | Start/stop, show the photoeye and commanded gate, inspect counts and explain a jam. | The controller can still run, but the operator needs buttons, indicators, a terminal or another screen to inspect/control it. | Operators lose this particular interface, not necessarily machine function; a different panel or controls can replace it. | People can inspect AI classifications, acknowledge exceptions and intervene. |
+| SCADA-style supervision | Keep an alarm/event history and compare operating state and counts. | The single line may still sort, but there is less supervision and historical context. | Multi-line troubleshooting, downtime tracking and remote supervision need other tools. This demo's short in-memory log is not production record keeping. | Later analytics can identify repeated jams, changing reject rates or maintenance needs from appropriately collected data. |
+
+An industrial machine's time-sensitive control commonly runs near the equipment. Cloud reporting can support it. This cloud-only project virtualizes both the equipment and controller for learning; it does not demonstrate controlling a physical factory through the public internet.
+
+## Trace one item
+
+1. **Create:** the Plastic/Other button places an item in the software queue and supplies its known category.
+2. **Detect:** the photoeye input becomes present only when the moving item reaches the model's sensing zone.
+3. **Decide:** the actual C controller evaluates inputs, states and timers and commands the gate.
+4. **Act:** the software device routes by the commanded gate position; the reached destination increments its bin count.
+5. **Communicate (planned):** Modbus carries configured input/output values; MQTT distributes status/events to subscribers.
+6. **Observe:** the HMI shows the running state and bounded logs. Future AI classification can replace the preset class input; it is not currently recognising plastic from pictures.
+
+Movement is a constant-speed, one-active-item model and gate response is simplified. There is no actuator-position feedback or validated mechanical physics. Hardware, physical wiring and commissioning remain outside this submission scope.
+
+## Your small learning exercises
+
+- **PLC-style control:** change a timer; stop before the eye; cause a jam; clear the cause, reset and restart. Read the corresponding Structured Text example when added.
+- **Modbus (after integration):** identify the presence register, read its changing value and inspect the gate command. Disconnect the input link and observe the intended fault behaviour.
+- **MQTT (after integration):** subscribe to the status/event topics, sort one item and inspect the received message. Distinguish telemetry loss from loss of the controller's input link.
+- **HMI / SCADA:** explain an observed alarm using the state and event history, then recover using the documented sequence.
+- **QNX (after SDK setup):** build the same C source with real qcc and inspect the resulting build report. Do not infer target OS execution from compilation alone.
+
+## Primary references
+
+- [Arduino: Opta PLC languages, I/O, cyclic tasks and connectivity](https://support.arduino.cc/hc/en-us/articles/13870453088924-FAQ-Arduino-Opta)
+- [Modbus Organization: introduction to Modbus and register mapping](https://www.modbus.org/introduction-to-modbus)
+- [MQTT: protocol and broker terminology](https://mqtt.org/faq/)
+- [Siemens: HMI/SCADA visualisation and simulation](https://www.siemens.com/en-us/products/simatic-wincc/unified-engineering/)
+- [QNX: qcc compiler](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)

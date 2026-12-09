@@ -1,16 +1,22 @@
-# QNX Conveyor Workbench: 7–12 December 2026
+# Everyware: Garbage Collector — QNX work plan, 7–12 December 2026
 
 ## Budget and scope
 
-Five three-hour build sessions on **7–11 December**, followed by up to three hours for final checks and submission on **12 December**: **18 hours planned maximum**. Dates use Asia/Jakarta (WIB).
+Original budget: five three-hour build sessions on **7–11 December**, followed by up to three hours for final checks and submission on **12 December**: **18 hours planned maximum**. Dates use Asia/Jakarta (WIB).
 
 QNX licence/toolchain actions are included in this budget. Cloud execution is the active choice throughout the week. A supported, licensed and free QNX cloud route remains unverified. The host-simulation adapter allows learning and interface work to continue while the QNX gate is blocked; local installation and VM work are not selected. Downloads, licence processing or installation problems can still delay the schedule. This is an estimate, not a guarantee.
 
 This reduces the previous 28-hour plan by using existing HMI/protocol tools, one simulated-device implementation, a small shared C controller and recorded-event replay. New upstream porting work, model training, hardware assembly and a full industrial PLC runtime are outside this iteration.
 
-## Daily milestones
+## Revised assistant-first work order — 9 December
 
-These percentages describe planned completion of the delivery, not current verified progress.
+The [assistant-first checklist](assistant-first-checklist.md) now contains the active sequence, paired user exercises, cumulative targets and remaining time ranges: 6 h 15 min–9 h 15 min assistant preparation plus 2 h 40 min–4 h 40 min user work, excluding account/download waiting and extra troubleshooting. Use approximately three-hour sessions. This estimate can use the remaining buffer and is not a new 18-hour cap.
+
+The assistant's prepared deliverables reach a planned 55%; the later user review, real QNX verification and submission move the same delivery scale from 55% to 100%. These are milestone weights, not measured completion. The dated milestones below are the original reference schedule; their percentages are superseded by the assistant-first checklist.
+
+## Original daily milestones (reference)
+
+These original percentages described planned delivery checkpoints, not verified progress.
 
 | Day | Assistant work | User work | Running result / target | Learning and later AI relevance |
 | --- | --- | --- | --- | --- |

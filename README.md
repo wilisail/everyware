@@ -1,4 +1,4 @@
-# Everyware
+# Everyware: Garbage Collector
 
 **Everyware explores how AI can become useful across connected equipment in factories, warehouses and shops.** The aim is to help people see what is happening, spot exceptions and coordinate useful actions across devices. We begin with a fully virtual conveyor separator to learn the control, communication and monitoring behind that vision. This workbench is a foundation for later camera-based inspection and AI-assisted operations, with defined controller behaviour, visible alarms and clear points for operator intervention.
 
@@ -31,11 +31,11 @@ Use **Ctrl+C** to stop the preview application. At the end of a session, also us
 
 See [adapter behaviour and verification](docs/adapter-guide.md).
 
-## Current project: QNX Conveyor Workbench
+## Current project: Everyware: Garbage Collector
 
 Target category: **Developer Tooling & Host Tools** in the [QNX Global Hackathon](https://qnx.devpost.com/).
 
-Build a workbench that helps a developer build and test a QNX-targeted controller before physical equipment is available:
+**Everyware: Garbage Collector** is a virtual waste-sorting conveyor and QNX-targeted developer workbench. It helps a developer build and test a controller before physical equipment is available:
 
 - Animated plastic/non-plastic items, one belt, a diverter and two bins.
 - Start, stop and reset; item counts; one jam condition.
@@ -49,7 +49,9 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 
 [Read the 7–12 December work plan](docs/qnx-conveyor-plan.md).
 
-[Assistant-first checklist and the later user batch](docs/assistant-first-checklist.md): prepare the cloud implementation first, then group the licence, Codespace, QNX build and review actions.
+[Assistant-first checklist and the later user batch](docs/assistant-first-checklist.md): paired tasks, separate assistant/user work blocks, and cumulative delivery targets.
+
+[Industrial learning notes](docs/industrial-learning-notes.md): what PLC, Modbus, MQTT, HMI and SCADA contribute to the conveyor, what can replace them, and how the exercises run in Codespaces.
 
 ## Where the work runs
 
