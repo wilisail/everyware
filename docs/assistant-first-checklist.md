@@ -40,7 +40,7 @@ This replaces the original daily plan's percentage targets. Items remain open un
 - Your guided work: **160–280 minutes = 2 h 40 min–4 h 40 min**.
 - Combined remaining active work: **8 h 55 min–13 h 55 min**.
 - These estimates exclude account processing, download waiting, an optional QNX cloud runtime investigation and extra troubleshooting. The QNX row is a planning allowance, not an installation-time guarantee.
-- At roughly three hours per session, allow **2–3 assistant preparation sessions**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
+- At roughly three hours per session, allow **3–4 assistant preparation sessions**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
 - The QNX licence/status check can be done early in a short visit even if the rest of your hands-on work is deferred.
 
 Use loopback/private cloud services for the protocol demonstration. Keep item queues, logs and polling bounded. No model training, physical hardware, local VM, Windows/WSL installation or paid deployment is part of this batch.
