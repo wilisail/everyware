@@ -37,7 +37,7 @@ The allocations are within each shared session budget; they do not imply unatten
 
 ## Two checkpoints
 
-**Day 1: host preview plus separate QNX compilation gate.** The host C controller and browser preview are implemented. The licence/account email problem blocks QNX toolchain access. The QNX adapter reports this as blocked and exits nonzero. It does not generate a substitute success report. The original 15% milestone requires a genuine QNX build and therefore is not fully achieved by the host preview.
+**Day 1: host preview plus separate QNX compilation gate.** The host C controller and browser preview are implemented. The account was activated on 8 December; SDP licence acceptance/deployment and compiler access remain unconfirmed. The QNX adapter reports this as blocked and exits nonzero. It does not generate a substitute success report. The original 15% milestone requires a genuine QNX build and therefore is not fully achieved by the host preview.
 
 **Day 4: cloud target validation if available.** Continue ordinary simulation and replay tests in cloud Linux. Use a QNX cloud compiler/runtime only after support, licensing and the free allowance are verified. Local installation and local VM execution are not part of the selected workaround.
 
@@ -54,6 +54,10 @@ A functioning host tool with meaningful QNX support may fit Developer Tooling, b
 - QNX build attempt returns blocked because qcc is unavailable; no QNX runtime is claimed.
 
 See [adapter guide](adapter-guide.md) for commands and the evidence boundary.
+
+## 9 December batching update
+
+The user has opened and operated the cloud preview, and the myQNX account is active. Prepare the independent cloud implementation first and group account-bound setup, QNX build and operator review later. See the [assistant-first checklist](assistant-first-checklist.md) for current checked items and the exact work split. Modbus, MQTT and genuine QNX build/runtime remain pending; this planning update does not mark them implemented.
 
 ## Final review
 
