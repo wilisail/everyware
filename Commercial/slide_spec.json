@@ -1,0 +1,1030 @@
+[
+  {
+    "kind": "cover",
+    "title": "Everyware Commercial",
+    "subtitle": "Manufacturing costs and investment\nFY2024–FY2025",
+    "caption": "18 listed manufacturers · 6 countries · finished products",
+    "bottom": "Evidence for pilot selection and industrial competitiveness discussions\nPrepared 9 December 2026",
+    "notes": "Purpose: assess the cost and investment thesis without forcing country conclusions. 18 purposively selected issuers and 36 full-year observations; not representative national statistics. Full source trail: https://github.com/wilisail/everyware/tree/main/Commercial/SOURCES.md"
+  },
+  {
+    "kind": "table",
+    "title": "Sell the operating result, then fit the technology",
+    "subtitle": "Commercial interpretation of Colossus’s “Sarah’s Wager”",
+    "headers": [
+      "Budget",
+      "Customer result",
+      "Evidence to earn the sale"
+    ],
+    "widths": [
+      190,
+      440,
+      538
+    ],
+    "values": [
+      [
+        "Production costs",
+        "Fewer mis-sorts, rework and unplanned stops",
+        "Baseline defects, output, downtime and safe hand-offs"
+      ],
+      [
+        "Selling / admin",
+        "Faster exception follow-up and usable records",
+        "Time per task, error rates and operator adoption"
+      ],
+      [
+        "Capital spending",
+        "Validate controls before a larger retrofit",
+        "Installed cost, bottleneck and commissioning plan"
+      ]
+    ],
+    "note": "OpEx and CapEx describe a spending base. They are not a forecast of AI revenue or automatically recoverable savings.",
+    "source": "Colossus, “Sarah’s Wager”, Dom Cooke, July 2026; Everyware commercial interpretation",
+    "notes": "Article: https://colossus.com/article/sarah-guo-conviction/\nThe article reports Mike Vernal reflecting on Huang’s addressable-market framing and Guo on deployment/people/sales. These applications are our interpretation, not claims that the article measured factory savings."
+  },
+  {
+    "kind": "table",
+    "title": "The first benchmark challenges the starting hypothesis",
+    "subtitle": "Food / beverage groups · two issuers per country · revenue-weighted",
+    "headers": [
+      "Hypothesis",
+      "2025 evidence",
+      "Conclusion for the pitch"
+    ],
+    "widths": [
+      340,
+      360,
+      468
+    ],
+    "values": [
+      [
+        "Indonesia has higher OpEx / sales",
+        "SG&A: ID 13.6%; MY 18.1%; VN 14.6%",
+        "Not supported in the food sample"
+      ],
+      [
+        "Malaysia and Vietnam invest more",
+        "Cash CapEx: ID 4.2%; MY 6.9%; VN 3.5%",
+        "Malaysia above ID; Vietnam below ID"
+      ],
+      [
+        "Headquarters reveal plant investment",
+        "Malaysian V.S. expands in the Philippines",
+        "Need plant-location data to infer geography"
+      ]
+    ],
+    "note": "Use the results to find specific accounts and bottlenecks. These are company-group comparisons, not country productivity rankings.",
+    "source": "Calculations from FY2025 annual filings; FY2024 comparatives also supplied",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nIndofood CBP: https://www.indofoodcbp.com/uploads/statement/ICBP_billingual_31_dec_25_released.pdf\nFinancial statements pp.4,7; note 26 (selling/distribution and G&A)\nScope: Consumer-products subsidiary, excluding the parent Indofood group plantation/agribusiness segment. Consolidated international operations. CapEx cash line includes fixed-asset advances.\n\nNestlé Malaysia: https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf\nCorporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)\nScope: Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.\n\nFraser & Neave Holdings: https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf\nAnnual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226\nScope: Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.\n\nVinamilk: https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-03/2026-03-23/VNM/20260319--VNM--Annual-Report-2025.pdf\nCompany-authored Annual Report 2025, printed pp.216–219 (PDF pp.109–110), IFRS statements\nScope: IFRS comparative statements from the 2025 annual report. Do not substitute VAS figures from a different report. Combined cash CapEx includes PPE, intangible and biological assets, including dairy cattle. Report hosted by FiinGroup.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\n\nV.S. Industry: https://www.insage.com.my/BursaNews/Attachment/202511/20251128/VS-AN20251128A1-2.pdf\nAnnual Report 2025 Part 2, printed pp.162,170 (PDF pp.56,64); note 7, PDF p.79, printed p.185\nScope: P&L continuing operations. Cash CapEx follows group cash-flow line; FY2024 included discontinued operations without a separate cash-capex split. FY ends July; USD displays use calendar-year average FX proxy. FY2025 includes new Philippines production capacity, so Malaysia domicile does not locate all investment.\nCountry ratios are sum(cost)/sum(sales), not a simple mean."
+  },
+  {
+    "kind": "table",
+    "title": "Compare the same cost buckets before comparing countries",
+    "subtitle": "Reported functional costs; no invented payroll or office split",
+    "headers": [
+      "Measure",
+      "Definition",
+      "Boundary"
+    ],
+    "widths": [
+      245,
+      480,
+      443
+    ],
+    "values": [
+      [
+        "Sales cost / COGS",
+        "Materials, product cost and embedded factory costs",
+        "Separate from selling expenses"
+      ],
+      [
+        "SG&A / OpEx proxy",
+        "Selling + marketing + administration",
+        "COGS is also operating cost in the broader sense"
+      ],
+      [
+        "Cash CapEx",
+        "Cash PPE + explicit advances / intangibles",
+        "Not acquisitions; not only new plants"
+      ],
+      [
+        "Expense detail",
+        "Advertising, staff or rent disclosures by nature",
+        "Already in COGS / SG&A; do not add again"
+      ]
+    ],
+    "note": "Core: 12 food/beverage firms across 6 countries. Separate contrasts: 2 tyres, 2 electronics/EMS, 2 textiles/garments. No pooled country score.",
+    "source": "Everyware methodology; 18 issuer filings, FY2025 with FY2024 comparatives",
+    "notes": "# Methodology and comparability\n\nPrepared 9 December 2026. This is a purposive benchmark of **18 listed manufacturers, 36 issuer-years**, using FY2025 annual reports/audited financial statements and the FY2024 comparatives presented in those documents. These are reported figures, not consensus forecasts. The study does not establish national manufacturing cost averages or causal effects of country location.\n\n## Sample and exclusions\n\nThe six-country core contains **two finished food/beverage manufacturers per country**. Three separate two-company contrasts cover tyres, electronics/EMS and textiles/garments. These contrasts are not pooled into country scores. Mining, plantation groups, primary petrochemicals and other upstream commodity processors are excluded as the principal business. Packaged food manufacturers remain included even when they use agricultural/fish/commodity inputs. Finished tyre groups can have captive upstream support activities; these are flagged in issuer notes. This is not a comprehensive list of listed manufacturers.\n\nCountries refer to **issuer domicile**, not factory location or customer location. Consolidated results can include overseas factories, distribution, retail, acquisitions and minority interests. Group rather than standalone-parent statements are used. A Malaysian issuer's investment in a Philippine factory cannot be labelled investment in Malaysia. Revenue weighting can be dominated by the larger issuer; both individual company results are supplied.\n\n## Cost definitions\n\n| Metric | Included / meaning | What it does not establish |\n| --- | --- | --- |\n| Revenue | Net sales / operating revenue; excludes finance, dividends and other non-sales income when separable | Domestic manufacturing output |\n| Cost of sales / COGS | Reported functional production/product cost, including materials and embedded factory labour/overhead/depreciation where classified here | Cash costs only, or all variable costs |\n| Selling / distribution | Selling, distribution and marketing functional expenses when separately presented; F&N distribution + marketing are summed | Total marketing if only advertising is disclosed |\n| Administration / G&A | Reported administration; broad proxy for non-production overhead | Office rent/utilities alone |\n| SG&A / OpEx proxy | Selling/distribution/marketing + G&A, or the nearest separately reported SM&A / operating-expense line | All OpEx in the broad sense used in the article; see COGS + SG&A below |\n| COGS + SG&A | Broader production-plus-overhead cost proxy; ratios supplied in CSV | A fully adjusted operating-cost measure or cash expense measure |\n| Cash CapEx | Gross cash PPE purchases plus explicitly reported related advances and intangibles; excludes acquisitions, financial investments and sale proceeds | Only new plants, announced project value, installed capacity or productivity |\n\nStandalone interest, taxes, acquisition spend, separately reported impairment/restructuring and standalone amortisation lines are not added to SG&A. **Items embedded within a reported expense subtotal have not been uniformly removed.** This is a consistent line-item extraction, not a normalised-earnings exercise. Capital spending is an investing cash outflow and must not be added to income-statement expenses to calculate a margin.\n\nVinamilk's combined investing line also includes **biological assets**. Masan Consumer and Thanh Cong disclose fixed-assets/other-long-term-assets purchase lines, broader than PPE-only. F&N's dairy-farm investment affects the manufacturing interpretation. V.S.'s FY2024 cash CapEx group perimeter differs from continuing-operations P&L. Nestlé's separately reported leasehold-land payment is excluded. IFRS right-of-use asset additions and lease-principal payments are excluded. These boundaries are visible in the company notes; exact cash line-item standardisation is not possible from every summary statement.\n\n## Marketing, salaries and office overhead\n\nThese are **non-additive disclosures by nature**, already inside COGS and/or SG&A. Production payroll often sits in COGS. Some firms disclose total employee benefits; others selling + administration or G&A only. Advertising may be only one part of marketing; trade promotion can be booked as an expense or deducted from sales. A G&A rent line is not all office overhead. Missing separate marketing/payroll/office numbers are **NR, not zero**. We do not estimate salary/office splits using arbitrary percentages. Expense detail scopes are preserved in every CSV row and table.\n\n## Calculation and units\n\n`metric % revenue = original-currency metric / original-currency revenue × 100`.\n\n`food-country ratio = sum(metric for the two issuers) / sum(revenue for the same two issuers) × 100`.\n\n`USD millions = reported amount × reported_unit_scale / annual-average LCU-per-USD / 1,000,000`.\n\nIDR amounts are **not converted**: summary tables use Rp trillions and CSVs preserve full rupiah. Other currencies, including PHP/VND/MYR/THB, display USD millions. All original-currency inputs are retained for audit. Display rounding can cause small apparent summation differences. Ratios are calculated before rounding and are unaffected by USD conversion.\n\n| Local currency per USD | 2024 average | 2025 average | Source / caveat |\n| --- | ---: | ---: | --- |\n| MYR | 4.5764 | 4.2844 | DOSM, Average exchange rates 2015–2025 |\n| THB | 35.267 | 32.870 | IRS yearly average exchange rates |\n| PHP | 57.2907 | 57.5051 | BSP annual average, Table 12 |\n| VND | 24,170.4 | 24,976.91 | Vietnam NSO annual-average central rate; not a company transaction rate |\n| USD | 1 | 1 | No translation |\n| IDR | Not used | Not used | Retain original rupiah |\n\nF&N closes 30 September; V.S. closes 31 July. Calendar-year FX averages are an explicit **display proxy** for these non-calendar FYs. USD movements therefore combine underlying local-currency changes and FX. VND central-rate translations are estimates, not the companies' realised conversion rates. Ratios remain the preferred cross-company comparison. FX sources and direct report URLs are in [SOURCES.md](SOURCES.md).\n\n## Limits for an industrial-competitiveness pitch\n\nHigher SG&A does not prove waste: it can reflect brands, channels, R&D, product mix and accounting classification. Lower SG&A does not prove better factory productivity. Higher CapEx/sales can reflect a one-off expansion or lower revenue, and says nothing by itself about returns on capital. US food COGS in 2025 is affected by cocoa/derivative/LIFO effects. Vinamilk uses IFRS figures here, while Masan Consumer and Thanh Cong use VAS. Netting/classification differences remain after using the same formulas.\n\nFor a stronger country claim, expand to a matched sector panel, plant-location CapEx, physical output per worker/hour, energy/logistics costs, capacity utilisation and multi-year returns. This first comparison supports account selection and pilot sizing, not a conclusion that one country's industry is inherently uncompetitive.\n\n## Reproduce\n\nRun `python3 Commercial/analyze.py` from the repository root, or run `python3 analyze.py` inside this directory. The script uses only Python's standard library, reads `raw_data.json`, writes CSV/JSON/Markdown comparisons and checks issuer counts, coverage and subtotal arithmetic. It does not download reports or use paid APIs. `build_deliverables.py` regenerates the narrative and slide-data specification after the analysis. Source inputs were manually extracted and checked against issuer reports; arithmetic validation is not an audit opinion.\n"
+  },
+  {
+    "kind": "chart",
+    "title": "Indonesia’s food sample has lower reported SG&A",
+    "subtitle": "Share of revenue · two food/beverage issuers per country · weighted by revenue",
+    "categories": [
+      "USA",
+      "Malaysia",
+      "Philippines",
+      "Thailand",
+      "Vietnam",
+      "Indonesia"
+    ],
+    "series": [
+      {
+        "name": "FY2024",
+        "values": [
+          0.20596030544759286,
+          0.18317050369678475,
+          0.17477068183217026,
+          0.1536078107570899,
+          0.14846771551578863,
+          0.13885013784824418
+        ],
+        "fill": "#B6C2C7"
+      },
+      {
+        "name": "FY2025",
+        "values": [
+          0.1917907688490144,
+          0.1811636568315145,
+          0.17002934265013553,
+          0.16514443112175567,
+          0.14636337090370474,
+          0.13620007425431221
+        ],
+        "fill": "#087F73"
+      }
+    ],
+    "maximum": 0.25,
+    "note": "Reporting, brand and distribution differences remain; lower SG&A does not establish higher factory productivity.",
+    "source": "Source: FY2025 issuer filings; calculation = summed cost / summed revenue, n = 2 per country",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nIndofood CBP: https://www.indofoodcbp.com/uploads/statement/ICBP_billingual_31_dec_25_released.pdf\nFinancial statements pp.4,7; note 26 (selling/distribution and G&A)\nScope: Consumer-products subsidiary, excluding the parent Indofood group plantation/agribusiness segment. Consolidated international operations. CapEx cash line includes fixed-asset advances.\n\nNestlé Malaysia: https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf\nCorporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)\nScope: Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.\n\nFraser & Neave Holdings: https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf\nAnnual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226\nScope: Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.\n\nThai President Foods: https://www.mama.co.th/imgadmins/file_annual/en_file/EN_annual_20260326161854.pdf\nAnnual Report 2025, PDF pp.179,185; printed financial statement pp.178,184; note 25, PDF p.233 (nature expenses)\nScope: Denominator is sales, excluding dividend/other/finance income. Cash CapEx includes PPE and intangibles. Group includes international businesses.\n\nVinamilk: https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-03/2026-03-23/VNM/20260319--VNM--Annual-Report-2025.pdf\nCompany-authored Annual Report 2025, printed pp.216–219 (PDF pp.109–110), IFRS statements\nScope: IFRS comparative statements from the 2025 annual report. Do not substitute VAS figures from a different report. Combined cash CapEx includes PPE, intangible and biological assets, including dairy cattle. Report hosted by FiinGroup.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\n\nMonde Nissin: https://mondenissin.com/?jet_download=7d7581112fd5617338cbb200cc168f0a6be02c5a\n2025 SEC Form 17-A, PDF pp.89,92,146–147; note 20\nScope: Consolidated Asia-Pacific branded food plus global meat-alternative operations. CapEx includes cash PPE plus intangibles. G&A salaries include employee benefits; rent detail is G&A rent, not all office overhead.\n\nCentury Pacific Food: https://www.centurypacific.com.ph/wp-content/uploads/2026/04/04-ANNEX-C-CNPF-Consolidated-FS-2025.pdf\nAudited consolidated FS 2025, PDF pp.11,13,53; note 22\nScope: Operating expenses used as the disclosed SG&A proxy; do not force an unreported selling/admin allocation. Primarily finished branded food plus OEM/export foods. Cash CapEx uses the PPE payment line.\n\nHershey: https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm\n2025 Form 10-K, consolidated income/cash-flow statements; note 1, Cost of Sales and SM&A\nScope: SM&A includes R&D, advertising and indirect overhead. Freight and warehousing are in COGS. 2025 cocoa/derivative and LIFO effects materially distort cross-company cost comparisons. Capital additions include software.\n\nMondelēz International: https://ir.mondelezinternational.com/static-files/01542e43-4c7b-4410-9b7e-820b24804e2f\n2025 Form 10-K pp.60,64, Marketing/Advertising/R&D policy, segment CapEx table p.108\nScope: Worldwide consolidated operations, not US plants only. COGS includes material cocoa/derivative effects in 2025. Separately reported amortisation, impairment/exit costs excluded from core SG&A proxy.\n\nSrinanaporn Marketing: https://hub.optiwise.io/en/documents/202918/download\nIssuer-hosted Form 56-1 One Report 2025, PDF pp.160,167; official resource-center download; nature-expense note, official consolidated notes download 209791\nScope: Uses audited net sales, not total revenue including other income. Cash CapEx includes PPE plus intangible purchases. The official resource-center link resolves to the Optiwise document host.\nCountries denote issuer domicile. Exact values are in Commercial/food_country_comparison.csv. Chart values are fractions with percent formatting."
+  },
+  {
+    "kind": "chart",
+    "title": "Malaysia leads this food sample’s 2025 cash CapEx ratio",
+    "subtitle": "Share of revenue · two food/beverage issuers per country · weighted by revenue",
+    "categories": [
+      "Malaysia",
+      "Philippines",
+      "Thailand",
+      "Indonesia",
+      "Vietnam",
+      "USA"
+    ],
+    "series": [
+      {
+        "name": "FY2024",
+        "values": [
+          0.04707414484254348,
+          0.04578612756626179,
+          0.05241447121487082,
+          0.03654732044761317,
+          0.027021041932247015,
+          0.04183051022344964
+        ],
+        "fill": "#B6C2C7"
+      },
+      {
+        "name": "FY2025",
+        "values": [
+          0.0693637512056549,
+          0.053254208409427954,
+          0.05208821635206792,
+          0.042030098962314126,
+          0.03475550903798012,
+          0.0345139684237032
+        ],
+        "fill": "#087F73"
+      }
+    ],
+    "maximum": 0.09,
+    "note": "F&N’s expansion drives Malaysia. Vietnam remains below Indonesia; higher spending does not prove higher returns.",
+    "source": "Source: FY2025 issuer filings; calculation = summed cost / summed revenue, n = 2 per country",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nIndofood CBP: https://www.indofoodcbp.com/uploads/statement/ICBP_billingual_31_dec_25_released.pdf\nFinancial statements pp.4,7; note 26 (selling/distribution and G&A)\nScope: Consumer-products subsidiary, excluding the parent Indofood group plantation/agribusiness segment. Consolidated international operations. CapEx cash line includes fixed-asset advances.\n\nNestlé Malaysia: https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf\nCorporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)\nScope: Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.\n\nFraser & Neave Holdings: https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf\nAnnual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226\nScope: Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.\n\nThai President Foods: https://www.mama.co.th/imgadmins/file_annual/en_file/EN_annual_20260326161854.pdf\nAnnual Report 2025, PDF pp.179,185; printed financial statement pp.178,184; note 25, PDF p.233 (nature expenses)\nScope: Denominator is sales, excluding dividend/other/finance income. Cash CapEx includes PPE and intangibles. Group includes international businesses.\n\nVinamilk: https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-03/2026-03-23/VNM/20260319--VNM--Annual-Report-2025.pdf\nCompany-authored Annual Report 2025, printed pp.216–219 (PDF pp.109–110), IFRS statements\nScope: IFRS comparative statements from the 2025 annual report. Do not substitute VAS figures from a different report. Combined cash CapEx includes PPE, intangible and biological assets, including dairy cattle. Report hosted by FiinGroup.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\n\nMonde Nissin: https://mondenissin.com/?jet_download=7d7581112fd5617338cbb200cc168f0a6be02c5a\n2025 SEC Form 17-A, PDF pp.89,92,146–147; note 20\nScope: Consolidated Asia-Pacific branded food plus global meat-alternative operations. CapEx includes cash PPE plus intangibles. G&A salaries include employee benefits; rent detail is G&A rent, not all office overhead.\n\nCentury Pacific Food: https://www.centurypacific.com.ph/wp-content/uploads/2026/04/04-ANNEX-C-CNPF-Consolidated-FS-2025.pdf\nAudited consolidated FS 2025, PDF pp.11,13,53; note 22\nScope: Operating expenses used as the disclosed SG&A proxy; do not force an unreported selling/admin allocation. Primarily finished branded food plus OEM/export foods. Cash CapEx uses the PPE payment line.\n\nHershey: https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm\n2025 Form 10-K, consolidated income/cash-flow statements; note 1, Cost of Sales and SM&A\nScope: SM&A includes R&D, advertising and indirect overhead. Freight and warehousing are in COGS. 2025 cocoa/derivative and LIFO effects materially distort cross-company cost comparisons. Capital additions include software.\n\nMondelēz International: https://ir.mondelezinternational.com/static-files/01542e43-4c7b-4410-9b7e-820b24804e2f\n2025 Form 10-K pp.60,64, Marketing/Advertising/R&D policy, segment CapEx table p.108\nScope: Worldwide consolidated operations, not US plants only. COGS includes material cocoa/derivative effects in 2025. Separately reported amortisation, impairment/exit costs excluded from core SG&A proxy.\n\nSrinanaporn Marketing: https://hub.optiwise.io/en/documents/202918/download\nIssuer-hosted Form 56-1 One Report 2025, PDF pp.160,167; official resource-center download; nature-expense note, official consolidated notes download 209791\nScope: Uses audited net sales, not total revenue including other income. Cash CapEx includes PPE plus intangible purchases. The official resource-center link resolves to the Optiwise document host.\nCountries denote issuer domicile. Exact values are in Commercial/food_country_comparison.csv. Chart values are fractions with percent formatting."
+  },
+  {
+    "kind": "numbers",
+    "title": "Indonesia | food and beverages",
+    "subtitle": "Rp trillions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Mayora\n2024",
+        "36.073",
+        "27.771\n(77.0%)",
+        "3.529\n(9.8%)",
+        "0.858\n(2.4%)",
+        "4.387\n(12.2%)",
+        "1.809\n(5.0%)"
+      ],
+      [
+        "Mayora\n2025",
+        "38.682",
+        "30.189\n(78.0%)",
+        "3.883\n(10.0%)",
+        "0.886\n(2.3%)",
+        "4.769\n(12.3%)",
+        "1.137\n(2.9%)"
+      ],
+      [
+        "Indofood CBP\n2024",
+        "72.597",
+        "45.704\n(63.0%)",
+        "7.800\n(10.7%)",
+        "2.902\n(4.0%)",
+        "10.702\n(14.7%)",
+        "2.162\n(3.0%)"
+      ],
+      [
+        "Indofood CBP\n2025",
+        "74.851",
+        "48.491\n(64.8%)",
+        "7.897\n(10.6%)",
+        "2.798\n(3.7%)",
+        "10.695\n(14.3%)",
+        "3.635\n(4.9%)"
+      ]
+    ],
+    "note": "2025 group SG&A is 13.62%; cash CapEx is 4.20%. Both firms have consolidated international businesses.",
+    "source": "Source: Mayora Indah, Indofood CBP — FY2025 consolidated annual filings",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nIndofood CBP: https://www.indofoodcbp.com/uploads/statement/ICBP_billingual_31_dec_25_released.pdf\nFinancial statements pp.4,7; note 26 (selling/distribution and G&A)\nScope: Consumer-products subsidiary, excluding the parent Indofood group plantation/agribusiness segment. Consolidated international operations. CapEx cash line includes fixed-asset advances.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "Malaysia | food and beverages",
+    "subtitle": "USD millions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Nestlé Malaysia\n2024",
+        "1,360.2",
+        "948.3\n(69.7%)",
+        "206.2\n(15.2%)",
+        "48.9\n(3.6%)",
+        "255.1\n(18.8%)",
+        "61.2\n(4.5%)"
+      ],
+      [
+        "Nestlé Malaysia\n2025",
+        "1,606.0",
+        "1,118.5\n(69.6%)",
+        "243.9\n(15.2%)",
+        "53.5\n(3.3%)",
+        "297.4\n(18.5%)",
+        "35.5\n(2.2%)"
+      ],
+      [
+        "F&N Holdings\n2024",
+        "1,146.2",
+        "785.5\n(68.5%)",
+        "161.4\n(14.1%)",
+        "42.6\n(3.7%)",
+        "204.0\n(17.8%)",
+        "56.8\n(5.0%)"
+      ],
+      [
+        "F&N Holdings\n2025",
+        "1,212.9",
+        "826.0\n(68.1%)",
+        "163.0\n(13.4%)",
+        "50.3\n(4.2%)",
+        "213.3\n(17.6%)",
+        "160.0\n(13.2%)"
+      ]
+    ],
+    "note": "F&N’s CapEx includes a dairy-farm expansion. F&N closes in September; USD uses calendar-year average FX.",
+    "source": "Source: Nestlé Malaysia, Fraser & Neave Holdings — FY2025 consolidated annual filings",
+    "notes": "Nestlé Malaysia: https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf\nCorporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)\nScope: Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.\n\nFraser & Neave Holdings: https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf\nAnnual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226\nScope: Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "Thailand | food and beverages",
+    "subtitle": "USD millions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Thai President\n2024",
+        "839.5",
+        "556.1\n(66.2%)",
+        "65.1\n(7.8%)",
+        "62.3\n(7.4%)",
+        "127.4\n(15.2%)",
+        "49.8\n(5.9%)"
+      ],
+      [
+        "Thai President\n2025",
+        "841.2",
+        "572.6\n(68.1%)",
+        "67.4\n(8.0%)",
+        "69.2\n(8.2%)",
+        "136.6\n(16.2%)",
+        "45.9\n(5.5%)"
+      ],
+      [
+        "Srinanaporn\n2024",
+        "168.6",
+        "118.7\n(70.4%)",
+        "20.6\n(12.2%)",
+        "6.9\n(4.1%)",
+        "27.4\n(16.3%)",
+        "3.0\n(1.8%)"
+      ],
+      [
+        "Srinanaporn\n2025",
+        "171.1",
+        "120.6\n(70.5%)",
+        "22.6\n(13.2%)",
+        "8.0\n(4.7%)",
+        "30.6\n(17.9%)",
+        "6.8\n(4.0%)"
+      ]
+    ],
+    "note": "Use net sales rather than total revenue with other income. Thai President’s sales fell in THB despite a stable USD display.",
+    "source": "Source: Thai President Foods, Srinanaporn Marketing — FY2025 consolidated annual filings",
+    "notes": "Thai President Foods: https://www.mama.co.th/imgadmins/file_annual/en_file/EN_annual_20260326161854.pdf\nAnnual Report 2025, PDF pp.179,185; printed financial statement pp.178,184; note 25, PDF p.233 (nature expenses)\nScope: Denominator is sales, excluding dividend/other/finance income. Cash CapEx includes PPE and intangibles. Group includes international businesses.\n\nSrinanaporn Marketing: https://hub.optiwise.io/en/documents/202918/download\nIssuer-hosted Form 56-1 One Report 2025, PDF pp.160,167; official resource-center download; nature-expense note, official consolidated notes download 209791\nScope: Uses audited net sales, not total revenue including other income. Cash CapEx includes PPE plus intangible purchases. The official resource-center link resolves to the Optiwise document host.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "Vietnam | food and beverages",
+    "subtitle": "USD millions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Vinamilk\n2024",
+        "2,175.3",
+        "1,547.8\n(71.2%)",
+        "154.3\n(7.1%)",
+        "73.8\n(3.4%)",
+        "228.1\n(10.5%)",
+        "72.1\n(3.3%)"
+      ],
+      [
+        "Vinamilk\n2025",
+        "2,172.0",
+        "1,549.7\n(71.4%)",
+        "151.3\n(7.0%)",
+        "74.6\n(3.4%)",
+        "225.9\n(10.4%)",
+        "70.5\n(3.2%)"
+      ],
+      [
+        "Masan Consumer\n2024",
+        "1,278.3",
+        "682.3\n(53.4%)",
+        "244.3\n(19.1%)",
+        "40.4\n(3.2%)",
+        "284.6\n(22.3%)",
+        "21.3\n(1.7%)"
+      ],
+      [
+        "Masan Consumer\n2025",
+        "1,223.4",
+        "666.6\n(54.5%)",
+        "230.2\n(18.8%)",
+        "40.8\n(3.3%)",
+        "271.0\n(22.2%)",
+        "47.5\n(3.9%)"
+      ]
+    ],
+    "note": "Vinamilk is on an IFRS basis; Masan Consumer on VAS. Promotion netting and broader CapEx lines reduce comparability.",
+    "source": "Source: Vinamilk, Masan Consumer — FY2025 consolidated annual filings",
+    "notes": "Vinamilk: https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-03/2026-03-23/VNM/20260319--VNM--Annual-Report-2025.pdf\nCompany-authored Annual Report 2025, printed pp.216–219 (PDF pp.109–110), IFRS statements\nScope: IFRS comparative statements from the 2025 annual report. Do not substitute VAS figures from a different report. Combined cash CapEx includes PPE, intangible and biological assets, including dairy cattle. Report hosted by FiinGroup.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "Philippines | food and beverages",
+    "subtitle": "USD millions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Monde Nissin\n2024",
+        "1,450.8",
+        "950.1\n(65.5%)",
+        "133.7\n(9.2%)",
+        "145.8\n(10.0%)",
+        "279.5\n(19.3%)",
+        "86.2\n(5.9%)"
+      ],
+      [
+        "Monde Nissin\n2025",
+        "1,503.9",
+        "1,002.8\n(66.7%)",
+        "144.6\n(9.6%)",
+        "142.2\n(9.5%)",
+        "286.7\n(19.1%)",
+        "86.2\n(5.7%)"
+      ],
+      [
+        "Century Pacific\n2024",
+        "1,317.7",
+        "973.8\n(73.9%)",
+        "NR",
+        "NR",
+        "204.4\n(15.5%)",
+        "40.6\n(3.1%)"
+      ],
+      [
+        "Century Pacific\n2025",
+        "1,448.5",
+        "1,084.3\n(74.9%)",
+        "NR",
+        "NR",
+        "215.3\n(14.9%)",
+        "71.0\n(4.9%)"
+      ]
+    ],
+    "note": "Monde includes global meat alternatives. Century Pacific reports combined OpEx; selling and G&A are not split here.",
+    "source": "Source: Monde Nissin, Century Pacific Food — FY2025 consolidated annual filings",
+    "notes": "Monde Nissin: https://mondenissin.com/?jet_download=7d7581112fd5617338cbb200cc168f0a6be02c5a\n2025 SEC Form 17-A, PDF pp.89,92,146–147; note 20\nScope: Consolidated Asia-Pacific branded food plus global meat-alternative operations. CapEx includes cash PPE plus intangibles. G&A salaries include employee benefits; rent detail is G&A rent, not all office overhead.\n\nCentury Pacific Food: https://www.centurypacific.com.ph/wp-content/uploads/2026/04/04-ANNEX-C-CNPF-Consolidated-FS-2025.pdf\nAudited consolidated FS 2025, PDF pp.11,13,53; note 22\nScope: Operating expenses used as the disclosed SG&A proxy; do not force an unreported selling/admin allocation. Primarily finished branded food plus OEM/export foods. Cash CapEx uses the PPE payment line.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "USA | food and beverages",
+    "subtitle": "USD millions · cost ratios shown below amounts · FY2024 and FY2025",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Hershey\n2024",
+        "11,202.3",
+        "5,901.4\n(52.7%)",
+        "NR",
+        "NR",
+        "2,373.6\n(21.2%)",
+        "605.9\n(5.4%)"
+      ],
+      [
+        "Hershey\n2025",
+        "11,692.6",
+        "7,769.9\n(66.5%)",
+        "NR",
+        "NR",
+        "2,460.6\n(21.0%)",
+        "454.6\n(3.9%)"
+      ],
+      [
+        "Mondelēz\n2024",
+        "36,441.0",
+        "22,184.0\n(60.9%)",
+        "NR",
+        "NR",
+        "7,439.0\n(20.4%)",
+        "1,387.0\n(3.8%)"
+      ],
+      [
+        "Mondelēz\n2025",
+        "38,537.0",
+        "27,602.0\n(71.6%)",
+        "NR",
+        "NR",
+        "7,173.0\n(18.6%)",
+        "1,279.0\n(3.3%)"
+      ]
+    ],
+    "note": "Global groups, not US factories only. Cocoa, derivative and LIFO effects influence 2025 COGS; SG&A is not split here.",
+    "source": "Source: Hershey, Mondelēz International — FY2025 consolidated annual filings",
+    "notes": "Hershey: https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm\n2025 Form 10-K, consolidated income/cash-flow statements; note 1, Cost of Sales and SM&A\nScope: SM&A includes R&D, advertising and indirect overhead. Freight and warehousing are in COGS. 2025 cocoa/derivative and LIFO effects materially distort cross-company cost comparisons. Capital additions include software.\n\nMondelēz International: https://ir.mondelezinternational.com/static-files/01542e43-4c7b-4410-9b7e-820b24804e2f\n2025 Form 10-K pp.60,64, Marketing/Advertising/R&D policy, segment CapEx table p.108\nScope: Worldwide consolidated operations, not US plants only. COGS includes material cocoa/derivative effects in 2025. Separately reported amortisation, impairment/exit costs excluded from core SG&A proxy.\nUnits and FX: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md"
+  },
+  {
+    "kind": "numbers",
+    "title": "Tyres | investment cycles cut across geography",
+    "subtitle": "Rp trillions for IDR reporters; USD millions otherwise · percentages of revenue",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Gajah Tunggal\n2024 · Rp tn",
+        "18.029",
+        "14.150\n(78.5%)",
+        "0.986\n(5.5%)",
+        "0.710\n(3.9%)",
+        "1.697\n(9.4%)",
+        "1.421\n(7.9%)"
+      ],
+      [
+        "Gajah Tunggal\n2025 · Rp tn",
+        "17.664",
+        "14.112\n(79.9%)",
+        "0.984\n(5.6%)",
+        "0.776\n(4.4%)",
+        "1.760\n(10.0%)",
+        "2.271\n(12.9%)"
+      ],
+      [
+        "Goodyear\n2024 · $m",
+        "18,878.0",
+        "15,192.0\n(80.5%)",
+        "NR",
+        "NR",
+        "2,782.0\n(14.7%)",
+        "1,188.0\n(6.3%)"
+      ],
+      [
+        "Goodyear\n2025 · $m",
+        "18,280.0",
+        "14,909.0\n(81.6%)",
+        "NR",
+        "NR",
+        "2,719.0\n(14.9%)",
+        "826.0\n(4.5%)"
+      ]
+    ],
+    "note": "2025 cash CapEx / sales: Gajah Tunggal 12.85%, Goodyear 4.52%. Goodyear disposals change its perimeter.",
+    "source": "Source: Gajah Tunggal, Goodyear Tire & Rubber — FY2025 annual filings",
+    "notes": "Gajah Tunggal: https://www.gt-tires.com/wp-content/uploads/2026/07/AR-GT-2025-1.pdf\nAnnual Report 2025, PDF pp.149,151; notes 31–32; PDF p.220 (notes 31–32)\nScope: Predominantly finished tyres; includes captive cord/synthetic-rubber support activities. Cash CapEx includes separate PPE purchases and PPE advances. It is not the higher accrual-based segment CapEx figure.\n\nGoodyear Tire & Rubber: https://corporate.goodyear.com/content/dam/goodyear-corp/documents/annualreports/2025%20Annual%20Report.pdf\n2025 Annual Report, PDF pp.62,65; consolidated statements of operations/cash flows\nScope: Predominantly finished tyres; 2025 disposal of OTR, Dunlop and a small polymer-chemicals business changes perimeter. Excludes separate impairment/rationalisation lines from core SG&A. Worldwide operations."
+  },
+  {
+    "kind": "numbers",
+    "title": "Electronics | production cost dominates the accounts",
+    "subtitle": "Rp trillions for IDR reporters; USD millions otherwise · percentages of revenue",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "V.S. Industry\n2024 · $m",
+        "928.3",
+        "841.7\n(90.7%)",
+        "5.2\n(0.6%)",
+        "25.0\n(2.7%)",
+        "30.2\n(3.3%)",
+        "30.4\n(3.3%)"
+      ],
+      [
+        "V.S. Industry\n2025 · $m",
+        "884.1",
+        "830.2\n(93.9%)",
+        "5.8\n(0.7%)",
+        "25.9\n(2.9%)",
+        "31.7\n(3.6%)",
+        "63.6\n(7.2%)"
+      ],
+      [
+        "IMI\n2024 · $m",
+        "1,098.7",
+        "1,012.2\n(92.1%)",
+        "NR",
+        "NR",
+        "110.2\n(10.0%)",
+        "9.9\n(0.9%)"
+      ],
+      [
+        "IMI\n2025 · $m",
+        "996.3",
+        "898.9\n(90.2%)",
+        "NR",
+        "NR",
+        "66.0\n(6.6%)",
+        "8.1\n(0.8%)"
+      ]
+    ],
+    "note": "V.S. includes new Philippines capacity; FY2024 CapEx perimeter differs from continuing P&L. IMI uses restated comparatives.",
+    "source": "Source: V.S. Industry, Integrated Micro-Electronics — FY2025 annual filings",
+    "notes": "V.S. Industry: https://www.insage.com.my/BursaNews/Attachment/202511/20251128/VS-AN20251128A1-2.pdf\nAnnual Report 2025 Part 2, printed pp.162,170 (PDF pp.56,64); note 7, PDF p.79, printed p.185\nScope: P&L continuing operations. Cash CapEx follows group cash-flow line; FY2024 included discontinued operations without a separate cash-capex split. FY ends July; USD displays use calendar-year average FX proxy. FY2025 includes new Philippines production capacity, so Malaysia domicile does not locate all investment.\n\nIntegrated Micro-Electronics: https://www.global-imi.com/sites/default/files/2025%20SEC%20Form%2017%20A%20Integrated%20Micro%20Electronics%20Inc%20Final%20with%20GFFS%20and%20Parent%20AFS.pdf\n2025 SEC Form 17-A, consolidated FS PDF pp.92,97; note 21; PDF p.147 (note 21)\nScope: Operating expenses correspond to general/administrative expenses under its disclosed policy. Use the restated comparative in the 2025 filing. Changes in group perimeter and client-owned equipment can affect manufacturing-model comparisons; this data does not isolate domestic plants."
+  },
+  {
+    "kind": "numbers",
+    "title": "Textiles | sales models change the cost comparison",
+    "subtitle": "Rp trillions for IDR reporters; USD millions otherwise · percentages of revenue",
+    "headers": [
+      "Issuer / FY",
+      "Revenue",
+      "Sales cost\n(COGS)",
+      "Selling /\ndistribution",
+      "G&A",
+      "SG&A /\nOpEx",
+      "Cash\nCapEx"
+    ],
+    "widths": [
+      220,
+      144,
+      164,
+      164,
+      144,
+      168,
+      164
+    ],
+    "values": [
+      [
+        "Trisula\n2024 · Rp tn",
+        "1.518",
+        "1.124\n(74.0%)",
+        "0.118\n(7.8%)",
+        "0.157\n(10.3%)",
+        "0.275\n(18.1%)",
+        "0.067\n(4.4%)"
+      ],
+      [
+        "Trisula\n2025 · Rp tn",
+        "1.733",
+        "1.270\n(73.3%)",
+        "0.146\n(8.4%)",
+        "0.175\n(10.1%)",
+        "0.321\n(18.5%)",
+        "0.081\n(4.7%)"
+      ],
+      [
+        "Thanh Cong\n2024 · $m",
+        "157.6",
+        "132.1\n(83.8%)",
+        "6.4\n(4.0%)",
+        "6.2\n(3.9%)",
+        "12.6\n(8.0%)",
+        "9.8\n(6.2%)"
+      ],
+      [
+        "Thanh Cong\n2025 · $m",
+        "145.9",
+        "122.2\n(83.7%)",
+        "5.8\n(4.0%)",
+        "5.5\n(3.8%)",
+        "11.4\n(7.8%)",
+        "9.0\n(6.2%)"
+      ]
+    ],
+    "note": "2025 SG&A: Trisula 18.50%, Thanh Cong 7.80%. Branded retail and export manufacturing are not equivalent business models.",
+    "source": "Source: Trisula International, Thanh Cong Textile Garment — FY2025 annual filings",
+    "notes": "Trisula International: https://www.trisula.co.id/wp-content/uploads/2026/04/AR-SR-2025-TRIS-E-Reporting-010426-comp.pdf\nAnnual Report 2025, PDF pp.257,261; financial statements pp.3,7; notes 30–31, PDF pp.377–378\nScope: SG&A sums selling/marketing and administration, excluding separately presented final tax. CapEx includes PPE, PPE advances and explicitly disclosed intangible purchases. Group includes garment manufacturing, textile operations and branded apparel retail.\n\nThanh Cong Textile Garment: https://cdn.financialreports.eu/financialreports/media/filings/66999/2026/RNS/66999_rns_2026-03-24_3cf2b967-b89a-425e-9ba3-174d384eb255.pdf\nCompany-signed audited consolidated financial statements, printed pp.8–9 (PDF pp.10–11); auditor PwC Vietnam; printed pp.49–51, notes 31–32 and 35 (nature expenses)\nScope: VAS consolidated statements. Cash CapEx proxy is purchases of fixed assets and other long-term assets, broader than PPE alone. Original signed filing hosted by FinancialReports; income/cash pages independently read via OCR."
+  },
+  {
+    "kind": "detail",
+    "title": "Marketing can be a large budget, with different definitions",
+    "subtitle": "Memorandum lines already included in SG&A · amounts and % of revenue",
+    "headers": [
+      "Issuer / unit",
+      "Disclosed line",
+      "FY2024",
+      "FY2025",
+      "Scope"
+    ],
+    "widths": [
+      210,
+      260,
+      170,
+      170,
+      358
+    ],
+    "values": [
+      [
+        "Mayora · Rp tn",
+        "Advertising / promotion",
+        "2.559\n(7.10%)",
+        "2.861\n(7.40%)",
+        "Selling expense; not total marketing"
+      ],
+      [
+        "F&N Holdings · $m",
+        "Marketing expense",
+        "79.4\n(6.92%)",
+        "74.4\n(6.14%)",
+        "Includes advertising; do not add twice"
+      ],
+      [
+        "Masan Consumer · $m",
+        "Ads / promotion / sale support",
+        "169.6\n(13.27%)",
+        "161.8\n(13.22%)",
+        "Selling and distribution"
+      ],
+      [
+        "Hershey · $m",
+        "Advertising",
+        "600.1\n(5.36%)",
+        "612.0\n(5.23%)",
+        "Within SM&A; narrower than marketing"
+      ]
+    ],
+    "note": "Trade promotion can also reduce reported revenue. Use campaign/customer outcomes; a large budget alone does not prove addressable AI savings.",
+    "source": "Source: issuer expense notes; full 72 component observations and scopes in Commercial/expense_detail.csv",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nFraser & Neave Holdings: https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf\nAnnual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226\nScope: Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\n\nHershey: https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm\n2025 Form 10-K, consolidated income/cash-flow statements; note 1, Cost of Sales and SM&A\nScope: SM&A includes R&D, advertising and indirect overhead. Freight and warehousing are in COGS. 2025 cocoa/derivative and LIFO effects materially distort cross-company cost comparisons. Capital additions include software."
+  },
+  {
+    "kind": "detail",
+    "title": "Payroll needs a scope label before it becomes comparable",
+    "subtitle": "Production labour may already be in COGS; other payroll is in SG&A",
+    "headers": [
+      "Issuer / unit",
+      "Disclosed line",
+      "FY2024",
+      "FY2025",
+      "Scope"
+    ],
+    "widths": [
+      210,
+      260,
+      170,
+      170,
+      358
+    ],
+    "values": [
+      [
+        "Nestlé Malaysia · $m",
+        "Employee benefits",
+        "159.4\n(11.72%)",
+        "177.3\n(11.04%)",
+        "All functions, including production"
+      ],
+      [
+        "Thai President · $m",
+        "Wages / employee benefits",
+        "125.6\n(14.96%)",
+        "138.1\n(16.42%)",
+        "All functions, including production"
+      ],
+      [
+        "Trisula · Rp tn",
+        "Salaries / allowances",
+        "0.117\n(7.70%)",
+        "0.128\n(7.40%)",
+        "Selling + administration only"
+      ],
+      [
+        "Thanh Cong · $m",
+        "Staff costs",
+        "7.7\n(4.88%)",
+        "7.7\n(5.25%)",
+        "Selling + administration only"
+      ]
+    ],
+    "note": "All-function employee costs cannot be compared directly with SG&A-only payroll. These amounts overlap the main cost tables.",
+    "source": "Source: issuer expense notes; no uniform labour-cost estimate is imposed",
+    "notes": "Nestlé Malaysia: https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf\nCorporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)\nScope: Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.\n\nThai President Foods: https://www.mama.co.th/imgadmins/file_annual/en_file/EN_annual_20260326161854.pdf\nAnnual Report 2025, PDF pp.179,185; printed financial statement pp.178,184; note 25, PDF p.233 (nature expenses)\nScope: Denominator is sales, excluding dividend/other/finance income. Cash CapEx includes PPE and intangibles. Group includes international businesses.\n\nTrisula International: https://www.trisula.co.id/wp-content/uploads/2026/04/AR-SR-2025-TRIS-E-Reporting-010426-comp.pdf\nAnnual Report 2025, PDF pp.257,261; financial statements pp.3,7; notes 30–31, PDF pp.377–378\nScope: SG&A sums selling/marketing and administration, excluding separately presented final tax. CapEx includes PPE, PPE advances and explicitly disclosed intangible purchases. Group includes garment manufacturing, textile operations and branded apparel retail.\n\nThanh Cong Textile Garment: https://cdn.financialreports.eu/financialreports/media/filings/66999/2026/RNS/66999_rns_2026-03-24_3cf2b967-b89a-425e-9ba3-174d384eb255.pdf\nCompany-signed audited consolidated financial statements, printed pp.8–9 (PDF pp.10–11); auditor PwC Vietnam; printed pp.49–51, notes 31–32 and 35 (nature expenses)\nScope: VAS consolidated statements. Cash CapEx proxy is purchases of fixed assets and other long-term assets, broader than PPE alone. Original signed filing hosted by FinancialReports; income/cash pages independently read via OCR."
+  },
+  {
+    "kind": "detail",
+    "title": "Office-only overhead is rarely a complete reported subtotal",
+    "subtitle": "Use G&A as a broad proxy and narrow disclosed lines as examples",
+    "headers": [
+      "Issuer / unit",
+      "Disclosed line",
+      "FY2024",
+      "FY2025",
+      "Scope"
+    ],
+    "widths": [
+      210,
+      260,
+      170,
+      170,
+      358
+    ],
+    "values": [
+      [
+        "Mayora · Rp tn",
+        "Rent",
+        "0.081\n(0.22%)",
+        "0.072\n(0.19%)",
+        "Selling + G&A; not office-only"
+      ],
+      [
+        "Masan Consumer · $m",
+        "Office rent",
+        "3.0\n(0.24%)",
+        "5.1\n(0.41%)",
+        "G&A office rent only"
+      ],
+      [
+        "Gajah Tunggal · Rp tn",
+        "Office expenses",
+        "0.045\n(0.25%)",
+        "0.050\n(0.28%)",
+        "Selling + G&A narrow office line"
+      ],
+      [
+        "Monde Nissin · $m",
+        "Rent",
+        "1.1\n(0.07%)",
+        "1.0\n(0.07%)",
+        "G&A only; not all overhead"
+      ]
+    ],
+    "note": "Rent, office expenses and G&A are different measures. NR means not separately reported or extracted; it never means zero cost.",
+    "source": "Source: issuer expense notes; no arbitrary allocation of G&A to office costs",
+    "notes": "Mayora Indah: https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf\nPDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27\nScope: Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.\n\nMasan Consumer: https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf\nAnnual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)\nScope: Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.\n\nGajah Tunggal: https://www.gt-tires.com/wp-content/uploads/2026/07/AR-GT-2025-1.pdf\nAnnual Report 2025, PDF pp.149,151; notes 31–32; PDF p.220 (notes 31–32)\nScope: Predominantly finished tyres; includes captive cord/synthetic-rubber support activities. Cash CapEx includes separate PPE purchases and PPE advances. It is not the higher accrual-based segment CapEx figure.\n\nMonde Nissin: https://mondenissin.com/?jet_download=7d7581112fd5617338cbb200cc168f0a6be02c5a\n2025 SEC Form 17-A, PDF pp.89,92,146–147; note 20\nScope: Consolidated Asia-Pacific branded food plus global meat-alternative operations. CapEx includes cash PPE plus intangibles. G&A salaries include employee benefits; rent detail is G&A rent, not all office overhead."
+  },
+  {
+    "kind": "table",
+    "title": "A sale needs measured payback at one operating bottleneck",
+    "subtitle": "Illustrative pilot assumptions only — not reported company data or a savings forecast",
+    "headers": [
+      "Hypothetical line",
+      "Calculation",
+      "Value"
+    ],
+    "widths": [
+      475,
+      420,
+      273
+    ],
+    "values": [
+      [
+        "Annual revenue and defined reject/rework loss",
+        "$20m revenue × 1% loss",
+        "$200k loss / year"
+      ],
+      [
+        "Verified reduction in that loss",
+        "$200k × 25%",
+        "$50k gross benefit / year"
+      ],
+      [
+        "Software / support and one-time integration",
+        "$10k / year; $30k once",
+        "$40k recurring net benefit"
+      ],
+      [
+        "Simple integration payback",
+        "$30k ÷ $40k × 12",
+        "9 months"
+      ]
+    ],
+    "note": "Everyware can demonstrate classification, control states and exception visibility virtually. Actual plant benefits require a buyer baseline and pilot.",
+    "source": "Everyware illustrative economics; excludes taxes, finance, ramp-up and discounting",
+    "notes": "Illustration, not source-derived company facts. Do not assume all revenue, COGS or payroll is addressable. Confirm defect cost, capacity, safety, integration, adoption and maintenance. Annual net recurring benefit = 50000 - 10000 = 40000 USD. Simple payback = 30000/40000*12 = 9 months. Current project is a virtual workbench, not production control or validated AI."
+  },
+  {
+    "kind": "table",
+    "title": "Keep the evidence trail with the competitiveness pitch",
+    "subtitle": "Annual-average FX display estimates; company ratios use original currency",
+    "headers": [
+      "Currency / USD",
+      "FY2024",
+      "FY2025",
+      "Source"
+    ],
+    "widths": [
+      260,
+      200,
+      200,
+      508
+    ],
+    "values": [
+      [
+        "MYR",
+        "4.5764",
+        "4.2844",
+        "DOSM"
+      ],
+      [
+        "THB",
+        "35.267",
+        "32.870",
+        "IRS yearly average rates"
+      ],
+      [
+        "PHP",
+        "57.2907",
+        "57.5051",
+        "Bangko Sentral ng Pilipinas"
+      ],
+      [
+        "VND",
+        "24,170.4",
+        "24,976.91",
+        "Vietnam NSO central-rate average"
+      ],
+      [
+        "IDR",
+        "Original Rp",
+        "Original Rp",
+        "No USD conversion"
+      ]
+    ],
+    "note": "Next evidence: matched sectors, plant-location CapEx, output per worker, energy/logistics cost and utilisation. Headquarters alone cannot establish competitiveness.",
+    "source": "Full report links, page locators, inputs, formulas and CSVs: github.com/wilisail/everyware → Commercial",
+    "notes": "Sources: https://github.com/wilisail/everyware/tree/main/Commercial/SOURCES.md\nMethodology: https://github.com/wilisail/everyware/tree/main/Commercial/METHODOLOGY.md\nF&N FY ends September and V.S. July; calendar-year FX is a display proxy. Central-rate VND is not a transaction rate. National rankings and causal country conclusions are not justified by this sample.\n\n- MYR: [Department of Statistics Malaysia release, Average exchange rates 2015–2025, p.76](https://www.dosm.gov.my/uploads/release-content/file_20261127101757.pdf).\n- THB: [US IRS, Yearly average currency exchange rates](https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates).\n- PHP: [Bangko Sentral ng Pilipinas, Philippine Peso per US Dollar Exchange Rate, Table 12](https://www.bsp.gov.ph/statistics/external/tab12_pus_data.aspx).\n- VND 2024: [Vietnam National Statistics Office, Statistical Summary Book 2024, table 56, printed p.150](https://www.nso.gov.vn/wp-content/uploads/2026/01/Nien-giam-tom-tat-2024.pdf).\n- VND 2025: [Vietnam NSO, Socio-economic situation in the fourth quarter and 2025, footnote 6](https://www.nso.gov.vn/en/data-and-statistics/2026/01/socio-economic-situation-in-the-fourth-quarter-and-2025/).\n\n## Additional official context / access routes\n\n- [SNNP resource center](https://investor.snnp.co.th/en/resource-center); [audited notes DOCX download](https://hub.optiwise.io/en/documents/209791/download). Expense-by-nature tables are in THB thousands, converted to the report input’s full-THB scale.\n- [Gajah Tunggal annual-report index](https://www.gt-tires.com/en/category/annual-report/).\n- [V.S. Industry FY2025 Annual Report Part 1](https://www.insage.com.my/BursaNews/Attachment/202511/20251128/VS-AN20251128A1-1.pdf): Philippine manufacturing expansion; Part 2 supplies the financial statements.\n- [Thanh Cong signed filing transcription](https://financialfilings.com/filings/cong-ty-co-phan-det-may-au-tu-thuong-mai-thanh-cong/annual-report/2026/76041487/) and original signed PDF linked above. Income and cash-flow figures were independently checked on the scanned filing.\n\nAccessed 9 December 2026. Annual-report copyright stays with the respective issuers/publishers. This repository contains factual numerical extractions, calculations and original commentary."
+  }
+]

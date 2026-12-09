@@ -1,0 +1,882 @@
+[
+  {
+    "key": "MYOR",
+    "company": "Mayora Indah",
+    "country": "Indonesia",
+    "sector": "Food and beverages",
+    "ticker": "IDX:MYOR",
+    "currency": "IDR",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.mayoraindah.co.id/assets/upload/file/ar2025-mayora-web-version.pdf",
+    "source_locator": "PDF pp.119,121,188–189; financial statements pp.3,5; notes 26–27",
+    "scope_notes": "Cash CapEx includes separate PPE purchases and PPE advances. Salaries below cover selling and administration only, excluding separately disclosed employee benefits.",
+    "years": {
+      "2024": {
+        "revenue": 36072949285930,
+        "cogs": 27770649971673,
+        "selling": 3529023051904,
+        "administration": 857911490235,
+        "sga": 4386934542139,
+        "capex": 1809473330475
+      },
+      "2025": {
+        "revenue": 38681562261207,
+        "cogs": 30189300183018,
+        "selling": 3882920545258,
+        "administration": 885629377595,
+        "sga": 4768549922853,
+        "capex": 1137211590966
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotions",
+        "scope": "Within selling expenses",
+        "values": [
+          2559476897434,
+          2861072202909
+        ]
+      },
+      {
+        "metric": "Salaries",
+        "scope": "Selling plus administration, salaries only",
+        "values": [
+          745221992894,
+          800714637989
+        ]
+      },
+      {
+        "metric": "Rent",
+        "scope": "Selling plus G&A rent, not office-only",
+        "values": [
+          80560923855,
+          72434483915
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ICBP",
+    "company": "Indofood CBP",
+    "country": "Indonesia",
+    "sector": "Food and beverages",
+    "ticker": "IDX:ICBP",
+    "currency": "IDR",
+    "reported_unit_scale": 1000000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.indofoodcbp.com/uploads/statement/ICBP_billingual_31_dec_25_released.pdf",
+    "source_locator": "Financial statements pp.4,7; note 26 (selling/distribution and G&A)",
+    "scope_notes": "Consumer-products subsidiary, excluding the parent Indofood group plantation/agribusiness segment. Consolidated international operations. CapEx cash line includes fixed-asset advances.",
+    "years": {
+      "2024": {
+        "revenue": 72597188,
+        "cogs": 45704099,
+        "selling": 7800327,
+        "administration": 2901602,
+        "sga": 10701929,
+        "capex": 2162129
+      },
+      "2025": {
+        "revenue": 74850923,
+        "cogs": 48490503,
+        "selling": 7896903,
+        "administration": 2797680,
+        "sga": 10694583,
+        "capex": 3634570
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotions",
+        "scope": "Within selling and distribution",
+        "values": [
+          2493621,
+          2453777
+        ]
+      },
+      {
+        "metric": "Salaries, wages and employee benefits",
+        "scope": "Selling/distribution plus G&A",
+        "values": [
+          2477477,
+          2484687
+        ]
+      }
+    ]
+  },
+  {
+    "key": "NESTLE",
+    "company": "Nestlé Malaysia",
+    "country": "Malaysia",
+    "sector": "Food and beverages",
+    "ticker": "BURSA:4707",
+    "currency": "MYR",
+    "reported_unit_scale": 1000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.nestle.com.my/sites/g/files/pydnoa251/files/2026-03/Corporate-Governance-Financial-Report-2025.pdf",
+    "source_locator": "Corporate Governance & Financial Report 2025, printed pp.56,60,93–94; note 19 (employee benefits)",
+    "scope_notes": "Cash acquisition of PPE; separately reported leasehold-land payment excluded. Revenue nets trade spend and promotional rebates. G&A is an overhead proxy, not a standalone office-only cost.",
+    "years": {
+      "2024": {
+        "revenue": 6224745,
+        "cogs": 4339948,
+        "selling": 943444,
+        "administration": 223804,
+        "sga": 1167248,
+        "capex": 279971
+      },
+      "2025": {
+        "revenue": 6880846,
+        "cogs": 4792213,
+        "selling": 1045018,
+        "administration": 229034,
+        "sga": 1274052,
+        "capex": 152256
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Employee benefits expense",
+        "scope": "All functions, including production; not SG&A-only",
+        "values": [
+          729315,
+          759620
+        ]
+      }
+    ]
+  },
+  {
+    "key": "FN",
+    "company": "Fraser & Neave Holdings",
+    "country": "Malaysia",
+    "sector": "Food and beverages",
+    "ticker": "BURSA:3689",
+    "currency": "MYR",
+    "reported_unit_scale": 1000,
+    "fiscal_year_end": "30 September",
+    "source_url": "https://www.fn.com.my/investors/ar2025/pdfs/FNHB-AR25.pdf",
+    "source_locator": "Annual Report 2025 printed pp.169,175,227 (PDF pp.86,89,115); personnel/advertising note 25, printed p.226",
+    "scope_notes": "Selling includes distribution plus marketing. CapEx includes cash PPE plus intangibles, excluding right-of-use assets. Group has operations outside Malaysia and an integrated dairy-farm expansion; spending is not purely factory expansion.",
+    "years": {
+      "2024": {
+        "revenue": 5245628,
+        "cogs": 3594662,
+        "selling": 738607,
+        "administration": 195179,
+        "sga": 933786,
+        "capex": 259987
+      },
+      "2025": {
+        "revenue": 5196615,
+        "cogs": 3539116,
+        "selling": 698235,
+        "administration": 215710,
+        "sga": 913945,
+        "capex": 685482
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Marketing expenses",
+        "scope": "Separate P&L marketing line within selling total",
+        "values": [
+          363249,
+          318837
+        ]
+      },
+      {
+        "metric": "Advertising and promotion",
+        "scope": "Subset of marketing; do not add to marketing again",
+        "values": [
+          267104,
+          217617
+        ]
+      },
+      {
+        "metric": "Personnel expenses",
+        "scope": "All functions, including production; not an SG&A-only subtotal",
+        "values": [
+          383178,
+          415391
+        ]
+      }
+    ]
+  },
+  {
+    "key": "TFMAMA",
+    "company": "Thai President Foods",
+    "country": "Thailand",
+    "sector": "Food and beverages",
+    "ticker": "SET:TFMAMA",
+    "currency": "THB",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.mama.co.th/imgadmins/file_annual/en_file/EN_annual_20260326161854.pdf",
+    "source_locator": "Annual Report 2025, PDF pp.179,185; printed financial statement pp.178,184; note 25, PDF p.233 (nature expenses)",
+    "scope_notes": "Denominator is sales, excluding dividend/other/finance income. Cash CapEx includes PPE and intangibles. Group includes international businesses.",
+    "years": {
+      "2024": {
+        "revenue": 29606005431,
+        "cogs": 19613740329,
+        "selling": 2295659274,
+        "administration": 2197980405,
+        "sga": 4493639679,
+        "capex": 1757825065
+      },
+      "2025": {
+        "revenue": 27649396425,
+        "cogs": 18821547986,
+        "selling": 2214068578,
+        "administration": 2274778196,
+        "sga": 4488846774,
+        "capex": 1510225275
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotions",
+        "scope": "Disclosed expense by nature; amounts in notes converted from THB thousands to THB",
+        "values": [
+          301775000,
+          276748000
+        ]
+      },
+      {
+        "metric": "Salaries, wages and employee benefits",
+        "scope": "All functions, including production; notes converted from THB thousands to THB",
+        "values": [
+          4429963000,
+          4538899000
+        ]
+      }
+    ]
+  },
+  {
+    "key": "VNM",
+    "company": "Vinamilk",
+    "country": "Vietnam",
+    "sector": "Food and beverages",
+    "ticker": "HOSE:VNM",
+    "currency": "VND",
+    "reported_unit_scale": 1000000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-03/2026-03-23/VNM/20260319--VNM--Annual-Report-2025.pdf",
+    "source_locator": "Company-authored Annual Report 2025, printed pp.216–219 (PDF pp.109–110), IFRS statements",
+    "scope_notes": "IFRS comparative statements from the 2025 annual report. Do not substitute VAS figures from a different report. Combined cash CapEx includes PPE, intangible and biological assets, including dairy cattle. Report hosted by FiinGroup.",
+    "years": {
+      "2024": {
+        "revenue": 52576991,
+        "cogs": 37410722,
+        "selling": 3728884,
+        "administration": 1784433,
+        "sga": 5513317,
+        "capex": 1741502
+      },
+      "2025": {
+        "revenue": 54248830,
+        "cogs": 38706720,
+        "selling": 3778583,
+        "administration": 1864451,
+        "sga": 5643034,
+        "capex": 1762011
+      }
+    },
+    "expense_details": []
+  },
+  {
+    "key": "MCH",
+    "company": "Masan Consumer",
+    "country": "Vietnam",
+    "sector": "Food and beverages",
+    "ticker": "HOSE:MCH",
+    "currency": "VND",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://masanconsumer.com/wp-content/uploads/2026/03/Preview260321_MCH_AR25_Final-Full-Book_ENG.pdf",
+    "source_locator": "Annual Report 2025 printed pp.134–137 (PDF pp.68–69), notes 32–33; PDF p.93, printed p.184 (notes 32–33)",
+    "scope_notes": "Consumer operating company, not diversified Masan Group. Cash CapEx proxy is the disclosed fixed-assets and other-long-term-assets payment line, broader than PPE alone.",
+    "years": {
+      "2024": {
+        "revenue": 30897225625237,
+        "cogs": 16492540385018,
+        "selling": 5903986348153,
+        "administration": 975922898666,
+        "sga": 6879909246819,
+        "capex": 514058307692
+      },
+      "2025": {
+        "revenue": 30556536605941,
+        "cogs": 16650193979884,
+        "selling": 5749106254176,
+        "administration": 1020259072994,
+        "sga": 6769365327170,
+        "capex": 1185442685542
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising, promotion and sale support",
+        "scope": "Within selling and distribution",
+        "values": [
+          4099629836611,
+          4040324681378
+        ]
+      },
+      {
+        "metric": "Staff costs",
+        "scope": "Selling and distribution plus G&A",
+        "values": [
+          936311565826,
+          896791588334
+        ]
+      },
+      {
+        "metric": "Office rent",
+        "scope": "G&A office rent only; excludes other office overhead",
+        "values": [
+          73584542917,
+          126453349523
+        ]
+      }
+    ]
+  },
+  {
+    "key": "MONDE",
+    "company": "Monde Nissin",
+    "country": "Philippines",
+    "sector": "Food and beverages",
+    "ticker": "PSE:MONDE",
+    "currency": "PHP",
+    "reported_unit_scale": 1000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://mondenissin.com/?jet_download=7d7581112fd5617338cbb200cc168f0a6be02c5a",
+    "source_locator": "2025 SEC Form 17-A, PDF pp.89,92,146–147; note 20",
+    "scope_notes": "Consolidated Asia-Pacific branded food plus global meat-alternative operations. CapEx includes cash PPE plus intangibles. G&A salaries include employee benefits; rent detail is G&A rent, not all office overhead.",
+    "years": {
+      "2024": {
+        "revenue": 83120056,
+        "cogs": 54430389,
+        "selling": 7657013,
+        "administration": 8353218,
+        "sga": 16010231,
+        "capex": 4939028
+      },
+      "2025": {
+        "revenue": 86483039,
+        "cogs": 57664588,
+        "selling": 8312934,
+        "administration": 8176448,
+        "sga": 16489382,
+        "capex": 4957968
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotions",
+        "scope": "Within selling and distribution",
+        "values": [
+          3431178,
+          3852996
+        ]
+      },
+      {
+        "metric": "Salaries, wages and employee benefits",
+        "scope": "G&A only, not all payroll",
+        "values": [
+          4289464,
+          4350424
+        ]
+      },
+      {
+        "metric": "Rent",
+        "scope": "G&A rent only; remaining office overhead not separately isolated",
+        "values": [
+          61443,
+          58196
+        ]
+      }
+    ]
+  },
+  {
+    "key": "CNPF",
+    "company": "Century Pacific Food",
+    "country": "Philippines",
+    "sector": "Food and beverages",
+    "ticker": "PSE:CNPF",
+    "currency": "PHP",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.centurypacific.com.ph/wp-content/uploads/2026/04/04-ANNEX-C-CNPF-Consolidated-FS-2025.pdf",
+    "source_locator": "Audited consolidated FS 2025, PDF pp.11,13,53; note 22",
+    "scope_notes": "Operating expenses used as the disclosed SG&A proxy; do not force an unreported selling/admin allocation. Primarily finished branded food plus OEM/export foods. Cash CapEx uses the PPE payment line.",
+    "years": {
+      "2024": {
+        "revenue": 75491910157,
+        "cogs": 55787094216,
+        "selling": null,
+        "administration": null,
+        "sga": 11710490472,
+        "capex": 2323199716
+      },
+      "2025": {
+        "revenue": 83295676862,
+        "cogs": 62351285924,
+        "selling": null,
+        "administration": null,
+        "sga": 12377981454,
+        "capex": 4083463118
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and trade promotion",
+        "scope": "Within operating expenses",
+        "values": [
+          3889507463,
+          2710806150
+        ]
+      },
+      {
+        "metric": "Rent",
+        "scope": "Within operating expenses; not office-only",
+        "values": [
+          252920341,
+          527183263
+        ]
+      },
+      {
+        "metric": "Salaries and employee benefits",
+        "scope": "Within operating expenses",
+        "values": [
+          2233633339,
+          2581756662
+        ]
+      }
+    ]
+  },
+  {
+    "key": "HSY",
+    "company": "Hershey",
+    "country": "USA",
+    "sector": "Food and beverages",
+    "ticker": "NYSE:HSY",
+    "currency": "USD",
+    "reported_unit_scale": 1000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm",
+    "source_locator": "2025 Form 10-K, consolidated income/cash-flow statements; note 1, Cost of Sales and SM&A",
+    "scope_notes": "SM&A includes R&D, advertising and indirect overhead. Freight and warehousing are in COGS. 2025 cocoa/derivative and LIFO effects materially distort cross-company cost comparisons. Capital additions include software.",
+    "years": {
+      "2024": {
+        "revenue": 11202263,
+        "cogs": 5901375,
+        "selling": null,
+        "administration": null,
+        "sga": 2373621,
+        "capex": 605942
+      },
+      "2025": {
+        "revenue": 11692576,
+        "cogs": 7769885,
+        "selling": null,
+        "administration": null,
+        "sga": 2460569,
+        "capex": 454622
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising expense",
+        "scope": "Within SM&A, advertising only",
+        "values": [
+          600094,
+          611951
+        ]
+      },
+      {
+        "metric": "R&D expense",
+        "scope": "Within SM&A; do not add again",
+        "values": [
+          55798,
+          61655
+        ]
+      }
+    ]
+  },
+  {
+    "key": "MDLZ",
+    "company": "Mondelēz International",
+    "country": "USA",
+    "sector": "Food and beverages",
+    "ticker": "NASDAQ:MDLZ",
+    "currency": "USD",
+    "reported_unit_scale": 1000000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://ir.mondelezinternational.com/static-files/01542e43-4c7b-4410-9b7e-820b24804e2f",
+    "source_locator": "2025 Form 10-K pp.60,64, Marketing/Advertising/R&D policy, segment CapEx table p.108",
+    "scope_notes": "Worldwide consolidated operations, not US plants only. COGS includes material cocoa/derivative effects in 2025. Separately reported amortisation, impairment/exit costs excluded from core SG&A proxy.",
+    "years": {
+      "2024": {
+        "revenue": 36441,
+        "cogs": 22184,
+        "selling": null,
+        "administration": null,
+        "sga": 7439,
+        "capex": 1387
+      },
+      "2025": {
+        "revenue": 38537,
+        "cogs": 27602,
+        "selling": null,
+        "administration": null,
+        "sga": 7173,
+        "capex": 1279
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising expense",
+        "scope": "Within SG&A, advertising only",
+        "values": [
+          2112,
+          1655
+        ]
+      },
+      {
+        "metric": "R&D expense",
+        "scope": "Within SG&A; do not add again",
+        "values": [
+          400,
+          400
+        ]
+      }
+    ]
+  },
+  {
+    "key": "GT",
+    "company": "Goodyear Tire & Rubber",
+    "country": "USA",
+    "sector": "Tyres",
+    "ticker": "NASDAQ:GT",
+    "currency": "USD",
+    "reported_unit_scale": 1000000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://corporate.goodyear.com/content/dam/goodyear-corp/documents/annualreports/2025%20Annual%20Report.pdf",
+    "source_locator": "2025 Annual Report, PDF pp.62,65; consolidated statements of operations/cash flows",
+    "scope_notes": "Predominantly finished tyres; 2025 disposal of OTR, Dunlop and a small polymer-chemicals business changes perimeter. Excludes separate impairment/rationalisation lines from core SG&A. Worldwide operations.",
+    "years": {
+      "2024": {
+        "revenue": 18878,
+        "cogs": 15192,
+        "selling": null,
+        "administration": null,
+        "sga": 2782,
+        "capex": 1188
+      },
+      "2025": {
+        "revenue": 18280,
+        "cogs": 14909,
+        "selling": null,
+        "administration": null,
+        "sga": 2719,
+        "capex": 826
+      }
+    },
+    "expense_details": []
+  },
+  {
+    "key": "VS",
+    "company": "V.S. Industry",
+    "country": "Malaysia",
+    "sector": "Electronics / EMS",
+    "ticker": "BURSA:6963",
+    "currency": "MYR",
+    "reported_unit_scale": 1000,
+    "fiscal_year_end": "31 July",
+    "source_url": "https://www.insage.com.my/BursaNews/Attachment/202511/20251128/VS-AN20251128A1-2.pdf",
+    "source_locator": "Annual Report 2025 Part 2, printed pp.162,170 (PDF pp.56,64); note 7, PDF p.79, printed p.185",
+    "scope_notes": "P&L continuing operations. Cash CapEx follows group cash-flow line; FY2024 included discontinued operations without a separate cash-capex split. FY ends July; USD displays use calendar-year average FX proxy. FY2025 includes new Philippines production capacity, so Malaysia domicile does not locate all investment.",
+    "years": {
+      "2024": {
+        "revenue": 4248052,
+        "cogs": 3852031,
+        "selling": 23685,
+        "administration": 114475,
+        "sga": 138160,
+        "capex": 139092
+      },
+      "2025": {
+        "revenue": 3787833,
+        "cogs": 3556791,
+        "selling": 25022,
+        "administration": 110802,
+        "sga": 135824,
+        "capex": 272586
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Wages, employee benefits and defined-contribution plans",
+        "scope": "All functions, including production; not SG&A-only",
+        "values": [
+          599919,
+          615396
+        ]
+      }
+    ]
+  },
+  {
+    "key": "TRIS",
+    "company": "Trisula International",
+    "country": "Indonesia",
+    "sector": "Textiles / garments",
+    "ticker": "IDX:TRIS",
+    "currency": "IDR",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.trisula.co.id/wp-content/uploads/2026/04/AR-SR-2025-TRIS-E-Reporting-010426-comp.pdf",
+    "source_locator": "Annual Report 2025, PDF pp.257,261; financial statements pp.3,7; notes 30–31, PDF pp.377–378",
+    "scope_notes": "SG&A sums selling/marketing and administration, excluding separately presented final tax. CapEx includes PPE, PPE advances and explicitly disclosed intangible purchases. Group includes garment manufacturing, textile operations and branded apparel retail.",
+    "years": {
+      "2024": {
+        "revenue": 1518058140222,
+        "cogs": 1123634145438,
+        "selling": 118178483274,
+        "administration": 156665859721,
+        "sga": 274844342995,
+        "capex": 66502071770
+      },
+      "2025": {
+        "revenue": 1733311160699,
+        "cogs": 1270095001914,
+        "selling": 146199064060,
+        "administration": 174507602124,
+        "sga": 320706666184,
+        "capex": 80917112605
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotion",
+        "scope": "Within selling and marketing",
+        "values": [
+          9828257077,
+          9244327975
+        ]
+      },
+      {
+        "metric": "Salaries and allowances",
+        "scope": "Selling and marketing plus G&A",
+        "values": [
+          116882013191,
+          128192067076
+        ]
+      }
+    ]
+  },
+  {
+    "key": "SNNP",
+    "company": "Srinanaporn Marketing",
+    "country": "Thailand",
+    "sector": "Food and beverages",
+    "ticker": "SET:SNNP",
+    "currency": "THB",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://hub.optiwise.io/en/documents/202918/download",
+    "source_locator": "Issuer-hosted Form 56-1 One Report 2025, PDF pp.160,167; official resource-center download; nature-expense note, official consolidated notes download 209791",
+    "scope_notes": "Uses audited net sales, not total revenue including other income. Cash CapEx includes PPE plus intangible purchases. The official resource-center link resolves to the Optiwise document host.",
+    "years": {
+      "2024": {
+        "revenue": 5947647154,
+        "cogs": 4187118796,
+        "selling": 725500236,
+        "administration": 242178823,
+        "sga": 967679059,
+        "capex": 105700835
+      },
+      "2025": {
+        "revenue": 5623977946,
+        "cogs": 3962540295,
+        "selling": 742456745,
+        "administration": 263608963,
+        "sga": 1006065708,
+        "capex": 222925448
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Employee benefit expense",
+        "scope": "All functions, including production; notes converted from THB thousands to THB",
+        "values": [
+          1145644000,
+          1198333000
+        ]
+      }
+    ]
+  },
+  {
+    "key": "GJTL",
+    "company": "Gajah Tunggal",
+    "country": "Indonesia",
+    "sector": "Tyres",
+    "ticker": "IDX:GJTL",
+    "currency": "IDR",
+    "reported_unit_scale": 1000000,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.gt-tires.com/wp-content/uploads/2026/07/AR-GT-2025-1.pdf",
+    "source_locator": "Annual Report 2025, PDF pp.149,151; notes 31–32; PDF p.220 (notes 31–32)",
+    "scope_notes": "Predominantly finished tyres; includes captive cord/synthetic-rubber support activities. Cash CapEx includes separate PPE purchases and PPE advances. It is not the higher accrual-based segment CapEx figure.",
+    "years": {
+      "2024": {
+        "revenue": 18029150,
+        "cogs": 14150111,
+        "selling": 986100,
+        "administration": 710437,
+        "sga": 1696537,
+        "capex": 1421284
+      },
+      "2025": {
+        "revenue": 17664196,
+        "cogs": 14111546,
+        "selling": 983789,
+        "administration": 775818,
+        "sga": 1759607,
+        "capex": 2270645
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Advertising and promotion",
+        "scope": "Within selling expenses",
+        "values": [
+          64829,
+          68960
+        ]
+      },
+      {
+        "metric": "Salaries and allowances",
+        "scope": "Selling plus G&A",
+        "values": [
+          615147,
+          662258
+        ]
+      },
+      {
+        "metric": "Office expenses",
+        "scope": "Selling plus G&A office expenses; a narrow line, not total overhead",
+        "values": [
+          45010,
+          50318
+        ]
+      }
+    ]
+  },
+  {
+    "key": "IMI",
+    "company": "Integrated Micro-Electronics",
+    "country": "Philippines",
+    "sector": "Electronics / EMS",
+    "ticker": "PSE:IMI",
+    "currency": "USD",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://www.global-imi.com/sites/default/files/2025%20SEC%20Form%2017%20A%20Integrated%20Micro%20Electronics%20Inc%20Final%20with%20GFFS%20and%20Parent%20AFS.pdf",
+    "source_locator": "2025 SEC Form 17-A, consolidated FS PDF pp.92,97; note 21; PDF p.147 (note 21)",
+    "scope_notes": "Operating expenses correspond to general/administrative expenses under its disclosed policy. Use the restated comparative in the 2025 filing. Changes in group perimeter and client-owned equipment can affect manufacturing-model comparisons; this data does not isolate domestic plants.",
+    "years": {
+      "2024": {
+        "revenue": 1098692652,
+        "cogs": 1012178684,
+        "selling": null,
+        "administration": null,
+        "sga": 110211979,
+        "capex": 9864391
+      },
+      "2025": {
+        "revenue": 996302665,
+        "cogs": 898938606,
+        "selling": null,
+        "administration": null,
+        "sga": 66048454,
+        "capex": 8082831
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Salaries, wages and benefits",
+        "scope": "Within operating expenses; excludes production payroll in COGS",
+        "values": [
+          55340658,
+          37860984
+        ]
+      },
+      {
+        "metric": "Production salaries, wages and benefits",
+        "scope": "Already in COGS; not added to operating expenses again",
+        "values": [
+          149791634,
+          139775240
+        ]
+      }
+    ]
+  },
+  {
+    "key": "TCM",
+    "company": "Thanh Cong Textile Garment",
+    "country": "Vietnam",
+    "sector": "Textiles / garments",
+    "ticker": "HOSE:TCM",
+    "currency": "VND",
+    "reported_unit_scale": 1,
+    "fiscal_year_end": "31 December",
+    "source_url": "https://cdn.financialreports.eu/financialreports/media/filings/66999/2026/RNS/66999_rns_2026-03-24_3cf2b967-b89a-425e-9ba3-174d384eb255.pdf",
+    "source_locator": "Company-signed audited consolidated financial statements, printed pp.8–9 (PDF pp.10–11); auditor PwC Vietnam; printed pp.49–51, notes 31–32 and 35 (nature expenses)",
+    "scope_notes": "VAS consolidated statements. Cash CapEx proxy is purchases of fixed assets and other long-term assets, broader than PPE alone. Original signed filing hosted by FinancialReports; income/cash pages independently read via OCR.",
+    "years": {
+      "2024": {
+        "revenue": 3810451106702,
+        "cogs": 3193788377991,
+        "selling": 154257848574,
+        "administration": 149830742745,
+        "sga": 304088591319,
+        "capex": 237180366398
+      },
+      "2025": {
+        "revenue": 3644420289027,
+        "cogs": 3051533042646,
+        "selling": 145959618051,
+        "administration": 138372077998,
+        "sga": 284331696049,
+        "capex": 225965397467
+      }
+    },
+    "expense_details": [
+      {
+        "metric": "Staff costs",
+        "scope": "Selling plus G&A",
+        "values": [
+          186094216566,
+          191468385344
+        ]
+      },
+      {
+        "metric": "Staff costs by factor",
+        "scope": "All operating functions, including production; overlaps selling/G&A staff",
+        "values": [
+          1030194883776,
+          1051651284967
+        ]
+      },
+      {
+        "metric": "Office equipment expense",
+        "scope": "G&A narrow expense line; not total office overhead",
+        "values": [
+          3542696309,
+          2917973678
+        ]
+      }
+    ]
+  }
+]
