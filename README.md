@@ -49,12 +49,14 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 
 [Read the 7–12 December work plan](docs/qnx-conveyor-plan.md).
 
+[Assistant-first checklist and the later user batch](docs/assistant-first-checklist.md): prepare the cloud implementation first, then group the licence, Codespace, QNX build and review actions.
+
 ## Where the work runs
 
 | Work | Location | Status |
 | --- | --- | --- |
 | Native C controller and virtual device model | Cloud Linux / Codespaces | Implemented and tested in the development cloud environment |
-| Browser HMI and SVG conveyor | Browser connected to the cloud preview | Implemented; manual review in the user's Codespace is next |
+| Browser HMI and SVG conveyor | Browser connected to the cloud preview | Implemented; user opened and operated the preview on 8 December |
 | Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Adapter command prepared; compiler access blocked |
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
 | Real Modbus TCP and MQTT connections | Cloud Linux | Planned; current badges correctly show not connected |
@@ -138,5 +140,5 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **7 December 2026**. The QNX gate remains blocked; the host preview is ready for the user's Codespace check.
+Latest implementation checkpoint: **7 December 2026**. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Planning update: **9 December** — remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
