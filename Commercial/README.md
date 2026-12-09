@@ -1,6 +1,8 @@
 # Commercial — Everyware: Garbage Collector
 
-[Slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)
+[PDF slides](Everyware-Commercial-FY2024-FY2025.pdf) · [Editable slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)
+
+[![Open the 20-slide Commercial PDF](slides-preview.png)](Everyware-Commercial-FY2024-FY2025.pdf)
 
 **Commercial question:** Where can connected equipment and AI create measurable operating value, and how should we sell it? This is a separate commercial research section of the virtual conveyor workbench.
 
@@ -54,7 +56,7 @@ A hypothetical line with $20m annual sales loses 1% of sales to a defined reject
 - [expense_detail.csv](expense_detail.csv): 72 non-additive component observations, with payroll/marketing/office scope.
 - [food_country_comparison.csv](food_country_comparison.csv): transparent two-issuer weighted comparisons.
 - [raw_data.json](raw_data.json), [fx_rates.json](fx_rates.json), [analyze.py](analyze.py): reproducible inputs and calculations.
-- [Slide outline and data](SLIDES.md), [editable slide deck](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20).
+- [20-slide PDF](Everyware-Commercial-FY2024-FY2025.pdf), [slide outline and data](SLIDES.md), [editable slide deck](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20).
 
 IDR stays in rupiah; other currencies are translated to USD using documented annual averages. Public reports do not consistently isolate office-only overhead or all-company marketing/payroll. NR means not separately disclosed/extracted, not zero. See the methodology before citing a country comparison.
 

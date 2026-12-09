@@ -1,8 +1,8 @@
 # Commercial slide deck
 
-[Open the editable slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20)
+[Open / download the 20-slide PDF](Everyware-Commercial-FY2024-FY2025.pdf) · [Open the editable slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20)
 
-All tables and charts are editable native slide objects. Source URLs and extraction page locators accompany the relevant slides in speaker notes. Full exact data is in the CSV/JSON files.
+The PDF is a visual copy of all 20 slides with navigation bookmarks. Tables and charts remain editable in the linked native deck. Source URLs and extraction page locators accompany the relevant slides in its speaker notes; PDF source footers link to SOURCES.md. Full exact data is in the CSV/JSON files.
 
 ## 1. Everyware Commercial
 

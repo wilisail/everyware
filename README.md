@@ -1,6 +1,6 @@
 # Everyware: Garbage Collector
 
-[Workbench](#open-the-working-preview-in-your-codespace) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20).
+[Workbench](#open-the-working-preview-in-your-codespace) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
 **Everyware explores how AI can become useful across connected equipment in factories, warehouses and shops.** The aim is to help people see what is happening, spot exceptions and coordinate useful actions across devices. We begin with a fully virtual conveyor separator to learn the control, communication and monitoring behind that vision. This workbench is a foundation for later camera-based inspection and AI-assisted operations, with defined controller behaviour, visible alarms and clear points for operator intervention.
 

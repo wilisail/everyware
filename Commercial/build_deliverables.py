@@ -99,7 +99,8 @@ sources += ['## Official exchange-rate sources','',
 (ROOT/'SOURCES.md').write_text('\n'.join(sources))
 
 summary=['# Commercial — Everyware: Garbage Collector','',
- f'[Slides]({DECK_URL}) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)','',
+ f'[PDF slides](Everyware-Commercial-FY2024-FY2025.pdf) · [Editable slides]({DECK_URL}) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)','',
+ '[![Open the 20-slide Commercial PDF](slides-preview.png)](Everyware-Commercial-FY2024-FY2025.pdf)','',
  '**Commercial question:** Where can connected equipment and AI create measurable operating value, and how should we sell it? This is a separate commercial research section of the virtual conveyor workbench.','',
  '## Article note: the budget becomes the workflow','',
  f'In [“Sarah’s Wager” by Dom Cooke, Colossus, July 2026]({ARTICLE}), Mike Vernal recalls Jensen Huang expanding the technology opportunity from corporate software budgets toward “essentially all of OpEx and all of CapEx.” The article also follows Sarah Guo’s argument that builders still have to place agents inside actual clinical, legal, support, finance and manufacturing workflows. Her mother’s advice emphasises people and sales management.','',
@@ -131,7 +132,7 @@ summary += ['',
  '- [expense_detail.csv](expense_detail.csv): 72 non-additive component observations, with payroll/marketing/office scope.',
  '- [food_country_comparison.csv](food_country_comparison.csv): transparent two-issuer weighted comparisons.',
  '- [raw_data.json](raw_data.json), [fx_rates.json](fx_rates.json), [analyze.py](analyze.py): reproducible inputs and calculations.',
- '- [Slide outline and data](SLIDES.md), [editable slide deck]('+DECK_URL+').','',
+ '- [20-slide PDF](Everyware-Commercial-FY2024-FY2025.pdf), [slide outline and data](SLIDES.md), [editable slide deck]('+DECK_URL+').','',
  'IDR stays in rupiah; other currencies are translated to USD using documented annual averages. Public reports do not consistently isolate office-only overhead or all-company marketing/payroll. NR means not separately disclosed/extracted, not zero. See the methodology before citing a country comparison.','',
  'Prepared 9 December 2026. [Return to the technical workbench](../README.md).']
 (ROOT/'README.md').write_text('\n'.join(summary))
@@ -241,8 +242,8 @@ add('table','Keep the evidence trail with the competitiveness pitch','Annual-ave
 
 assert len(slides)==20
 (ROOT/'slide_spec.json').write_text(json.dumps(slides,ensure_ascii=False,indent=2))
-outline=['# Commercial slide deck','',f'[Open the editable slides]({DECK_URL})','',
-         'All tables and charts are editable native slide objects. Source URLs and extraction page locators accompany the relevant slides in speaker notes. Full exact data is in the CSV/JSON files.','']
+outline=['# Commercial slide deck','',f'[Open / download the 20-slide PDF](Everyware-Commercial-FY2024-FY2025.pdf) · [Open the editable slides]({DECK_URL})','',
+         'The PDF is a visual copy of all 20 slides with navigation bookmarks. Tables and charts remain editable in the linked native deck. Source URLs and extraction page locators accompany the relevant slides in its speaker notes; PDF source footers link to SOURCES.md. Full exact data is in the CSV/JSON files.','']
 for i,s in enumerate(slides,1):
     outline += [f"## {i}. {s['title']}",'',s['subtitle'],'']
     if s.get('note'): outline += [s['note'],'']
