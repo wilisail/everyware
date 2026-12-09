@@ -1,6 +1,6 @@
 # Commercial — Everyware: Garbage Collector
 
-[PDF slides](Everyware-Commercial-FY2024-FY2025.pdf) · [Editable slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)
+[Fraud cases and controls](FRAUD_CASES.md) · [PDF slides](Everyware-Commercial-FY2024-FY2025.pdf) · [Editable slides](https://chatgpt.com/space/page_5acf99539fd481918e1d3f6da739db20) · [Full company comparison](COMPARISON.md) · [Expense details](EXPENSE_DETAILS.md) · [Methodology](METHODOLOGY.md) · [Sources](SOURCES.md)
 
 [![Open the 20-slide Commercial PDF](slides-preview.png)](Everyware-Commercial-FY2024-FY2025.pdf)
 
@@ -32,6 +32,12 @@ The six-country food/beverage core has two listed issuers per country. Figures b
 **Hypothesis 2 — Vietnam and Malaysia have stronger CapEx:** Malaysia’s food sample has higher cash CapEx/sales than Indonesia in both years, led by F&N’s expansion; Vietnam’s is lower in both years. The evidence does not support the combined claim. Gajah Tunggal’s 2025 cash CapEx/sales is 12.85%, above Goodyear’s 4.52%: sector and investment cycle matter.
 
 **Geography matters:** V.S. Industry is Malaysian-listed, but its FY2025 expansion includes the Philippines. These group accounts cannot identify destination-country industrial investment.
+
+## Fraud and operational leakage
+
+[Read the 2025–2026 fraud cases and proposed controls](FRAUD_CASES.md): seven reported cases covering production materials, warehouse stock, distribution credit, procurement, delivery, returns and external payment diversion.
+
+The commercial question is whether goods, documents and money reconcile across independent handovers. The note separates reported allegations and losses from our proposed digital, AI and hardware controls. It does not infer fraud from company margins or claim that these controls are already implemented in Everyware.
 
 ## How to use this in a pitch
 
