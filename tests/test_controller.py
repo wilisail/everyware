@@ -108,7 +108,7 @@ class ConveyorTests(unittest.TestCase):
         result = self.model.snapshot()
         self.assertEqual((result["plastic"], result["other"]), (1, 1))
         self.assertEqual(result["qnx"], "not validated")
-        self.assertEqual(result["modbus"], "not connected")
+        self.assertEqual(result["modbus"], "connected")
         self.assertEqual(result["mqtt"], "not connected")
     def test_fault_freezes_item_and_reset_does_not_restart(self):
         self.model.command("add_plastic")

@@ -8,7 +8,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Part 1 — controller / PLC concepts complete, 9 December 2026.** The native C controller, live PLC scan panel, editable timer settings, held-photoeye exercise and [Structured Text comparison](plc/ConveyorControl.st) are available. **18 controller/simulation tests** and a live HTTP exercise passed in the development cloud environment. The ST file is explanatory; the executed runtime is C on Linux. QNX compilation and runtime remain **blocked / not validated**. Modbus and MQTT are **not connected yet**.
+**Status: Parts 1–2 complete, 9 December 2026 — cumulative assistant delivery 23%.** The native C controller now receives sensor values and returns belt/gate commands through **real loopback Modbus TCP**. A live register map, output readback, actual frame tail and real disconnect/reconnect exercise accompany the PLC scan panel, editable timers and [Structured Text comparison](plc/ConveyorControl.st). **26 controller/protocol tests** and a live HTTP/protocol exercise passed in the development cloud environment. Your guided exercises remain pending. The executed controller is C on Linux; the ST file is explanatory. QNX compilation/runtime remain **blocked / not validated**; MQTT is **not connected yet**.
 
 ## Open the working preview in your Codespace
 
@@ -19,18 +19,20 @@ git pull --ff-only
 python3 tools/workbench.py serve
 ```
 
-The startup action builds the C controller for cloud Linux and serves the preview. Open **Ports → 8000 → Open in Browser**. Keep the port private for your own learning session.
+Startup prepares the small pinned Modbus dependency in a cloud `.venv`, builds C and serves the preview. Open **Ports → 8000 → Open in Browser**. Keep the preview private. Modbus binds only to **127.0.0.1:1502**; do not forward that port.
 
 1. Click **+ Plastic bottle** and **+ Other item**.
 2. Click **Start belt** and watch them reach their bins.
 3. Try **Simulate jam**: movement stops.
 4. Click **Clear jam**, then **Reset fault**, then **Start belt**.
-5. Try **Lose input link**, restore it, reset, and start again.
+5. Try **Disconnect Modbus → Reconnect Modbus → Reset fault → Start belt**. Reconnection alone must not restart it.
 6. Inspect **PLC scan: inputs → logic → outputs**. Try **Hold photoeye**, then **Release photoeye → Reset fault → Start belt**.
 
 [Part 1 PLC exercise](docs/plc-controller.md): follow a decision, read the state transitions and change one timer in the Codespaces editor.
 
-This starter needs Python 3.10+ and a C compiler in the cloud workspace; it has no third-party Python/JavaScript dependencies or model downloads. The default Codespaces Linux image is the intended starting environment. A new Codespace can use the included configuration; an existing one can use the commands above without rebuilding its container.
+[Part 2 Modbus exercise](docs/modbus-tcp.md): read presence/class registers and gate coils, inspect actual frames and recover from a real TCP outage.
+
+This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. Its only runtime package is the small, pure-Python **pyModbusTCP 0.3.1** library (MIT), installed automatically by `serve`, `test` or `inspect`. There are no frontend packages, model downloads or paid APIs. The default Codespaces Linux image is the intended starting environment; an existing Codespace can use the commands above without rebuilding its container. If setup fails, retain the error output rather than changing firewall settings or installing on the laptop.
 
 Use **Ctrl+C** to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
 
@@ -45,7 +47,7 @@ Target category: **Developer Tooling & Host Tools** in the [QNX Global Hackathon
 - Animated plastic/non-plastic items, one belt, a diverter and two bins.
 - Start, stop and reset; item counts; one jam condition.
 - Defined states, timers and interlocks; stop on lost or stale inputs.
-- Planned: actual Modbus TCP traffic between software components.
+- Actual Modbus TCP sensor reads, coil/status writes, verified readback and bounded frame capture.
 - Planned: actual MQTT publish/subscribe for status and events.
 - Browser HMI, alarms and a small event history.
 - A shared C control core, host simulation and genuine QNX build/report functionality.
@@ -66,7 +68,8 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | Browser HMI and SVG conveyor | Browser connected to the cloud preview | Implemented; user opened and operated the preview on 8 December |
 | Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Adapter command prepared; compiler access blocked |
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
-| Real Modbus TCP and MQTT connections | Cloud Linux | Planned; current badges correctly show not connected |
+| Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
+| MQTT broker and clients | Cloud Linux | Planned; not connected |
 
 **Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
@@ -81,7 +84,7 @@ Use [GitHub Codespaces](https://github.com/codespaces): a cloud Linux developmen
 1. Open this repository and select **Code → Codespaces**.
 2. Choose **New with options** if needed and select the **2-core** machine.
 3. Create the codespace on the chosen branch. A repository must have an initial commit.
-4. Once project startup configuration has been implemented, launch the prepared task and open the dashboard from the **Ports** panel.
+4. Run `python3 tools/workbench.py serve` and open port **8000** from the **Ports** panel.
 5. Commit/push work to GitHub and stop the codespace when finished. A codespace checkout does not automatically receive later repository changes.
 
 GitHub Free personal accounts currently include **120 core-hours per month** (about 60 running hours on two cores) and **15 GB-month of storage**. The planned 18 hours would use about 36 core-hours on two cores, excluding additional idle/setup time. Actual free availability depends on remaining monthly compute and storage allowances. Keep paid usage disabled and check the billing/usage page before starting.
@@ -97,6 +100,7 @@ The assistant can work on authorized repository changes and ordinary tests in it
 - No browser-based ML model loading, training or inference.
 - One active item and a queue of at most 12 items.
 - A maximum of 60 in-memory log entries.
+- At most 16 captured Modbus gateway frames; the register/trace tables render only when expanded.
 - Simulation ticks at 10 Hz; visible browser polling is about 5 Hz, reduced when the page is hidden.
 - No per-poll terminal logging, external font downloads or graphics frameworks.
 - One small C compile per explicit startup/build action.
@@ -108,12 +112,11 @@ These limits reduce resource pressure; they do not guarantee that every browser/
 
 | Component | Upstream repository | Role |
 | --- | --- | --- |
-| Node-RED | https://github.com/node-red/node-red | Visual flow wiring; Apache-2.0 |
-| FlowFuse Dashboard | https://github.com/FlowFuse/node-red-dashboard | Browser HMI; Apache-2.0 |
-| node-red-contrib-modbus | https://github.com/BiancoRoyal/node-red-contrib-modbus | Modbus TCP clients/server and learning examples; BSD-3-Clause |
-| Mosquitto | https://github.com/eclipse-mosquitto/mosquitto | MQTT broker; retain applicable upstream notices |
+| pyModbusTCP 0.3.1 | https://github.com/sourceperl/pyModbusTCP/tree/v0.3.1 | **In use:** pure-Python Modbus client/server; MIT; [retained notice](third_party/pyModbusTCP-LICENSE.txt) |
+| Mosquitto | https://github.com/eclipse-mosquitto/mosquitto | Candidate for the later MQTT broker; not installed/connected by this milestone |
+| Node-RED / FlowFuse Dashboard | https://github.com/FlowFuse/node-red-dashboard | Optional later flow/HMI tools; not needed for the current lightweight preview |
 
-These are planned integration components. The current Day 1 preview uses a small Python HTTP server and SVG while the C controller and adapter interface are established. It does not yet use Node-RED or connect the protocol packages. For the next integration stage, use the included Modbus client/server examples to avoid maintaining a second network-device implementation. Using the open-source FlowFuse Dashboard component does not require purchasing FlowFuse's hosted service.
+The working preview keeps the small Python HTTP server and SVG. Reusing pyModbusTCP supplies the actual protocol implementation without adding a visual-flow platform, frontend framework or custom Modbus codec. Device/gateway integration, the register map and failure tests are in this repository. See [NOTICE](NOTICE) for third-party rights.
 
 Our original work will be the controller, conveyor scenarios, integration, replay/testing workflow and QNX build/report functionality. An upstream contribution is not a separate requirement of the chosen Developer Tooling category.
 
@@ -147,6 +150,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **9 December 2026** — the first controller/PLC-concepts preparation milestone is complete; see the [PLC guide](docs/plc-controller.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **9 December 2026** — controller/PLC concepts and real Modbus TCP preparation are complete; see the [PLC guide](docs/plc-controller.md) and [Modbus guide](docs/modbus-tcp.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
 

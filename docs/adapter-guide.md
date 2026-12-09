@@ -20,7 +20,9 @@ python3 tools/workbench.py serve
 
 Open **Ports → 8000 → Open in Browser**. No local machine setup is required.
 
-The server builds the host C executable before starting. It then keeps one C process alive. Python advances the virtual device model and exchanges line-delimited inputs/outputs with that process. The browser renders the state using a small SVG; there are no ML weights, WebGL engines or external frontend packages.
+Startup prepares the pinned pyModbusTCP dependency in a cloud `.venv`, builds C and keeps one C process alive. Python publishes virtual plant inputs to a loopback Modbus device; the gateway reads them over TCP and passes samples to C through its line interface. C decisions return through TCP coil/status writes and verified readback. The plant moves/routes using device coils. The browser uses a small SVG; there are no ML weights, WebGL engines or external frontend packages.
+
+Forward only HMI port **8000**. Modbus stays on **127.0.0.1:1502**. See the [Part 2 map and actual frame guide](modbus-tcp.md).
 
 Stop the app with Ctrl+C; separately stop the Codespace when finished.
 
@@ -29,11 +31,12 @@ Stop the app with Ctrl+C; separately stop the Codespace when finished.
 ```sh
 python3 tools/workbench.py status
 python3 tools/workbench.py build --target host
-python3 -m unittest discover -s tests -v
+python3 tools/workbench.py test
+python3 tools/workbench.py inspect
 python3 tools/workbench.py build --target qnx
 ```
 
-The last command requires an already configured, supported and licensed QNX development environment. It does not acquire, activate or download the proprietary SDK.
+`inspect` reads the running Modbus device with an independent read-only client; start the preview first. The last command requires an already configured, supported and licensed QNX development environment. It does not acquire, activate or download the proprietary SDK.
 
 Without qcc, its report contains:
 
@@ -76,7 +79,7 @@ Verified on 7 December 2026 in the development cloud environment:
 
 An automated browser-rendering check could not run because this execution environment has no installed browser binary. Manual layout/interaction review in the user's Codespace remains pending.
 
-No QNX compilation or runtime has succeeded. No actual Modbus/MQTT connection exists yet. The preview explicitly displays these states.
+At that historical checkpoint no QNX compilation/runtime or Modbus/MQTT connection had succeeded. The current Modbus status is established below.
 
 ## Part 1 verification — 9 December 2026
 
@@ -85,6 +88,14 @@ No QNX compilation or runtime has succeeded. No actual Modbus/MQTT connection ex
 - Live HTTP startup, both bins, PLC values, held-eye timeout and clear/reset/separate-start recovery passed; an unknown command returned HTTP 400.
 - Browser JavaScript syntax passed. A new rendered-browser visual review and execution of the explanatory ST file are not claimed.
 - QNX compilation/runtime and Modbus/MQTT connectivity retain their separate unvalidated/unconnected statuses.
+
+## Part 2 verification — 9 December 2026
+
+- **26 controller/protocol tests passed**, including real loopback TCP, independent reads, actual frame bytes/function codes, failed-write fail-stop, illegal addresses and disconnect/reconnect recovery.
+- A live HTTP/protocol exercise verified both bins, readable map values, real server loss, stale readback, blocked reset and reconnect/reset/separate-start behaviour.
+- Browser JavaScript syntax and a DOM harness checked live register/trace rendering. A newly rendered-browser visual review is not claimed.
+- Disconnect stops the actual server. The model clears its coils locally as an explicit simulation fail-stop; it does not claim a successful network write during an outage.
+- QNX compilation/runtime remain unvalidated and MQTT remains unconnected. The Modbus library/gateway have been exercised on Linux only.
 
 ## Submission scope
 

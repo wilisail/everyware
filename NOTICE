@@ -1,2 +1,7 @@
 The MIT licence applies to original Everyware source code and documentation. Third-party components and supplied illustration assets retain their respective owners' rights and applicable licences; this repository does not relicense them. No proprietary QNX SDK, licence credentials or system image is included.
 
+The cloud protocol adapter depends on pyModbusTCP 0.3.1, MIT licensed,
+Copyright (c) 2014 l.lefebvre.
+Upstream: https://github.com/sourceperl/pyModbusTCP/tree/v0.3.1
+Installed separately through requirements.txt; its source is not vendored here.
+The upstream licence text is retained in third_party/pyModbusTCP-LICENSE.txt.

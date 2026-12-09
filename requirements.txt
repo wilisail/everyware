@@ -1,0 +1,2 @@
+# Pure-Python Modbus TCP client/server. MIT; see NOTICE.
+pyModbusTCP==0.3.1

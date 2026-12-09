@@ -25,6 +25,8 @@ The normal model tick advances simulated time by 100 ms. Operator commands also 
 
 The **Hold photoeye** button deliberately overrides the position-based input for learning, using the current item's class or `other` when no item is active. The screen labels the override. It is not camera recognition.
 
+**Part 2 transport update:** sensor inputs now reach C through real Modbus TCP reads; commands return through coil writes and verified readback. The plant uses device coils for movement/routing. Start/Stop/Reset remain supervisory commands. See the [Modbus guide](modbus-tcp.md); the control rules below are unchanged.
+
 ## States and priorities
 
 ```mermaid
@@ -125,11 +127,10 @@ On 9 December 2026, the development cloud environment passed:
 Reproduce the code checks in the Codespace:
 
 ```sh
-python3 tools/workbench.py build --target host
-python3 -m unittest discover -s tests -v
+python3 tools/workbench.py test
 ```
 
-This completes the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Modbus, MQTT, genuine QNX compilation and QNX OS execution retain their separate statuses.
+This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Part 2 subsequently adds verified cloud Modbus TCP and brings assistant delivery to **23%**. MQTT, genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 26 controller/protocol tests.
 
 ## Primary references
 

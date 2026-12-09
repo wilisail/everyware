@@ -14,11 +14,12 @@ button{font:inherit;font-size:13px;border-radius:6px;border:1px solid #cad6dd;ba
 svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:inherit;font-size:13px;fill:#526775}.belt{fill:none;stroke:#d9e3e7;stroke-width:60;stroke-linejoin:round;stroke-linecap:round}.track{fill:none;stroke:#8d9fa9;stroke-width:1.5;stroke-dasharray:8 9}
 .lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lower .panel{margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{font-size:11px;border:1px solid #d4dfe4;padding:6px 9px;border-radius:5px;background:#f5f8f9}.events{list-style:none;padding:0;margin:12px 0 0;max-height:225px;overflow:auto}.events li{font-size:12px;padding:9px 0;border-bottom:1px solid #edf1f3;display:flex;gap:12px}.time{font-variant-numeric:tabular-nums;color:#758994;min-width:48px}h2{font-size:15px;margin:0}.help{font-size:12px;color:#647984;line-height:1.6;margin-top:12px}.state{display:flex;align-items:center;gap:8px}footer{padding:20px 0;font-size:12px;color:#7b8d97}
 .learning-scroll{overflow-x:auto}.learning-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;line-height:1.6}.learning-table th,.learning-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #dce4e7}.learning-table th{color:#233d4b;background:#f5f8f9}.learning-table td:first-child{font-weight:650;white-space:nowrap}.learning-table td{min-width:150px}.learning-note summary{font-size:15px;font-weight:650;cursor:pointer}.learning-note p{margin-top:12px}
+.protocol-table td{min-width:0}.protocol-table code{font-size:11px;overflow-wrap:anywhere;white-space:normal}.protocol-details{margin-top:16px}.protocol-details summary{cursor:pointer;font-size:13px;font-weight:650}.protocol-status{margin:12px 0 0}.stale{color:#a43131}.protocol-table td:last-child{min-width:180px}
 @media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.tag{display:none}header{padding:20px 24px}h1{font-size:23px}.panel{padding:14px}main{padding:0 14px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">Everyware: Garbage Collector</div><div class="sub">Virtual waste sorting / conveyor workbench</div></div><span class="tag">Linux host simulation · native C controller</span></header>
+<header><div><div class="brand">Everyware: Garbage Collector</div><div class="sub">Virtual waste sorting / conveyor workbench</div></div><span class="tag">Cloud Linux · C + Modbus TCP</span></header>
 <main>
 <div class="intro"><div><h1>See the signal. Follow the decision.</h1><p>A virtual waste-sorting line for learning control states, timers, interlocks and connected equipment.</p></div></div>
 <div class="cards">
@@ -41,7 +42,7 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <rect x="850" y="278" width="115" height="90" rx="7" fill="#e6f5ec" stroke="#79b89c"/><text x="865" y="312">PLASTIC BIN</text><text id="plasticSvg" x="897" y="342" style="font-size:23px;fill:#197e5b">0</text>
 <text id="gateText" x="686" y="260">Gate: other</text><g id="items"></g>
 </svg>
-<div class="row"><span class="help" id="sensor">Photoeye: clear</span><span class="help" id="connection">Simulated input link: healthy</span><span class="help" id="fault">No active fault</span></div>
+<div class="row"><span class="help" id="sensor">Controller photoeye input: waiting</span><span class="help" id="connection">Modbus TCP: waiting</span><span class="help" id="fault">No active fault</span></div>
 <div id="message" class="notice" role="status" aria-live="polite"></div>
 </section>
 <section class="panel" aria-labelledby="plc-heading">
@@ -60,24 +61,44 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </div>
 <p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/plc-controller.md" target="_blank" rel="noopener">PLC exercise and timer settings</a> · <a href="https://github.com/wilisail/everyware/blob/main/plc/ConveyorControl.st" target="_blank" rel="noopener">Structured Text comparison</a>. The executed controller is C on cloud Linux; the ST file is a reading example.</p>
 </section>
+<section class="panel" aria-labelledby="modbus-heading">
+<h2 id="modbus-heading">Modbus TCP: device values and actual frames</h2>
+<p class="help">The cloud gateway reads sensor registers over TCP, passes them to C, then writes and reads back belt/gate coils. The animation uses the device coils. Start/stop/reset are HMI commands to the controller.</p>
+<div class="chips">
+<span class="chip">Endpoint <b id="mbEndpoint">—</b></span><span class="chip">Unit <b id="mbUnit">—</b></span>
+<span class="chip">Exchange <b id="mbStatus">waiting</b></span><span class="chip">TX / RX frames <b id="mbFrames">—</b></span>
+<span class="chip">Completed scans <b id="mbExchanges">—</b></span><span class="chip">Failed exchanges <b id="mbFailures">—</b></span>
+<span class="chip">Readback sample <b id="mbSample">—</b></span><span class="chip">Device belt / gate <b id="mbActuators">—</b></span>
+</div>
+<p id="mbMessage" class="help protocol-status" role="status">Waiting for the first exchange.</p>
+<details class="protocol-details"><summary>Register map and last completed readback</summary>
+<p class="help">Addresses below start at zero; input registers, holding registers and coils are separate address spaces. After a disconnect these values remain visible as stale history. The simulator's local fail-stop can clear its coils while TCP is unavailable.</p>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Space</th><th scope="col">Address</th><th scope="col">Name</th><th scope="col">Readback</th><th scope="col">Meaning</th></tr></thead><tbody id="mbRegisters"></tbody></table></div>
+</details>
+<details class="protocol-details"><summary>Last 16 gateway frames</summary>
+<p class="help">Captured from the Modbus library's real send/receive hook. TX sends a request; RX receives a reply. Matching transaction IDs pair them. FC01 reads coils; FC03 reads status; FC04 reads inputs; FC15 writes coils; FC16 writes status. The browser shows a sampled tail, not every exchange.</p>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Direction</th><th scope="col">Transaction</th><th scope="col">Function</th><th scope="col">Bytes</th><th scope="col">Frame hex</th></tr></thead><tbody id="mbTrace"></tbody></table></div>
+</details>
+<p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/modbus-tcp.md" target="_blank" rel="noopener">Part 2 register guide and later 15–20 minute exercise</a>. Modbus stays on cloud loopback; only the HMI port needs a browser preview.</p>
+</section>
 <div class="lower">
 <section class="panel"><h2>Fault exercises</h2><p class="help">Queue an item and start the belt. A fault stops movement. Clear its cause, reset, then start again.</p>
-<div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Lose input link</button><button data-cmd="reconnect">Restore input link</button><button class="danger" data-cmd="hold_sensor">Hold photoeye</button><button data-cmd="release_sensor">Release photoeye</button></div>
+<div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Disconnect Modbus</button><button data-cmd="reconnect">Reconnect Modbus</button><button class="danger" data-cmd="hold_sensor">Hold photoeye</button><button data-cmd="release_sensor">Release photoeye</button></div>
 <p class="help">Hold photoeye forces a valid presence/class input for the exercise. After 3 seconds of running it trips SENSOR_STUCK. Release the eye, reset, then press Start. Reset cannot bypass a held eye.</p>
-<div class="chips"><span class="chip">QNX: not validated</span><span class="chip">Modbus: not connected</span><span class="chip">MQTT: not connected</span></div>
-<div class="help">This preview runs the C controller on Linux with software sensor inputs. Protocol connections and QNX verification are separate milestones.</div>
+<div class="chips"><span class="chip">QNX: not validated</span><span class="chip" id="modbusBadge">Modbus: waiting</span><span class="chip">MQTT: not connected</span></div>
+<div class="help">Disconnect stops the actual loopback Modbus server. Reconnect restores communication; then reset and press Start separately. The model's local fail-stop is an exercise behaviour, not a physical safety circuit.</div>
 </section>
 <section class="panel"><h2>Local simulation event log</h2><ul class="events" id="events"></ul></section>
 </div>
 <section class="panel learning-note">
 <details><summary>Learning notes: what each piece adds</summary>
-<p class="help">These exercises run in cloud Linux and this browser. The C controller and HMI are working; Modbus and MQTT are planned integrations. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
+<p class="help">These exercises run in cloud Linux and this browser. The C controller, HMI and Modbus TCP path are working; MQTT is planned. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
 <div class="learning-scroll"><table class="learning-table">
 <caption class="help">Roles in the conveyor and alternatives in a real factory</caption>
 <thead><tr><th scope="col">Piece</th><th scope="col">Conveyor impact</th><th scope="col">Without this piece</th></tr></thead>
 <tbody>
 <tr><th scope="row">Control / PLC role</th><td>Read the photoeye, time the gate and handle a jam.</td><td>Another controller must provide the sequence: a PLC, embedded computer, relays or another control system.</td></tr>
-<tr><th scope="row">Modbus TCP</th><td>Planned: read sensor values and write commands through registers.</td><td>The current direct software link still works. Real equipment needs this or another agreed protocol/wiring.</td></tr>
+<tr><th scope="row">Modbus TCP</th><td>Read presence/class registers, write belt/gate coils and inspect real TCP frames.</td><td>This preview stops and latches a link fault. A real machine could use another engineered protocol or direct wiring.</td></tr>
 <tr><th scope="row">MQTT</th><td>Planned: publish counts, state and alarm events to subscribers through a broker.</td><td>Local sorting can continue; dashboards or other equipment need another reporting path.</td></tr>
 <tr><th scope="row">HMI</th><td>Start/stop, inspect the gate and counts, and diagnose a fault.</td><td>Operators need another screen, buttons, indicators or terminal; controller operation is separate.</td></tr>
 <tr><th scope="row">SCADA-style supervision</th><td>Show alarms and a bounded event history.</td><td>Less operational context. A factory needs other tools for multi-line supervision and durable history.</td></tr>
@@ -93,6 +114,29 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 'use strict';
 var busy=false, svgNS='http://www.w3.org/2000/svg';
 function text(id,value){document.getElementById(id).textContent=value;}
+function tableRows(id,rows){
+ var body=document.getElementById(id);body.replaceChildren();
+ rows.forEach(function(values){var tr=document.createElement('tr');values.forEach(function(value){var td=document.createElement('td'),code=document.createElement('code');code.textContent=value;td.appendChild(code);tr.appendChild(td);});body.appendChild(tr);});
+}
+function renderModbus(data){
+ var io=data.modbus_io, actuators=data.actuators;
+ text('mbEndpoint',io.endpoint);text('mbUnit',io.unit_id);text('mbStatus',io.connected?'connected':'disconnected / stale');
+ document.getElementById('mbStatus').className=io.connected?'green':'stale';
+ text('mbFrames',io.tx_frames+' / '+io.rx_frames);text('mbExchanges',io.successful_exchanges);text('mbFailures',io.failed_exchanges);
+ text('mbSample',io.sample_time_ms===null?'none':io.sample_time_ms+' ms'+(io.stale?' (stale)':''));
+ text('mbActuators',(actuators.belt?'ON':'OFF')+' / '+(actuators.gate_plastic?'plastic':'other'));
+ text('modbusBadge','Modbus: '+(io.connected?'connected':'disconnected'));
+ text('mbMessage',io.connected?'Completed TCP read/write/readback. Device coils drive movement and routing.':
+  (io.error||'No completed exchange.')+' Last readback is stale.'+(io.model_fail_stop?' Simulator-local fail-stop has cleared its coils.':''));
+ document.getElementById('mbMessage').className='help protocol-status'+(io.stale?' stale':'');
+ if(document.getElementById('mbRegisters').closest('details').open){
+  tableRows('mbRegisters',io.registers.map(function(row){return [row.space,row.address,row.name,
+   row.value===null?'not read':String(Number(row.value))+(io.stale?' (stale)':''),row.meaning];}));
+ }
+ if(document.getElementById('mbTrace').closest('details').open){
+  tableRows('mbTrace',io.frames.map(function(frame){return [frame.direction,frame.transaction_id,'FC'+String(frame.function).padStart(2,'0'),frame.bytes,frame.hex];}));
+ }
+}
 function drawItem(item){
  var container=document.getElementById('items');container.replaceChildren();
  if(!item)return;
@@ -114,7 +158,7 @@ function render(data){
  text('plastic',data.plastic);text('other',data.other);text('queued',data.queued);
  text('plasticSvg',data.plastic);text('otherSvg',data.other);
  var plc=data.controller, inputs=plc.inputs||{}, timers=plc.timers||{};
- text('sensor','Photoeye: '+(inputs.photoeye?'item present':'clear')+(data.photoeye_forced?' (held for exercise)':''));
+ text('sensor','Controller photoeye input: '+(inputs.photoeye?'item present':'clear')+(data.link_ok?'':' (link unavailable)')+(data.photoeye_forced?' (held for exercise)':''));
  text('plcScan',plc.scan===undefined?'—':plc.scan);
  text('plcEye',inputs.photoeye?'ON':'OFF');
  text('plcClass',!inputs.photoeye?'none':inputs.item_kind===1?'1 / plastic':inputs.item_kind===2?'2 / other':'unknown');
@@ -122,12 +166,13 @@ function render(data){
  function ms(value){return value===undefined?'—':value+' ms';}
  text('plcHold',ms(timers.gate_hold_ms));text('plcRemaining',ms(timers.gate_remaining_ms));
  text('plcElapsed',ms(timers.sensor_elapsed_ms));text('plcTimeout',ms(timers.sensor_timeout_ms));
- text('connection','Simulated input link: '+(data.link_ok?'healthy':'lost'));
+ text('connection','Modbus TCP: '+(data.modbus_io.connected?'connected':'disconnected'));
  text('fault',data.controller.fault?'Fault: '+data.controller.fault:'No active fault');
- var isPlastic=data.controller.gate_plastic;
+ var isPlastic=data.actuators.gate_plastic;
  document.getElementById('gate').setAttribute('y2',isPlastic?230:180);
  text('gateText','Gate: '+(isPlastic?'plastic':'other'));
  drawItem(data.item);
+ renderModbus(data);
  var events=document.getElementById('events');events.replaceChildren();
  data.events.forEach(function(event){var li=document.createElement('li'),t=document.createElement('span'),m=document.createElement('span');
  t.className='time';t.textContent=event.time_s.toFixed(1)+'s';m.textContent=event.message;li.append(t,m);events.appendChild(li);});

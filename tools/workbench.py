@@ -3,17 +3,50 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import venv
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [ROOT / "src/controller.c", ROOT / "src/runner.c"]
 SOURCE_FILES = [ROOT / "src/controller.h", *SOURCES]
+
+def prepare_runtime():
+    """Keep the one small protocol dependency isolated in the cloud checkout."""
+    spec = next(line.strip() for line in (ROOT / "requirements.txt").read_text().splitlines()
+                if line.startswith("pyModbusTCP=="))
+    required = spec.split("==", 1)[1]
+    env = ROOT / ".venv"
+    runtime = env / "bin/python"
+    if Path(sys.prefix).resolve() == env.resolve():
+        try:
+            if importlib.metadata.version("pyModbusTCP") == required:
+                return
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    if not runtime.is_file():
+        print("Preparing the isolated cloud Python runtime…", flush=True)
+        venv.EnvBuilder(with_pip=True).create(env)
+    check = subprocess.run([str(runtime), "-c",
+                            "from importlib.metadata import version; print(version('pyModbusTCP'))"],
+                           capture_output=True, text=True, timeout=10)
+    if check.returncode or check.stdout.strip() != required:
+        print("Installing the pinned Modbus library in .venv…", flush=True)
+        subprocess.run([str(runtime), "-m", "pip", "install", "--disable-pip-version-check",
+                        "-r", str(ROOT / "requirements.txt")], check=True, timeout=60)
+    os.execv(str(runtime), [str(runtime), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+def cloud_port(value):
+    port = int(value)
+    if not 1024 <= port <= 65535:
+        raise argparse.ArgumentTypeError("Choose an unprivileged port from 1024 to 65535")
+    return port
 
 def source_hash():
     digest = hashlib.sha256()
@@ -64,7 +97,8 @@ def target_status():
         "active_target": "Linux host simulation",
         "qnx": {"compiler_available": bool(shutil.which("qcc")), "runtime_validated": False,
                 "status": "not validated"},
-        "modbus": "not connected — later integration",
+        "modbus": {"implementation": "loopback client/server available",
+                   "endpoint": "127.0.0.1:1502", "connection": "not probed; use inspect"},
         "mqtt": "not connected — later integration",
     }
 
@@ -74,12 +108,24 @@ def main():
     compile_parser = sub.add_parser("build")
     compile_parser.add_argument("--target", choices=["host", "qnx"], default="host")
     sub.add_parser("status")
+    sub.add_parser("test", help="Build and run the cloud controller/protocol tests")
+    inspect_parser = sub.add_parser("inspect", help="Read the running Modbus device without writing")
+    inspect_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
     serve_parser = sub.add_parser("serve")
-    serve_parser.add_argument("--port", type=int, default=8000)
+    serve_parser.add_argument("--port", type=cloud_port, default=8000)
+    serve_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
     args = parser.parse_args()
+    if args.action in ("serve", "test", "inspect"):
+        prepare_runtime()
     if args.action == "status":
         print(json.dumps(target_status(), indent=2))
         return 0
+    if args.action == "inspect":
+        sys.path.insert(0, str(ROOT))
+        from app.modbus_io import inspect_device
+        result = inspect_device(args.modbus_port)
+        print(json.dumps(result, indent=2))
+        return 0 if result["connected"] else 2
     report = build(args.target if args.action == "build" else "host")
     if args.action == "build":
         print(json.dumps(report, indent=2))
@@ -87,11 +133,19 @@ def main():
     if not report["build_succeeded"]:
         print(json.dumps(report, indent=2))
         return 2
+    if args.action == "test":
+        return subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+                              cwd=ROOT).returncode
     sys.path.insert(0, str(ROOT))
     from app.server import serve
-    serve(Path(report["binary"]), args.port)
+    try:
+        serve(Path(report["binary"]), args.port, args.modbus_port)
+    except (OSError, RuntimeError) as exc:
+        print("Preview startup failed: " + str(exc), file=sys.stderr)
+        return 2
     return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

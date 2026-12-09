@@ -1,4 +1,4 @@
-"""Small standard-library preview server; all control decisions come from native C."""
+"""Cloud preview: Modbus TCP carries device I/O; control decisions come from native C."""
 from __future__ import annotations
 from collections import deque
 import json
@@ -41,9 +41,15 @@ class NativeController:
         self.process.stdout.close()
 
 class Conveyor:
-    def __init__(self, binary):
+    def __init__(self, binary, modbus_port=0):
+        from app.modbus_io import ModbusIO
         self.lock = threading.RLock()
-        self.controller = NativeController(binary)
+        self.io = ModbusIO(port=modbus_port)
+        try:
+            self.controller = NativeController(binary)
+        except OSError:
+            self.io.close()
+            raise
         self.now = 0
         self.jam = False
         self.link_ok = True
@@ -55,16 +61,27 @@ class Conveyor:
         self.plastic = self.other = 0
         self.events = deque(maxlen=60)
         self.last_error = ""
-        self.output = self.controller.step(0)
-        self.log("Ready: Linux host simulation; QNX is not validated.")
+        self.output = {}
+        self.control()
+        self.log("Ready: real loopback Modbus TCP; Linux C controller. QNX not validated.")
     def log(self, message):
         self.events.appendleft({"time_s": round(self.now / 1000, 1), "message": message})
     def control(self, **flags):
+        from app.modbus_io import ModbusUnavailable
         sensor = self.hold_sensor or bool(self.item and 65 <= self.item["position"] < 68)
         kind = self.held_kind if self.hold_sensor else (self.item["kind"] if sensor else 0)
         old_state = self.output.get("state")
-        self.output = self.controller.step(self.now, jam=self.jam, link_ok=self.link_ok,
-                                           sensor=sensor, kind=kind, **flags)
+        self.io.publish_inputs(sensor=sensor, kind=kind, jam=self.jam,
+                               plastic=self.plastic, other=self.other, queued=len(self.queue))
+        try:
+            values = self.io.read_inputs()
+            self.output = self.controller.step(self.now, sensor=bool(values[0]), kind=values[1],
+                                               jam=bool(values[2]), link_ok=bool(values[3]), **flags)
+            self.io.write_outputs(self.output, values, self.now)
+            self.link_ok = True
+        except ModbusUnavailable:
+            self.link_ok = False
+            self.output = self.controller.step(self.now, link_ok=False, **flags)
         event = self.output.get("event")
         if event and (event not in ("JAM", "INPUT_LINK_LOST", "SENSOR_STUCK") or old_state != "FAULT"):
             self.log(event)
@@ -83,7 +100,10 @@ class Conveyor:
                 if command in ("jam", "clear_jam"):
                     self.jam = command == "jam"
                 else:
-                    self.link_ok = command == "reconnect"
+                    if command == "disconnect":
+                        self.io.disconnect()
+                    else:
+                        self.io.start()
                 self.log(command)
                 self.control()
             elif command in ("hold_sensor", "release_sensor"):
@@ -97,7 +117,7 @@ class Conveyor:
     def tick(self, delta_ms=100):
         with self.lock:
             self.now += delta_ms
-            if self.output["belt"]:
+            if self.io.connected and self.io.actuator_outputs()[0]:
                 if self.item is None and self.queue:
                     self.item = {"id": self.next_id, "kind": self.queue.popleft(),
                                  "position": 0.0, "route": None}
@@ -105,9 +125,10 @@ class Conveyor:
                 if self.item:
                     self.item["position"] += 22 * delta_ms / 1000
             self.control()
-            if self.item and self.output["belt"]:
+            actuators = self.io.actuator_outputs()
+            if self.item and self.io.connected and actuators[0]:
                 if self.item["position"] >= 68 and self.item["route"] is None:
-                    self.item["route"] = "plastic" if self.output["gate_plastic"] else "other"
+                    self.item["route"] = "plastic" if actuators[1] else "other"
                 if self.item["position"] >= 100:
                     if self.item["route"] == "plastic":
                         self.plastic += 1
@@ -118,7 +139,10 @@ class Conveyor:
     def snapshot(self):
         with self.lock:
             return {"runtime": "Linux host simulation", "qnx": "not validated",
-                    "modbus": "not connected", "mqtt": "not connected",
+                    "modbus": "connected" if self.io.connected else "disconnected", "mqtt": "not connected",
+                    "modbus_io": self.io.snapshot(),
+                    "actuators": {"belt": self.io.actuator_outputs()[0],
+                                  "gate_plastic": self.io.actuator_outputs()[1]},
                     "controller": dict(self.output), "jam": self.jam,
                     "link_ok": self.link_ok, "queued": len(self.queue),
                     "photoeye_forced": self.hold_sensor,
@@ -128,6 +152,7 @@ class Conveyor:
     def close(self):
         with self.lock:
             self.controller.close()
+            self.io.close()
 
 def make_handler(model):
     class Handler(BaseHTTPRequestHandler):
@@ -155,6 +180,8 @@ def make_handler(model):
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
             except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
                 self.reply(400, json.dumps({"error": str(exc)}).encode(), "application/json")
+            except (OSError, RuntimeError) as exc:
+                self.reply(503, json.dumps({"error": str(exc)}).encode(), "application/json")
         def reply(self, status, body, content_type):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
@@ -168,8 +195,8 @@ def make_handler(model):
                 pass
     return Handler
 
-def serve(binary, port):
-    model = Conveyor(binary)
+def serve(binary, port, modbus_port=1502):
+    model = Conveyor(binary, modbus_port=modbus_port)
     stop = threading.Event()
     def loop():
         while not stop.wait(0.1):
@@ -180,13 +207,21 @@ def serve(binary, port):
                     model.last_error = str(exc)
                     model.output.update(state="FAULT", belt=False, gate_plastic=False,
                                         fault="CONTROLLER_EXITED")
+                    model.io.safe_stop()
+                    model.io.connected = False
+                    model.io.error = "Controller worker stopped: " + str(exc)
                     model.log("Controller stopped: " + str(exc))
                 stop.set()
     worker = threading.Thread(target=loop, daemon=True)
-    server = ThreadingHTTPServer(("0.0.0.0", port), make_handler(model))
+    try:
+        server = ThreadingHTTPServer(("0.0.0.0", port), make_handler(model))
+    except OSError:
+        model.close()
+        raise
     worker.start()
     print("Everyware: http://localhost:" + str(port), flush=True)
-    print("Runtime: Linux host simulation. QNX, Modbus and MQTT are not validated/connected.", flush=True)
+    print("Modbus TCP: " + model.io.snapshot()["endpoint"] + " (loopback only).", flush=True)
+    print("Runtime: Linux C controller; QNX not validated; MQTT not connected.", flush=True)
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:
