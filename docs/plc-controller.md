@@ -130,7 +130,7 @@ Reproduce the code checks in the Codespace:
 python3 tools/workbench.py test
 ```
 
-This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Part 2 subsequently adds verified cloud Modbus TCP and brings assistant delivery to **23%**. MQTT, genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 26 controller/protocol tests.
+This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Parts 2–3 subsequently add verified cloud Modbus TCP and [MQTT telemetry](mqtt-telemetry.md), bringing assistant delivery to **29%**. Genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 32 controller/protocol tests.
 
 ## Primary references
 

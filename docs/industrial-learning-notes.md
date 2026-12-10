@@ -2,7 +2,7 @@
 
 ## What runs in Codespaces?
 
-The learning workbench runs on cloud Linux. The browser is the operator screen; its terminal also executes on that cloud machine. The C controller, software conveyor and **real Modbus TCP device/gateway** are implemented and tested. MQTT remains a later milestone. [Part 2 guide and register map](modbus-tcp.md).
+The learning workbench runs on cloud Linux. The browser is the operator screen; its terminal also executes on that cloud machine. The C controller, software conveyor, **real Modbus TCP device/gateway and real MQTT broker/clients** are implemented and tested. [Modbus guide](modbus-tcp.md) · [MQTT guide](mqtt-telemetry.md) · [Current and two-city diagrams](architecture.md) · [Security/IT–OT notes](security-boundaries.md).
 
 These names describe different jobs, rather than four interchangeable imported functions:
 
@@ -10,7 +10,7 @@ These names describe different jobs, rather than four interchangeable imported f
 | --- | --- | --- |
 | PLC / control logic | A PLC is a programmable controller implemented on industrial hardware or a suitable software runtime. Its application repeatedly reads inputs, evaluates logic and updates outputs. | The native C program models states, timers and interlocks. The [PLC exercise](plc-controller.md) includes live scan values, editable timing and a [Structured Text reading comparison](../plc/ConveyorControl.st). A real PLC-language execution exercise needs an additional compiler/runtime. |
 | Modbus TCP | A request/reply communications protocol for reading and writing device values such as coils and registers over TCP. | **Working:** pyModbusTCP client/device on loopback; sensor registers, actuator coils, status registers, actual frame capture and failure recovery. The protocol needs register mapping and integration, beyond an import statement. |
-| MQTT | A publish/subscribe messaging protocol with clients and a broker that routes messages by topic. | **Planned:** a broker process plus publisher/subscriber clients will report status and events. A library import alone does not start a broker. |
+| MQTT | A publish/subscribe messaging protocol with clients and a broker that routes messages by topic. | **Working:** an aMQTT broker plus Paho publisher/subscriber report status, availability and events. The HMI panel shows actual received messages. A library import alone does not start a broker. |
 | HMI | The human-machine interface: controls and process values shown to an operator. | The existing browser screen connects to the cloud backend; it displays and sends commands to the running model. |
 | SCADA | Supervisory control and data acquisition across equipment, typically combining monitoring, alarms, history and supervisory commands. | The workbench provides a small introductory subset: state, counts, alarms and bounded in-memory history. It is not a complete industrial SCADA deployment or durable historian. |
 | QNX | A target operating system and development toolchain. | Prepared scripts can invoke real qcc after licensed SDK setup. A Linux Codespace is not itself the QNX operating system. Target OS execution is separate from cross-compilation. |
@@ -19,7 +19,7 @@ The user exercises for control logic, Modbus, MQTT, HMI and replay can all be pe
 
 ## Impact on the conveyor, and what changes without each piece
 
-The following applications and omission cases describe the workbench architecture and real-factory analogies. Modbus is implemented; MQTT remains planned. They do not imply every factory uses these particular technologies.
+The following applications and omission cases describe the workbench architecture and real-factory analogies. Modbus and MQTT are implemented. They do not imply every factory uses these particular technologies.
 
 | Piece | Conveyor example | Without it in our exercise | Real factory implication or alternative | Useful later AI connection |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ An industrial machine's time-sensitive control commonly runs near the equipment.
 2. **Detect:** the photoeye input becomes present only when the moving item reaches the model's sensing zone.
 3. **Read and decide:** the gateway reads presence/class over Modbus TCP; C evaluates these inputs, states and timers.
 4. **Write and act:** the gateway writes belt/gate coils over TCP and checks readback. The plant routes by device coils; the reached destination increments its bin count.
-5. **Report:** the HMI exposes actual register readback and a bounded frame tail. MQTT distribution of status/events remains planned.
+5. **Report:** the HMI exposes actual register readback and a bounded frame tail. MQTT distributes status/events to a separate subscriber, whose received messages and freshness appear in another panel.
 6. **Observe:** the HMI shows the running state and bounded logs. Future AI classification can replace the preset class input; it is not currently recognising plastic from pictures.
 
 Movement is a constant-speed, one-active-item model and gate response is simplified. There is no actuator-position feedback or validated mechanical physics. Hardware, physical wiring and commissioning remain outside this submission scope.
@@ -46,7 +46,7 @@ Movement is a constant-speed, one-active-item model and gate response is simplif
 
 - **PLC-style control:** follow the [Part 1 exercise](plc-controller.md): change a timer; stop before the eye; cause a jam or stuck eye; clear the cause, reset and restart. Compare the C and Structured Text examples.
 - **Modbus:** follow the [Part 2 exercise](modbus-tcp.md): identify the presence/class registers, inspect coil writes/readback and actual frame pairs, then stop the TCP server and recover through reconnect/reset/Start. Stale values are labelled, rather than presented as current readings.
-- **MQTT (after integration):** subscribe to the status/event topics, sort one item and inspect the received message. Distinguish telemetry loss from loss of the controller's input link.
+- **MQTT:** follow the [Part 3 exercise](mqtt-telemetry.md): subscribe to status/events, inspect a sorted-item message and stop/restart the actual broker. Sorting continues during this telemetry outage; MQTT is not the controller's input link. Current messages are best effort, not a durable audit trail.
 - **HMI / SCADA:** explain an observed alarm using the state and event history, then recover using the documented sequence.
 - **QNX (after SDK setup):** build the same C source with real qcc and inspect the resulting build report. Do not infer target OS execution from compilation alone.
 

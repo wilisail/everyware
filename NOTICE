@@ -5,3 +5,14 @@ Copyright (c) 2014 l.lefebvre.
 Upstream: https://github.com/sourceperl/pyModbusTCP/tree/v0.3.1
 Installed separately through requirements.txt; its source is not vendored here.
 The upstream licence text is retained in third_party/pyModbusTCP-LICENSE.txt.
+
+MQTT telemetry additionally depends on:
+- aMQTT 0.12.2, MIT licensed. Upstream: https://github.com/Yakifo/amqtt
+  Licence: third_party/amqtt-LICENSE.md
+- Eclipse Paho MQTT Python 2.2.0, EPL-2.0 OR BSD-3-Clause (Eclipse Distribution
+  License 1.0). Upstream: https://github.com/eclipse-paho/paho.mqtt.python
+  Upstream notice/terms: third_party/paho-LICENSE.txt,
+  third_party/paho-edl-v10.txt and third_party/paho-epl-v20.txt.
+
+These and their transitive dependencies are installed separately, not vendored
+source. Their installed distributions retain their respective licence notices.

@@ -19,9 +19,10 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </style>
 </head>
 <body>
-<header><div><div class="brand">Everyware: Garbage Collector</div><div class="sub">Virtual waste sorting / conveyor workbench</div></div><span class="tag">Cloud Linux · C + Modbus TCP</span></header>
+<header><div><div class="brand">Everyware: Garbage Collector</div><div class="sub">Virtual waste sorting / conveyor workbench</div></div><span class="tag">Cloud Linux · C · Modbus · MQTT</span></header>
 <main>
 <div class="intro"><div><h1>See the signal. Follow the decision.</h1><p>A virtual waste-sorting line for learning control states, timers, interlocks and connected equipment.</p></div></div>
+<p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/architecture.md" target="_blank" rel="noopener">Stack and two-city recycling diagrams</a> · <a href="https://github.com/wilisail/everyware/blob/main/docs/security-boundaries.md" target="_blank" rel="noopener">Security boundaries and IT/OT learning map</a></p>
 <div class="cards">
 <div class="card"><div class="label">Controller state</div><div class="value small" id="state">Connecting…</div></div>
 <div class="card"><div class="label">Plastic bin</div><div class="value green" id="plastic">0</div></div>
@@ -81,25 +82,43 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </details>
 <p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/modbus-tcp.md" target="_blank" rel="noopener">Part 2 register guide and later 15–20 minute exercise</a>. Modbus stays on cloud loopback; only the HMI port needs a browser preview.</p>
 </section>
+<section class="panel" aria-labelledby="mqtt-heading">
+<h2 id="mqtt-heading">MQTT: publish → broker → subscriber</h2>
+<p class="help">This panel displays messages received by a separate cloud MQTT client, not values copied from the controller. The main operator screen uses HTTP. MQTT is telemetry only; a messaging outage does not stop the Modbus/C sorting loop.</p>
+<div class="chips">
+<span class="chip">Broker <b id="mqEndpoint">—</b></span><span class="chip">Publisher <b id="mqPub">waiting</b></span>
+<span class="chip">Subscriber <b id="mqSub">waiting</b></span><span class="chip">Telemetry <b id="mqStatus">waiting</b></span>
+<span class="chip">Status age <b id="mqAge">—</b></span><span class="chip">Received <b id="mqReceived">0</b></span>
+<span class="chip">Pending events <b id="mqPending">0</b></span><span class="chip">Skipped events <b id="mqDropped">0</b></span>
+<span class="chip">MQTT state / counts <b id="mqValues">—</b></span>
+</div>
+<p id="mqMessage" class="help protocol-status" role="status">Waiting for MQTT subscriber status.</p>
+<div class="controls"><button class="danger" data-cmd="mqtt_disconnect">Stop MQTT broker</button><button data-cmd="mqtt_reconnect">Restart MQTT broker</button></div>
+<details class="protocol-details"><summary>Last 24 received MQTT messages</summary>
+<p class="help">Topics: everyware/demo/line1/status, /events and /availability. QoS 0 is best effort. Status is retained; events are not. Retained means a stored last value, not a guarantee that it is current. Events skipped while the publisher is offline are not replayed.</p>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Topic</th><th scope="col">Delivery</th><th scope="col">Received UTC</th><th scope="col">JSON payload</th></tr></thead><tbody id="mqMessages"></tbody></table></div>
+</details>
+<p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/mqtt-telemetry.md" target="_blank" rel="noopener">Part 3 exercise and topic guide</a>. The broker stays on cloud loopback, port 1883. Initial connection/recovery takes a few seconds. Its in-memory history is not an audit log.</p>
+</section>
 <div class="lower">
 <section class="panel"><h2>Fault exercises</h2><p class="help">Queue an item and start the belt. A fault stops movement. Clear its cause, reset, then start again.</p>
 <div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Disconnect Modbus</button><button data-cmd="reconnect">Reconnect Modbus</button><button class="danger" data-cmd="hold_sensor">Hold photoeye</button><button data-cmd="release_sensor">Release photoeye</button></div>
 <p class="help">Hold photoeye forces a valid presence/class input for the exercise. After 3 seconds of running it trips SENSOR_STUCK. Release the eye, reset, then press Start. Reset cannot bypass a held eye.</p>
-<div class="chips"><span class="chip">QNX: not validated</span><span class="chip" id="modbusBadge">Modbus: waiting</span><span class="chip">MQTT: not connected</span></div>
+<div class="chips"><span class="chip">QNX: not validated</span><span class="chip" id="modbusBadge">Modbus: waiting</span><span class="chip" id="mqttBadge">MQTT: waiting</span></div>
 <div class="help">Disconnect stops the actual loopback Modbus server. Reconnect restores communication; then reset and press Start separately. The model's local fail-stop is an exercise behaviour, not a physical safety circuit.</div>
 </section>
 <section class="panel"><h2>Local simulation event log</h2><ul class="events" id="events"></ul></section>
 </div>
 <section class="panel learning-note">
 <details><summary>Learning notes: what each piece adds</summary>
-<p class="help">These exercises run in cloud Linux and this browser. The C controller, HMI and Modbus TCP path are working; MQTT is planned. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
+<p class="help">These exercises run in cloud Linux and this browser. The C controller, HMI, Modbus TCP and MQTT paths are working. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
 <div class="learning-scroll"><table class="learning-table">
 <caption class="help">Roles in the conveyor and alternatives in a real factory</caption>
 <thead><tr><th scope="col">Piece</th><th scope="col">Conveyor impact</th><th scope="col">Without this piece</th></tr></thead>
 <tbody>
 <tr><th scope="row">Control / PLC role</th><td>Read the photoeye, time the gate and handle a jam.</td><td>Another controller must provide the sequence: a PLC, embedded computer, relays or another control system.</td></tr>
 <tr><th scope="row">Modbus TCP</th><td>Read presence/class registers, write belt/gate coils and inspect real TCP frames.</td><td>This preview stops and latches a link fault. A real machine could use another engineered protocol or direct wiring.</td></tr>
-<tr><th scope="row">MQTT</th><td>Planned: publish counts, state and alarm events to subscribers through a broker.</td><td>Local sorting can continue; dashboards or other equipment need another reporting path.</td></tr>
+<tr><th scope="row">MQTT</th><td>Publish counts, state and alarm events through a real broker; inspect received messages and freshness.</td><td>Local sorting continues; MQTT subscribers lose updates. The direct HTTP HMI remains available.</td></tr>
 <tr><th scope="row">HMI</th><td>Start/stop, inspect the gate and counts, and diagnose a fault.</td><td>Operators need another screen, buttons, indicators or terminal; controller operation is separate.</td></tr>
 <tr><th scope="row">SCADA-style supervision</th><td>Show alarms and a bounded event history.</td><td>Less operational context. A factory needs other tools for multi-line supervision and durable history.</td></tr>
 <tr><th scope="row">QNX</th><td>Target OS/toolchain for a genuine controller build after SDK setup.</td><td>The Linux learning simulation works; QNX-specific build/runtime evidence remains a separate milestone.</td></tr>
@@ -135,6 +154,24 @@ function renderModbus(data){
  }
  if(document.getElementById('mbTrace').closest('details').open){
   tableRows('mbTrace',io.frames.map(function(frame){return [frame.direction,frame.transaction_id,'FC'+String(frame.function).padStart(2,'0'),frame.bytes,frame.hex];}));
+ }
+}
+function renderMqtt(data){
+ var io=data.mqtt_io;
+ if(!io||!io.enabled){text('mqStatus','not enabled');text('mqttBadge','MQTT: not connected');return;}
+ text('mqEndpoint',io.endpoint);text('mqPub',io.publisher_connected?'connected':'offline');
+ text('mqSub',io.subscriber_connected&&io.subscribed?'subscribed':'offline / waiting');
+ text('mqStatus',io.stale?'stale / waiting':'fresh');document.getElementById('mqStatus').className=io.stale?'stale':'green';
+ text('mqAge',io.status_age_s===null?'not received':io.status_age_s.toFixed(1)+' s');
+ text('mqReceived',io.received);text('mqPending',io.pending_events);text('mqDropped',io.dropped_events);
+ text('mqttBadge','MQTT: '+(io.connected?'connected':'disconnected')+(io.stale?' / stale':''));
+ var status=io.last_status?io.last_status.payload:null,counts=status&&status.counts;
+ text('mqValues',status&&counts?status.state+' / '+counts.plastic+' plastic, '+counts.other+' other'+(io.stale?' (stale)':''):'not received');
+ text('mqMessage',io.stale?(io.error||'Waiting for fresh subscriber status.')+' Sorting can continue if Modbus and the controller are healthy.':
+  'Fresh subscriber status. QoS 0 telemetry is best effort; the controller does not accept MQTT commands.');
+ document.getElementById('mqMessage').className='help protocol-status'+(io.stale?' stale':'');
+ if(document.getElementById('mqMessages').closest('details').open){
+  tableRows('mqMessages',io.messages.map(function(message){return [message.topic,'QoS '+message.qos+(message.retained?' / retained':' / live'),message.received_at,JSON.stringify(message.payload)];}));
  }
 }
 function drawItem(item){
@@ -173,6 +210,7 @@ function render(data){
  text('gateText','Gate: '+(isPlastic?'plastic':'other'));
  drawItem(data.item);
  renderModbus(data);
+ renderMqtt(data);
  var events=document.getElementById('events');events.replaceChildren();
  data.events.forEach(function(event){var li=document.createElement('li'),t=document.createElement('span'),m=document.createElement('span');
  t.className='time';t.textContent=event.time_s.toFixed(1)+'s';m.textContent=event.message;li.append(t,m);events.appendChild(li);});

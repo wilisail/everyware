@@ -1,2 +1,4 @@
-# Pure-Python Modbus TCP client/server. MIT; see NOTICE.
+# Cloud protocol libraries. Retain upstream licences; see NOTICE.
 pyModbusTCP==0.3.1
+paho-mqtt==2.2.0
+amqtt==0.12.2

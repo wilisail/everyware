@@ -100,7 +100,7 @@ At the 9 December checkpoint, **26 tests passed** with native C warnings treated
 
 A live HTTP/protocol exercise checks both bins, map values, real server loss, stale readback and clear/reset/separate-start recovery. JavaScript syntax and a browser-script DOM harness check the register/trace display; these do not establish a new rendered-browser visual review.
 
-**Cumulative assistant delivery: 23/100.** Your guided exercise is pending. MQTT is not connected; QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
+**Part 2 delivery checkpoint: 23/100.** Your guided exercise is pending. Part 3 subsequently adds [working MQTT telemetry](mqtt-telemetry.md) and brings cumulative assistant delivery to **29/100**. QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
 
 ## Why this is useful later
 

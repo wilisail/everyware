@@ -41,7 +41,7 @@ class NativeController:
         self.process.stdout.close()
 
 class Conveyor:
-    def __init__(self, binary, modbus_port=0):
+    def __init__(self, binary, modbus_port=0, mqtt_port=None):
         from app.modbus_io import ModbusIO
         self.lock = threading.RLock()
         self.io = ModbusIO(port=modbus_port)
@@ -61,11 +61,30 @@ class Conveyor:
         self.plastic = self.other = 0
         self.events = deque(maxlen=60)
         self.last_error = ""
+        self.telemetry = None
         self.output = {}
         self.control()
+        if mqtt_port is not None:
+            try:
+                from app.mqtt_io import MqttTelemetry
+                self.telemetry = MqttTelemetry(port=mqtt_port)
+                self.report_status()
+            except Exception:
+                self.close()
+                raise
         self.log("Ready: real loopback Modbus TCP; Linux C controller. QNX not validated.")
     def log(self, message):
         self.events.appendleft({"time_s": round(self.now / 1000, 1), "message": message})
+        if self.telemetry:
+            self.telemetry.emit("log", time_ms=self.now, message=message)
+    def report_status(self):
+        if self.telemetry:
+            self.telemetry.update_status({"time_ms": self.now, "state": self.output["state"],
+                                         "fault": self.output["fault"],
+                                         "belt": self.io.actuator_outputs()[0],
+                                         "gate_plastic": self.io.actuator_outputs()[1],
+                                         "modbus_connected": self.io.connected,
+                                         "counts": {"plastic": self.plastic, "other": self.other}})
     def control(self, **flags):
         from app.modbus_io import ModbusUnavailable
         sensor = self.hold_sensor or bool(self.item and 65 <= self.item["position"] < 68)
@@ -85,6 +104,7 @@ class Conveyor:
         event = self.output.get("event")
         if event and (event not in ("JAM", "INPUT_LINK_LOST", "SENSOR_STUCK") or old_state != "FAULT"):
             self.log(event)
+        self.report_status()
     def command(self, command):
         with self.lock:
             if command in ("add_plastic", "add_other"):
@@ -112,6 +132,14 @@ class Conveyor:
                     self.held_kind = self.item["kind"] if self.item else 2
                 self.log("Photoeye held for exercise" if self.hold_sensor else "Photoeye released")
                 self.control()
+            elif command in ("mqtt_disconnect", "mqtt_reconnect"):
+                if not self.telemetry:
+                    raise ValueError("MQTT is not enabled for this model")
+                if command == "mqtt_disconnect":
+                    self.telemetry.disconnect()
+                else:
+                    self.telemetry.reconnect()
+                self.log(command)
             else:
                 raise ValueError("Unknown command")
     def tick(self, delta_ms=100):
@@ -135,11 +163,20 @@ class Conveyor:
                     else:
                         self.other += 1
                     self.log("Item " + str(self.item["id"]) + " sorted to " + self.item["route"])
+                    if self.telemetry:
+                        self.telemetry.emit("item_sorted", time_ms=self.now,
+                                            item_id=self.item["id"], item_kind=self.item["kind"],
+                                            route=self.item["route"],
+                                            counts={"plastic": self.plastic, "other": self.other})
                     self.item = None
+            self.report_status()
     def snapshot(self):
         with self.lock:
+            telemetry = self.telemetry.snapshot() if self.telemetry else {"enabled": False, "connected": False}
             return {"runtime": "Linux host simulation", "qnx": "not validated",
-                    "modbus": "connected" if self.io.connected else "disconnected", "mqtt": "not connected",
+                    "modbus": "connected" if self.io.connected else "disconnected",
+                    "mqtt": "connected" if telemetry["connected"] else "not connected",
+                    "mqtt_io": telemetry,
                     "modbus_io": self.io.snapshot(),
                     "actuators": {"belt": self.io.actuator_outputs()[0],
                                   "gate_plastic": self.io.actuator_outputs()[1]},
@@ -151,6 +188,8 @@ class Conveyor:
                     "events": list(self.events), "error": self.last_error}
     def close(self):
         with self.lock:
+            if self.telemetry:
+                self.telemetry.close()
             self.controller.close()
             self.io.close()
 
@@ -195,8 +234,8 @@ def make_handler(model):
                 pass
     return Handler
 
-def serve(binary, port, modbus_port=1502):
-    model = Conveyor(binary, modbus_port=modbus_port)
+def serve(binary, port, modbus_port=1502, mqtt_port=1883):
+    model = Conveyor(binary, modbus_port=modbus_port, mqtt_port=mqtt_port)
     stop = threading.Event()
     def loop():
         while not stop.wait(0.1):
@@ -211,6 +250,7 @@ def serve(binary, port, modbus_port=1502):
                     model.io.connected = False
                     model.io.error = "Controller worker stopped: " + str(exc)
                     model.log("Controller stopped: " + str(exc))
+                    model.report_status()
                 stop.set()
     worker = threading.Thread(target=loop, daemon=True)
     try:
@@ -221,7 +261,8 @@ def serve(binary, port, modbus_port=1502):
     worker.start()
     print("Everyware: http://localhost:" + str(port), flush=True)
     print("Modbus TCP: " + model.io.snapshot()["endpoint"] + " (loopback only).", flush=True)
-    print("Runtime: Linux C controller; QNX not validated; MQTT not connected.", flush=True)
+    print("MQTT: " + model.telemetry.snapshot()["endpoint"] + " (loopback only; awaiting subscriber status).", flush=True)
+    print("Runtime: Linux C controller; QNX not validated.", flush=True)
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:

@@ -8,7 +8,22 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Parts 1–2 complete, 9 December 2026 — cumulative assistant delivery 23%.** The native C controller now receives sensor values and returns belt/gate commands through **real loopback Modbus TCP**. A live register map, output readback, actual frame tail and real disconnect/reconnect exercise accompany the PLC scan panel, editable timers and [Structured Text comparison](plc/ConveyorControl.st). **26 controller/protocol tests** and a live HTTP/protocol exercise passed in the development cloud environment. Your guided exercises remain pending. The executed controller is C on Linux; the ST file is explanatory. QNX compilation/runtime remain **blocked / not validated**; MQTT is **not connected yet**.
+**Status: Parts 1–3 complete, 10 December 2026 — cumulative assistant delivery 29%.** The native C controller receives sensor values and returns belt/gate commands through **real loopback Modbus TCP**. A **real MQTT broker, publisher and separate subscriber** now distribute status and sorted-item events. The browser exposes actual register readback/frames, received messages and distinct Modbus/MQTT outage exercises. **32 controller/protocol tests** and a live HTTP/subscriber exercise passed in the development cloud environment. Your guided exercises remain pending. The executed controller is C on Linux; the ST file is explanatory. QNX compilation/runtime remain **blocked / not validated**.
+
+## How the working stack fits together
+
+```mermaid
+flowchart TD
+    H["Browser HMI"] <-->|"HTTP controls and state"| G["Gateway and virtual plant"]
+    G <-->|"Modbus TCP: sensors and coils"| D["Virtual device I/O"]
+    G <-->|"Samples and decisions"| C["C controller: PLC-style logic"]
+    G -->|"MQTT status and events"| B["aMQTT broker"]
+    B -->|"Subscription"| S["Separate Paho subscriber"]
+    S -->|"Received messages via HTTP"| H
+    C -.->|"Build evidence pending"| Q["QNX 8 target"]
+```
+
+**[Architecture diagrams](docs/architecture.md):** the current stack, a future plastic → glass → metal sorting sequence, and factories in two cities linked to inbound trucks, stock, buyers and dispatch. **[Security map](docs/security-boundaries.md):** endpoint/network weak points and our own IT/IoT/OT learning comparison. The larger system is explanatory; the implemented demo remains one virtual conveyor.
 
 ## Open the working preview in your Codespace
 
@@ -19,7 +34,7 @@ git pull --ff-only
 python3 tools/workbench.py serve
 ```
 
-Startup prepares the small pinned Modbus dependency in a cloud `.venv`, builds C and serves the preview. Open **Ports → 8000 → Open in Browser**. Keep the preview private. Modbus binds only to **127.0.0.1:1502**; do not forward that port.
+Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C and starts the preview and broker. Open **Ports → 8000 → Open in Browser**. Keep the preview private. Modbus binds to **127.0.0.1:1502** and MQTT to **127.0.0.1:1883**; do not forward those protocol ports.
 
 1. Click **+ Plastic bottle** and **+ Other item**.
 2. Click **Start belt** and watch them reach their bins.
@@ -27,12 +42,15 @@ Startup prepares the small pinned Modbus dependency in a cloud `.venv`, builds C
 4. Click **Clear jam**, then **Reset fault**, then **Start belt**.
 5. Try **Disconnect Modbus → Reconnect Modbus → Reset fault → Start belt**. Reconnection alone must not restart it.
 6. Inspect **PLC scan: inputs → logic → outputs**. Try **Hold photoeye**, then **Release photoeye → Reset fault → Start belt**.
+7. Inspect **MQTT: publish → broker → subscriber**. Try **Stop MQTT broker** while sorting: only MQTT becomes stale. **Restart MQTT broker** restores fresh status without a controller reset.
 
 [Part 1 PLC exercise](docs/plc-controller.md): follow a decision, read the state transitions and change one timer in the Codespaces editor.
 
 [Part 2 Modbus exercise](docs/modbus-tcp.md): read presence/class registers and gate coils, inspect actual frames and recover from a real TCP outage.
 
-This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. Its only runtime package is the small, pure-Python **pyModbusTCP 0.3.1** library (MIT), installed automatically by `serve`, `test` or `inspect`. There are no frontend packages, model downloads or paid APIs. The default Codespaces Linux image is the intended starting environment; an existing Codespace can use the commands above without rebuilding its container. If setup fails, retain the error output rather than changing firewall settings or installing on the laptop.
+[Part 3 MQTT exercise](docs/mqtt-telemetry.md): inspect received events, late-subscriber retained status, message age and broker-loss recovery.
+
+This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `serve`, `test`, `inspect` or `watch`. There are no frontend packages, model downloads, paid APIs, Docker daemon or administrator package-install steps. The default Codespaces Linux image is the intended starting environment; an existing Codespace can use the commands above without rebuilding its container. If setup fails, retain the error output rather than installing on the laptop.
 
 Use **Ctrl+C** to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
 
@@ -48,7 +66,7 @@ Target category: **Developer Tooling & Host Tools** in the [QNX Global Hackathon
 - Start, stop and reset; item counts; one jam condition.
 - Defined states, timers and interlocks; stop on lost or stale inputs.
 - Actual Modbus TCP sensor reads, coil/status writes, verified readback and bounded frame capture.
-- Planned: actual MQTT publish/subscribe for status and events.
+- Actual MQTT publish/subscribe for status, availability and sorted-item/log events; retained status and stale-data display.
 - Browser HMI, alarms and a small event history.
 - A shared C control core, host simulation and genuine QNX build/report functionality.
 
@@ -69,7 +87,7 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Adapter command prepared; compiler access blocked |
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
 | Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
-| MQTT broker and clients | Cloud Linux | Planned; not connected |
+| MQTT broker and clients | Cloud Linux loopback | Implemented and tested; browser shows actual subscriber messages and freshness |
 
 **Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
@@ -101,6 +119,7 @@ The assistant can work on authorized repository changes and ordinary tests in it
 - One active item and a queue of at most 12 items.
 - A maximum of 60 in-memory log entries.
 - At most 16 captured Modbus gateway frames; the register/trace tables render only when expanded.
+- At most 24 queued MQTT events and 24 received messages; status is coalesced and published at most once per second. Offline/overflow events are counted as skipped.
 - Simulation ticks at 10 Hz; visible browser polling is about 5 Hz, reduced when the page is hidden.
 - No per-poll terminal logging, external font downloads or graphics frameworks.
 - One small C compile per explicit startup/build action.
@@ -113,10 +132,11 @@ These limits reduce resource pressure; they do not guarantee that every browser/
 | Component | Upstream repository | Role |
 | --- | --- | --- |
 | pyModbusTCP 0.3.1 | https://github.com/sourceperl/pyModbusTCP/tree/v0.3.1 | **In use:** pure-Python Modbus client/server; MIT; [retained notice](third_party/pyModbusTCP-LICENSE.txt) |
-| Mosquitto | https://github.com/eclipse-mosquitto/mosquitto | Candidate for the later MQTT broker; not installed/connected by this milestone |
+| aMQTT 0.12.2 | https://github.com/Yakifo/amqtt | **In use:** MQTT 3.1.1 broker; MIT; installed in the cloud Python environment |
+| Eclipse Paho MQTT 2.2.0 | https://github.com/eclipse-paho/paho.mqtt.python | **In use:** independent publisher/subscriber clients; upstream dual licence retained |
 | Node-RED / FlowFuse Dashboard | https://github.com/FlowFuse/node-red-dashboard | Optional later flow/HMI tools; not needed for the current lightweight preview |
 
-The working preview keeps the small Python HTTP server and SVG. Reusing pyModbusTCP supplies the actual protocol implementation without adding a visual-flow platform, frontend framework or custom Modbus codec. Device/gateway integration, the register map and failure tests are in this repository. See [NOTICE](NOTICE) for third-party rights.
+The working preview keeps the small Python HTTP server and SVG. Reused libraries supply the actual protocols without a custom codec or extra visual-flow platform. aMQTT replaces the earlier candidate Mosquitto for this teaching build so startup needs no system broker installation; MQTT itself is not tied to a broker brand. Device/gateway integration, maps and failure tests are in this repository. See [NOTICE](NOTICE) for third-party rights.
 
 Our original work will be the controller, conveyor scenarios, integration, replay/testing workflow and QNX build/report functionality. An upstream contribution is not a separate requirement of the chosen Developer Tooling category.
 
@@ -150,6 +170,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **9 December 2026** — controller/PLC concepts and real Modbus TCP preparation are complete; see the [PLC guide](docs/plc-controller.md) and [Modbus guide](docs/modbus-tcp.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, real Modbus TCP and MQTT preparation are complete; see the three linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
 

@@ -18,28 +18,28 @@ SOURCES = [ROOT / "src/controller.c", ROOT / "src/runner.c"]
 SOURCE_FILES = [ROOT / "src/controller.h", *SOURCES]
 
 def prepare_runtime():
-    """Keep the one small protocol dependency isolated in the cloud checkout."""
-    spec = next(line.strip() for line in (ROOT / "requirements.txt").read_text().splitlines()
-                if line.startswith("pyModbusTCP=="))
-    required = spec.split("==", 1)[1]
+    """Keep the pinned protocol dependencies isolated in the cloud checkout."""
+    specs = [line.strip().split("==", 1) for line in (ROOT / "requirements.txt").read_text().splitlines()
+             if line.strip() and not line.startswith("#")]
     env = ROOT / ".venv"
     runtime = env / "bin/python"
     if Path(sys.prefix).resolve() == env.resolve():
         try:
-            if importlib.metadata.version("pyModbusTCP") == required:
+            if all(importlib.metadata.version(name) == version for name, version in specs):
                 return
         except importlib.metadata.PackageNotFoundError:
             pass
     if not runtime.is_file():
         print("Preparing the isolated cloud Python runtime…", flush=True)
         venv.EnvBuilder(with_pip=True).create(env)
-    check = subprocess.run([str(runtime), "-c",
-                            "from importlib.metadata import version; print(version('pyModbusTCP'))"],
+    check_code = ("import json,sys; from importlib.metadata import version; "
+                  "sys.exit(not all(version(name)==wanted for name,wanted in json.loads(sys.argv[1])))")
+    check = subprocess.run([str(runtime), "-c", check_code, json.dumps(specs)],
                            capture_output=True, text=True, timeout=10)
-    if check.returncode or check.stdout.strip() != required:
-        print("Installing the pinned Modbus library in .venv…", flush=True)
+    if check.returncode:
+        print("Installing the pinned Modbus/MQTT libraries in cloud .venv…", flush=True)
         subprocess.run([str(runtime), "-m", "pip", "install", "--disable-pip-version-check",
-                        "-r", str(ROOT / "requirements.txt")], check=True, timeout=60)
+                        "-r", str(ROOT / "requirements.txt")], check=True, timeout=120)
     os.execv(str(runtime), [str(runtime), str(Path(__file__).resolve()), *sys.argv[1:]])
 
 def cloud_port(value):
@@ -99,7 +99,8 @@ def target_status():
                 "status": "not validated"},
         "modbus": {"implementation": "loopback client/server available",
                    "endpoint": "127.0.0.1:1502", "connection": "not probed; use inspect"},
-        "mqtt": "not connected — later integration",
+        "mqtt": {"implementation": "loopback broker/publisher/subscriber available",
+                 "endpoint": "127.0.0.1:1883", "connection": "not probed; use watch"},
     }
 
 def main():
@@ -111,11 +112,15 @@ def main():
     sub.add_parser("test", help="Build and run the cloud controller/protocol tests")
     inspect_parser = sub.add_parser("inspect", help="Read the running Modbus device without writing")
     inspect_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
+    watch_parser = sub.add_parser("watch", help="Subscribe to the running MQTT broker without writing")
+    watch_parser.add_argument("--mqtt-port", type=cloud_port, default=1883)
+    watch_parser.add_argument("--seconds", type=int, choices=range(1, 31), default=3, metavar="1..30")
     serve_parser = sub.add_parser("serve")
     serve_parser.add_argument("--port", type=cloud_port, default=8000)
     serve_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
+    serve_parser.add_argument("--mqtt-port", type=cloud_port, default=1883)
     args = parser.parse_args()
-    if args.action in ("serve", "test", "inspect"):
+    if args.action in ("serve", "test", "inspect", "watch"):
         prepare_runtime()
     if args.action == "status":
         print(json.dumps(target_status(), indent=2))
@@ -124,6 +129,12 @@ def main():
         sys.path.insert(0, str(ROOT))
         from app.modbus_io import inspect_device
         result = inspect_device(args.modbus_port)
+        print(json.dumps(result, indent=2))
+        return 0 if result["connected"] else 2
+    if args.action == "watch":
+        sys.path.insert(0, str(ROOT))
+        from app.mqtt_io import watch_device
+        result = watch_device(args.mqtt_port, args.seconds)
         print(json.dumps(result, indent=2))
         return 0 if result["connected"] else 2
     report = build(args.target if args.action == "build" else "host")
@@ -139,7 +150,7 @@ def main():
     sys.path.insert(0, str(ROOT))
     from app.server import serve
     try:
-        serve(Path(report["binary"]), args.port, args.modbus_port)
+        serve(Path(report["binary"]), args.port, args.modbus_port, args.mqtt_port)
     except (OSError, RuntimeError) as exc:
         print("Preview startup failed: " + str(exc), file=sys.stderr)
         return 2

@@ -20,9 +20,9 @@ python3 tools/workbench.py serve
 
 Open **Ports → 8000 → Open in Browser**. No local machine setup is required.
 
-Startup prepares the pinned pyModbusTCP dependency in a cloud `.venv`, builds C and keeps one C process alive. Python publishes virtual plant inputs to a loopback Modbus device; the gateway reads them over TCP and passes samples to C through its line interface. C decisions return through TCP coil/status writes and verified readback. The plant moves/routes using device coils. The browser uses a small SVG; there are no ML weights, WebGL engines or external frontend packages.
+Startup prepares the pinned Modbus/MQTT dependencies in a cloud `.venv`, builds C and keeps one C process alive. Python publishes virtual plant inputs to a loopback Modbus device; the gateway reads them over TCP and passes samples to C through its line interface. C decisions return through TCP coil/status writes and verified readback. The plant moves/routes using device coils. A separate telemetry path publishes to a real aMQTT broker and receives through another Paho client. The browser uses a small SVG; there are no ML weights, WebGL engines or external frontend packages.
 
-Forward only HMI port **8000**. Modbus stays on **127.0.0.1:1502**. See the [Part 2 map and actual frame guide](modbus-tcp.md).
+Forward only HMI port **8000**. Modbus stays on **127.0.0.1:1502** and MQTT on **127.0.0.1:1883**. See the [Part 2 map/frame guide](modbus-tcp.md), [Part 3 MQTT guide](mqtt-telemetry.md) and [architecture](architecture.md).
 
 Stop the app with Ctrl+C; separately stop the Codespace when finished.
 
@@ -33,10 +33,11 @@ python3 tools/workbench.py status
 python3 tools/workbench.py build --target host
 python3 tools/workbench.py test
 python3 tools/workbench.py inspect
+python3 tools/workbench.py watch --seconds 5
 python3 tools/workbench.py build --target qnx
 ```
 
-`inspect` reads the running Modbus device with an independent read-only client; start the preview first. The last command requires an already configured, supported and licensed QNX development environment. It does not acquire, activate or download the proprietary SDK.
+`inspect` reads the running Modbus device with an independent read-only client. `watch` independently subscribes to MQTT; start the preview first. The last command requires an already configured, supported and licensed QNX development environment. It does not acquire, activate or download the proprietary SDK.
 
 Without qcc, its report contains:
 
@@ -96,6 +97,13 @@ At that historical checkpoint no QNX compilation/runtime or Modbus/MQTT connecti
 - Browser JavaScript syntax and a DOM harness checked live register/trace rendering. A newly rendered-browser visual review is not claimed.
 - Disconnect stops the actual server. The model clears its coils locally as an explicit simulation fail-stop; it does not claim a successful network write during an outage.
 - QNX compilation/runtime remain unvalidated and MQTT remains unconnected. The Modbus library/gateway have been exercised on Linux only.
+
+## Part 3 verification — 10 December 2026
+
+- **32 controller/protocol tests passed.** New MQTT tests cover actual received events/counts, broker loss while sorting continues, fresh-count recovery, retained status to a late independent subscriber, ignored command topics, rejected malformed/oversized envelopes and bounded application queuing.
+- A live HTTP/independent MQTT subscription exercise verified the same operator path. Browser-script syntax and DOM rendering logic were checked; a newly rendered-browser visual review is not claimed.
+- The actual broker/publisher/subscriber run on loopback in cloud Linux. Only application-owned message history/queues are bounded by the stated limits; this is not a fully hardened public broker.
+- QNX compilation/runtime remain unvalidated. No QNX port of the Python gateway or protocol libraries is claimed.
 
 ## Submission scope
 
