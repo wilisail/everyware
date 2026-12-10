@@ -56,11 +56,14 @@ def source_hash():
     return digest.hexdigest()
 
 def build(target="host"):
+    if target == "qnx":
+        from qnx import build_qnx
+        return build_qnx(ROOT, source_hash())
     out = ROOT / "build" / target
     out.mkdir(parents=True, exist_ok=True)
-    compiler = shutil.which("qcc" if target == "qnx" else os.environ.get("CC", "cc"))
+    compiler = shutil.which(os.environ.get("CC", "cc"))
     report = {
-        "target": "QNX 8.0 x86_64" if target == "qnx" else "Linux host simulation",
+        "target": "Linux host simulation",
         "build_succeeded": False, "runtime_validated": False,
         "source_sha256": source_hash(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -68,15 +71,11 @@ def build(target="host"):
     }
     result_path = out / "build-report.json"
     if compiler is None:
-        report.update(status="blocked", reason=(
-            "Licensed QNX SDP qcc is unavailable. No QNX build or runtime is claimed."
-            if target == "qnx" else "A host C compiler is required in the cloud workspace."))
+        report.update(status="blocked", reason="A host C compiler is required in the cloud workspace.")
         result_path.write_text(json.dumps(report, indent=2) + "\n")
         return report
     binary = out / "conveyor-controller"
     command = [compiler]
-    if target == "qnx":
-        command.append("-V" + os.environ.get("QNX_VARIANT", "gcc_ntox86_64"))
     command += ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                 "-I", str(ROOT / "src"), *map(str, SOURCES), "-o", str(binary)]
     try:
@@ -109,6 +108,8 @@ def main():
     compile_parser = sub.add_parser("build")
     compile_parser.add_argument("--target", choices=["host", "qnx"], default="host")
     sub.add_parser("status")
+    sub.add_parser("qnx-check", help="Inspect host/compiler/selected QNX target; no installation or target boot")
+    sub.add_parser("qnx-evidence", help="Recheck current QNX report, source and artifact hashes without running it")
     sub.add_parser("setup", help="Prepare the isolated cloud libraries and build the host controller")
     sub.add_parser("doctor", help="Inspect existing cloud prerequisites without installing or starting anything")
     check_parser = sub.add_parser("check", help="Read the running preview's service health without sending commands")
@@ -132,6 +133,19 @@ def main():
     serve_parser.add_argument("--mqtt-port", type=cloud_port, default=1883)
     args = parser.parse_args()
     from cloud import check_ports, check_preview, doctor
+    if args.action == "qnx-check":
+        from qnx import readiness
+        result = readiness()
+        out = ROOT / "build/qnx/readiness.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps(result, indent=2))
+        return 0 if result["ready_for_compile_attempt"] else 2
+    if args.action == "qnx-evidence":
+        from qnx import evidence
+        result = evidence(ROOT, source_hash())
+        print(json.dumps(result, indent=2))
+        return 0 if result["qnx_build_current"] else 2
     if args.action == "doctor":
         report = doctor(ROOT, source_hash())
         print(json.dumps(report, indent=2))

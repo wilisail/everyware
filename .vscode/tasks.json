@@ -1,6 +1,40 @@
 {
   "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "qnxSdkEnvironment",
+      "type": "promptString",
+      "description": "Absolute path to your privately installed SDK's official qnxsdp-env.sh (not a password or licence key)"
+    }
+  ],
   "tasks": [
+    {
+      "label": "Everyware: QNX readiness",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "qnx-check"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: QNX build with installed SDK",
+      "type": "process",
+      "command": "bash",
+      "args": ["tools/qnx-env.sh", "${input:qnxSdkEnvironment}", "build", "--target", "qnx"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: QNX evidence check",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "qnx-evidence"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
     {
       "label": "Everyware: Set up cloud workspace",
       "type": "process",

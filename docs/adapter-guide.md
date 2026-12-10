@@ -4,6 +4,8 @@
 
 Keep the conveyor learning work moving while a genuine QNX SDK build remains unverified. The user reports an active myQNX account; that alone does not establish an installed/licensed compiler. Both build paths use src/controller.c and src/runner.c.
 
+**Current Part 7 guide:** [QNX build, metadata, host compatibility and evidence](qnx-build-evidence.md). The strengthened QNX path uses a selected-target macro probe, a source compile guard, a fresh build attempt, ELF architecture inspection and report/hash verification. QNX compilation/runtime remain unvalidated; the observed qcc-missing attempt is recorded separately from adapter test fixtures.
+
 | Path | Actual behaviour | Evidence boundary |
 | --- | --- | --- |
 | Host simulation | Compile with cc; run the native C process on cloud Linux; feed virtual sensor events and display its decisions | Working Linux simulation; not QNX emulation |
@@ -37,9 +39,11 @@ python3 tools/workbench.py watch --seconds 5
 python3 tools/workbench.py replay --scenario mixed-sort
 python3 tools/workbench.py replay-verify build/replay/mixed-sort.json
 python3 tools/workbench.py build --target qnx
+python3 tools/workbench.py qnx-check
+python3 tools/workbench.py qnx-evidence
 ```
 
-`inspect` reads the running Modbus device with an independent read-only client. `watch` independently subscribes to MQTT; start the preview first. The last command requires an already configured, supported and licensed QNX development environment. It does not acquire, activate or download the proprietary SDK.
+`inspect` reads the running Modbus device with an independent read-only client. `watch` independently subscribes to MQTT; start the preview first. The QNX build requires an already configured and licensed QNX development environment; host support is reported separately. It does not acquire, activate or download the proprietary SDK. `qnx-check` diagnoses missing prerequisites and saves its report; `qnx-evidence` only reads existing report/artifact consistency.
 
 Without qcc, its report contains:
 
@@ -49,7 +53,7 @@ Without qcc, its report contains:
   "build_succeeded": false,
   "runtime_validated": false,
   "status": "blocked",
-  "reason": "Licensed QNX SDP qcc is unavailable. No QNX build or runtime is claimed."
+  "reason": "QNX qcc is unavailable. Activate the privately installed SDK environment first."
 }
 ```
 
@@ -120,6 +124,13 @@ At that historical checkpoint no QNX compilation/runtime or Modbus/MQTT connecti
 - The live HTTP path verifies Load/Play/Next step/checkpoint pauses, JSON import/export, report/CSV downloads, invalid-import preservation and expected/observed failure reporting.
 - Browser-script logic checks cover lesson controls and checkpoint rendering. A newly rendered-browser visual review is not claimed.
 - Scenario execution exercises actual Modbus/MQTT where used. Recorded-C verification runs the host C core only. Both keep QNX compilation/runtime unvalidated. [Part 5 guide](replay-scenarios.md).
+
+## Part 7 verification — 10 December 2026
+
+- **61 tests passed**, including nine adapter tests for missing/wrong compilers, selected-target/version checks, guarded compilation, fresh artifacts, source/binary changes, SDK environment activation, timeout and diagnostic redaction.
+- Positive report/artifact paths use labelled synthetic fixtures in temporary directories. They are tooling tests, not QNX compilation/runtime evidence.
+- The actual implementation cloud reported Debian 13 / x86-64, missing qcc and a blocked/nonzero QNX build. Debian is outside the published SDP 8.0.6 host list; no supported SDK environment is claimed.
+- [QNX guide](qnx-build-evidence.md) and [public blocked checkpoint](evidence/qnx-checkpoint.json). Target runtime remains unvalidated.
 
 ## Submission scope
 

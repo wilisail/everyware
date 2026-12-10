@@ -8,7 +8,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Parts 1–6 complete, 10 December 2026 — cumulative assistant delivery 47%.** Cloud setup, start and check actions are now available through the Codespaces task menu, with a separate [stop checklist](docs/cloud-startup.md). The operator HMI and five Scenario lab lessons exercise the actual C/Modbus/MQTT stack; reports capture controller inputs/outputs for independent native replay. **52 tests** passed, plus a fresh-workspace setup/build/check. **Your main guided batch starts after assistant preparation reaches 55%.** The sorter remains one virtual belt, one diverter and two bins: plastic and other. The executed controller is C on Linux; ST is explanatory. QNX compilation/runtime remain **blocked / not validated**.
+**Status: Parts 1–7 preparation complete, 10 December 2026 — cumulative assistant delivery 51%.** The [QNX tooling](docs/qnx-build-evidence.md) now records host/compiler/variant metadata, guards against substituting a Linux build, checks fresh artifacts and verifies report/source/binary consistency. **61 tests** passed; synthetic adapter fixtures remain separate from genuine QNX evidence. The operator HMI and five Scenario lab lessons exercise the actual Linux C/Modbus/MQTT stack. **Your main guided batch starts after assistant preparation reaches 55%.** The sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md). QNX compilation/runtime remain **blocked / not validated**: qcc is missing in the implementation cloud.
 
 ## How the working stack fits together
 
@@ -65,6 +65,8 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 
 [Part 6 cloud startup guide](docs/cloud-startup.md): prepare once, start/check through the task menu, diagnose stale setup or occupied ports, and stop both the application and cloud compute.
 
+[Part 7 QNX build/evidence guide](docs/qnx-build-evidence.md): inspect the actual host, activate an already installed official SDK inside a task, build with the selected QNX variant and verify current report/source/binary hashes. The [observed checkpoint](docs/evidence/qnx-checkpoint.json) records the current blocked attempt, not a successful QNX build.
+
 This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `setup`, `serve`, `test`, `inspect`, `watch` or replay commands. There are no frontend packages, model downloads, paid APIs or administrator package-install steps. New containers declare the Python 3.12 Bookworm development image; an existing Codespace can use the tasks above without rebuilding its container. If setup fails, retain the error output for diagnosis in the cloud.
 
 Use **Tasks: Terminate Task → Everyware: Start preview**, or **Ctrl+C** in its terminal, to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
@@ -101,7 +103,7 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | --- | --- | --- |
 | Native C controller and virtual device model | Cloud Linux / Codespaces | Implemented and tested in the development cloud environment |
 | Browser HMI, alarms and SVG conveyor | Browser connected to the cloud preview | Part 4 implementation/logic verified; user review of the new overview remains pending |
-| Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Adapter command prepared; compiler access blocked |
+| Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Guarded adapter, metadata and artifact/evidence checks prepared; qcc missing in the implementation cloud |
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
 | Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
 | MQTT broker and clients | Cloud Linux loopback | Implemented and tested; browser shows actual subscriber messages and freshness |
@@ -111,6 +113,8 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 **Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
 The host simulation and QNX build adapter share the same C source. The host path builds and runs real code; it does not emulate QNX, its scheduler or its native APIs. The QNX path invokes the real qcc compiler only when it is present. If it is absent or compilation fails, the command returns a failure/blocked report instead of substituting a Linux binary or inventing success.
+
+The declared Codespaces image is Debian Bookworm; the implementation cloud currently reports Debian 13. Neither appears in QNX SDP 8.0.6's published host list. The diagnostic makes that visible; preparing an adapter does not establish a supported, licensed SDK installation in either environment. See the [host and evidence boundaries](docs/qnx-build-evidence.md).
 
 A free, supported and licensed QNX cloud build/runtime route is still unverified. A working simulation does not establish QNX submission eligibility.
 
@@ -191,6 +195,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA, scenario/replay and cloud startup preparation are complete; see the six linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA, scenario/replay, cloud startup and QNX build/evidence tooling are prepared; see the seven linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
 

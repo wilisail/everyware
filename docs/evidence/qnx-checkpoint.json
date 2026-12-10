@@ -1,0 +1,26 @@
+{
+  "observed_date_wib": "2026-12-10",
+  "scope": "Actual implementation-cloud attempt. Not a successful QNX build or runtime.",
+  "source_sha256": "95341e7a1a7db854c90db940fd9e2fb8e46221156e80b0eb4081fac9f1174c44",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "distro": "debian",
+    "version": "13",
+    "listed_os_family": false,
+    "support_note": "This OS/architecture is not in the SDP 8.0.6 published host list.",
+    "reference": "https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html"
+  },
+  "compiler_available": false,
+  "readiness_exit_code": 2,
+  "build_exit_code": 2,
+  "build_status": "blocked",
+  "build_reason": "QNX qcc is unavailable. Activate the privately installed SDK environment first.",
+  "qnx_build_succeeded": false,
+  "qnx_evidence_current": false,
+  "qnx_runtime_validated": false,
+  "verification": {
+    "tests_passed": 61,
+    "qnx_adapter_positive_paths": "Synthetic fixtures only; not QNX build evidence"
+  }
+}

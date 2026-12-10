@@ -3,6 +3,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/* The QNX build path cannot silently substitute a Linux compiler. */
+#if defined(EVERYWARE_QNX_BUILD) && (!defined(__QNX__) || __QNX__ < 800 || __QNX__ >= 900)
+#error "Everyware QNX builds require the QNX 8 target compiler"
+#endif
+
 /* Learning settings in milliseconds. Rebuild/restart after changing a value. */
 #ifndef EVERYWARE_GATE_HOLD_MS
 #define EVERYWARE_GATE_HOLD_MS 500

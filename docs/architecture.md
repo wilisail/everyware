@@ -4,6 +4,8 @@
 
 Checkpoint: **10 December 2026**. Diagram 1 describes implemented cloud code. Diagram 2 is an imaginative extension, not additional implemented machinery, sites, integrations or AI. The current project remains one virtual plastic/other conveyor.
 
+[Deferred single-line extension](future-expansion.md): three sequential gates for plastic, glass and metal, plus a residual/review destination. The note explains why application I/O maps, control logic, MQTT payloads and HMI/tests change while the underlying protocols and cloud services can be reused.
+
 ## Diagram 1 — the working stack
 
 ```mermaid
