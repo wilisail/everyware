@@ -1,6 +1,6 @@
 # Everyware: Garbage Collector
 
-[Workbench](#open-the-working-preview-in-your-codespace) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
+[Workbench](#open-the-working-preview-in-your-codespace) · **[Progress table](docs/assistant-first-checklist.md)** · [Cloud start/check/stop](docs/cloud-startup.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
 **Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
 
@@ -8,7 +8,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Parts 1–5 complete, 10 December 2026 — cumulative assistant delivery 43%.** The browser's **Scenario lab** now lets you load, play, pause, step through and import/export five learning recipes against the actual C/Modbus/MQTT stack. Checkpoints show expected and observed results; reports capture controller inputs/outputs for a separate native replay check. The existing operator overview, signal trail, alarms and manual controls remain available. **47 tests** passed, including all five lessons and their captured controller replays; the live HTTP/import/download path was also checked. Your guided exercises remain pending. The executed controller is C on Linux; ST is explanatory. QNX compilation/runtime remain **blocked / not validated**.
+**Status: Parts 1–6 complete, 10 December 2026 — cumulative assistant delivery 47%.** Cloud setup, start and check actions are now available through the Codespaces task menu, with a separate [stop checklist](docs/cloud-startup.md). The operator HMI and five Scenario lab lessons exercise the actual C/Modbus/MQTT stack; reports capture controller inputs/outputs for independent native replay. **52 tests** passed, plus a fresh-workspace setup/build/check. **Your main guided batch starts after assistant preparation reaches 55%.** The sorter remains one virtual belt, one diverter and two bins: plastic and other. The executed controller is C on Linux; ST is explanatory. QNX compilation/runtime remain **blocked / not validated**.
 
 ## How the working stack fits together
 
@@ -28,14 +28,20 @@ flowchart TD
 
 ## Open the working preview in your Codespace
 
-Use the terminal inside your existing Everyware Codespace:
+Later, update your existing Everyware Codespace with `git pull --ff-only` after stopping any old preview. Then use **Ctrl+Shift+P → Tasks: Run Task** and select:
+
+1. **Everyware: Set up cloud workspace** — prepare libraries and build the controller.
+2. **Everyware: Start preview** — run the stack in its own cloud task terminal.
+3. **Everyware: Check running preview** — read C/Modbus/MQTT service health without controlling the conveyor.
+
+Open **Ports → 8000 → Open in Browser**. The [cloud startup guide](docs/cloud-startup.md) covers workspace checks, updating, stopping and troubleshooting. The existing cloud terminal path also works:
 
 ```sh
 git pull --ff-only
 python3 tools/workbench.py serve
 ```
 
-Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C and starts the preview and broker. Open **Ports → 8000 → Open in Browser**. Keep the preview private. Modbus binds to **127.0.0.1:1502** and MQTT to **127.0.0.1:1883**; do not forward those protocol ports.
+Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C and starts the preview and broker. Keep the preview private. Modbus binds to **127.0.0.1:1502** and MQTT to **127.0.0.1:1883**; do not forward those protocol ports.
 
 1. Click **+ Plastic bottle** and **+ Other item**.
 2. Click **Start belt** and watch them reach their bins.
@@ -57,9 +63,11 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 
 [Part 5 scenario and replay exercise](docs/replay-scenarios.md): load/play/step lessons, import/export JSON, compare observations and download a controller trace. The sorter remains plastic/other; a future three-way extension would change class/gate logic as well as the drawing.
 
-This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `serve`, `test`, `inspect` or `watch`. There are no frontend packages, model downloads, paid APIs, Docker daemon or administrator package-install steps. The default Codespaces Linux image is the intended starting environment; an existing Codespace can use the commands above without rebuilding its container. If setup fails, retain the error output rather than installing on the laptop.
+[Part 6 cloud startup guide](docs/cloud-startup.md): prepare once, start/check through the task menu, diagnose stale setup or occupied ports, and stop both the application and cloud compute.
 
-Use **Ctrl+C** to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
+This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `setup`, `serve`, `test`, `inspect`, `watch` or replay commands. There are no frontend packages, model downloads, paid APIs or administrator package-install steps. New containers declare the Python 3.12 Bookworm development image; an existing Codespace can use the tasks above without rebuilding its container. If setup fails, retain the error output for diagnosis in the cloud.
+
+Use **Tasks: Terminate Task → Everyware: Start preview**, or **Ctrl+C** in its terminal, to stop the preview application. At the end of a session, also use **Stop codespace** at https://github.com/codespaces to stop compute usage; closing the browser tab alone does not stop it.
 
 See [adapter behaviour and verification](docs/adapter-guide.md).
 
@@ -98,6 +106,7 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
 | MQTT broker and clients | Cloud Linux loopback | Implemented and tested; browser shows actual subscriber messages and freshness |
 | Scenario lessons and recorded C replay | Cloud Linux; browser or optional CLI | Implemented and tested; virtual-time pause is distinct from controller Stop |
+| Cloud startup tasks and checks | Codespaces task menu / cloud Linux | Commands and lifecycle tested; user menu clicks and container-image build remain to be observed |
 
 **Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
@@ -112,7 +121,7 @@ Use [GitHub Codespaces](https://github.com/codespaces): a cloud Linux developmen
 1. Open this repository and select **Code → Codespaces**.
 2. Choose **New with options** if needed and select the **2-core** machine.
 3. Create the codespace on the chosen branch. A repository must have an initial commit.
-4. Run `python3 tools/workbench.py serve` and open port **8000** from the **Ports** panel.
+4. Run **Everyware: Start preview** from the task menu (or `python3 tools/workbench.py serve`) and open port **8000** from the **Ports** panel.
 5. Commit/push work to GitHub and stop the codespace when finished. A codespace checkout does not automatically receive later repository changes.
 
 GitHub Free personal accounts currently include **120 core-hours per month** (about 60 running hours on two cores) and **15 GB-month of storage**. The planned 18 hours would use about 36 core-hours on two cores, excluding additional idle/setup time. Actual free availability depends on remaining monthly compute and storage allowances. Keep paid usage disabled and check the billing/usage page before starting.
@@ -182,6 +191,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA and scenario/replay preparation are complete; see the five linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA, scenario/replay and cloud startup preparation are complete; see the six linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
 

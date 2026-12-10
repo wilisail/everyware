@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Everyware: Set up cloud workspace",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "setup"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: Start preview",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "serve"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "runOptions": {"instanceLimit": 1},
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: Check workspace",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "doctor"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: Check running preview",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "check"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    },
+    {
+      "label": "Everyware: Run checks",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/workbench.py", "test"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated"}
+    }
+  ]
+}

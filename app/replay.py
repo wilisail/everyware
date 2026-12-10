@@ -317,6 +317,10 @@ class ScenarioWorkbench:
             state["replay"] = self.run.snapshot() if self.run else {"loaded": False, "mode": "manual", "checks": []}
             return state
 
+    def health(self):
+        with self.lock:
+            return self.model.health()
+
     def export_recipe(self):
         with self.lock:
             if not self.run:

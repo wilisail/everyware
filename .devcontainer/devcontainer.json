@@ -1,19 +1,13 @@
 {
   "name": "Everyware cloud learning workspace",
-  "postCreateCommand": "python3 tools/workbench.py build --target host",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "postCreateCommand": "python3 tools/workbench.py setup",
   "forwardPorts": [8000],
   "portsAttributes": {
-    "8000": {
-      "label": "Everyware conveyor preview",
-      "onAutoForward": "notify"
-    }
+    "8000": {"label": "Everyware conveyor preview", "onAutoForward": "notify"}
   },
+  "otherPortsAttributes": {"onAutoForward": "ignore"},
   "customizations": {
-    "vscode": {
-      "settings": {
-        "files.autoSave": "afterDelay"
-      }
-    }
+    "vscode": {"settings": {"files.autoSave": "afterDelay"}}
   }
 }
-

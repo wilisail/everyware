@@ -5,6 +5,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import select
+import signal
 import subprocess
 import threading
 import time
@@ -38,8 +39,11 @@ class NativeController:
         self.records.append({"input_csv": csv, "expected": deepcopy(result)})
         return result
     def close(self):
-        if self.process.poll() is None:
+        try:
             self.process.stdin.close()
+        except (BrokenPipeError, OSError):
+            pass
+        if self.process.poll() is None:
             try:
                 self.process.wait(timeout=1)
             except subprocess.TimeoutExpired:
@@ -207,6 +211,24 @@ class Conveyor:
                     "item": dict(self.item) if self.item else None,
                     "plastic": self.plastic, "other": self.other,
                     "events": list(self.events), "error": self.last_error}
+    def health(self):
+        """Read service health without a controller scan, alarm change or actuator write."""
+        with self.lock:
+            telemetry = self.telemetry.snapshot() if self.telemetry else {}
+            controller = {"process_alive": self.controller.process.poll() is None,
+                          "state": self.output.get("state"), "fault": self.output.get("fault"),
+                          "worker_error": self.last_error}
+            modbus = {"connected": self.io.connected, "server_running": self.io.server.is_run}
+            mqtt = {key: telemetry.get(key, False) for key in
+                    ("enabled", "broker_running", "publisher_connected", "subscriber_connected", "connected")}
+            mqtt["stale"] = telemetry.get("stale", True)
+            ready = (controller["process_alive"] and not controller["worker_error"]
+                     and all(modbus.values()) and all(mqtt[key] for key in ("enabled", "broker_running", "connected"))
+                     and not mqtt["stale"])
+            return {"schema": 1, "app": "everyware", "ready": bool(ready),
+                    "runtime": "Linux host simulation", "qnx_runtime_validated": False,
+                    "controller": controller, "modbus": modbus, "mqtt": mqtt,
+                    "scope": "Service health; controller FAULT is shown separately and is not reset by this check."}
     def close(self):
         with self.lock:
             if self.telemetry:
@@ -223,6 +245,8 @@ def make_handler(model):
                 self.reply(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/state":
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
+            elif self.path == "/api/health":
+                self.reply(200, json.dumps(model.health()).encode(), "application/json")
             elif self.path == "/api/scenarios" and hasattr(model, "catalogue"):
                 self.reply(200, json.dumps({"schema": 1, "scenarios": model.catalogue()}).encode(), "application/json")
             elif self.path in ("/api/replay/recipe", "/api/replay/report", "/api/replay/core-inputs.csv") and hasattr(model, "report"):
@@ -305,6 +329,13 @@ def serve(binary, port, modbus_port=1502, mqtt_port=1883):
     print("Modbus TCP: " + state["modbus_io"]["endpoint"] + " (loopback only).", flush=True)
     print("MQTT: " + state["mqtt_io"]["endpoint"] + " (loopback only; awaiting subscriber status).", flush=True)
     print("Runtime: Linux C controller; QNX not validated.", flush=True)
+    # VS Code's Terminate Task sends SIGTERM. Route it through the same cleanup as Ctrl+C.
+    previous_sigterm = None
+    if threading.current_thread() is threading.main_thread():
+        previous_sigterm = signal.getsignal(signal.SIGTERM)
+        def terminate(*_):
+            raise KeyboardInterrupt
+        signal.signal(signal.SIGTERM, terminate)
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:
@@ -314,5 +345,7 @@ def serve(binary, port, modbus_port=1502, mqtt_port=1883):
         worker.join(timeout=3)
         server.server_close()
         model.close()
+        if previous_sigterm is not None:
+            signal.signal(signal.SIGTERM, previous_sigterm)
 
 

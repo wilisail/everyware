@@ -109,6 +109,10 @@ def main():
     compile_parser = sub.add_parser("build")
     compile_parser.add_argument("--target", choices=["host", "qnx"], default="host")
     sub.add_parser("status")
+    sub.add_parser("setup", help="Prepare the isolated cloud libraries and build the host controller")
+    sub.add_parser("doctor", help="Inspect existing cloud prerequisites without installing or starting anything")
+    check_parser = sub.add_parser("check", help="Read the running preview's service health without sending commands")
+    check_parser.add_argument("--port", type=cloud_port, default=8000)
     sub.add_parser("test", help="Build and run the cloud controller/protocol tests")
     replay_parser = sub.add_parser("replay", help="Run a bounded scenario using real cloud C/Modbus/MQTT")
     selection = replay_parser.add_mutually_exclusive_group()
@@ -127,8 +131,28 @@ def main():
     serve_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
     serve_parser.add_argument("--mqtt-port", type=cloud_port, default=1883)
     args = parser.parse_args()
-    if args.action in ("serve", "test", "inspect", "watch", "replay", "replay-verify"):
-        prepare_runtime()
+    from cloud import check_ports, check_preview, doctor
+    if args.action == "doctor":
+        report = doctor(ROOT, source_hash())
+        print(json.dumps(report, indent=2))
+        return 0 if report["ready"] else 2
+    if args.action == "check":
+        report = check_preview(args.port)
+        print(json.dumps(report, indent=2))
+        return 0 if report["ready"] else 2
+    if args.action == "serve":
+        try:
+            check_ports(args.port, args.modbus_port, args.mqtt_port)
+        except ValueError as exc:
+            print("Preview startup blocked: " + str(exc), file=sys.stderr)
+            return 2
+    if args.action in ("setup", "serve", "test", "inspect", "watch", "replay", "replay-verify"):
+        try:
+            prepare_runtime()
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            print("Cloud runtime setup failed: " + str(exc), file=sys.stderr)
+            print("Keep the error output and retry the setup task in the Codespace.", file=sys.stderr)
+            return 2
     if args.action == "status":
         print(json.dumps(target_status(), indent=2))
         return 0
@@ -151,6 +175,10 @@ def main():
     if not report["build_succeeded"]:
         print(json.dumps(report, indent=2))
         return 2
+    if args.action == "setup":
+        result = doctor(ROOT, source_hash())
+        print(json.dumps(result, indent=2))
+        return 0 if result["ready"] else 2
     if args.action == "test":
         return subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
                               cwd=ROOT).returncode
