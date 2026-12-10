@@ -24,13 +24,15 @@ The **gateway and plant are logical roles in one Python process**. The plant pub
 | PLC-style C logic | Own states, gate timing, interlocks, jam/link faults and reset/start rules | A commissioned industrial PLC, mechanical safety design or executed PLC-language runtime |
 | Modbus TCP | Carry sensor/register reads and belt/gate writes with readback | Control decisions, user identity or an authenticated industrial network |
 | MQTT | Distribute best-effort status and events to independent subscribers | Gate timing, Modbus I/O, guaranteed delivery or a durable historian |
-| HMI | Give the operator buttons, current process values and fault exercises | Automatic control or a physical emergency-stop circuit |
-| SCADA-style view | Combine state, counts, alarms and short history for supervision | Production SCADA, multi-site control or an audited database |
+| HMI | Give the operator buttons, current process values, an item-specific signal trail and recovery guidance | Automatic control or a physical emergency-stop circuit |
+| SCADA-style view | Combine state, counts, current alarms, independent acknowledgement and bounded transition history | Production SCADA, multi-site control or an audited database |
 | Linux / QNX | Linux currently hosts the executed C program; QNX is a separate target/build milestone | Messaging, a PLC application, or evidence of QNX execution merely because an adapter exists |
 
 **Different outages have different effects.** Loss of Modbus stops the model and latches an input-link fault. Loss of MQTT marks subscriber telemetry stale while healthy local sorting continues. Losing the browser does not issue a stop command. Stopping the Codespace stops all of this simulated equipment because the demo shares one cloud host. That host is not a production availability design.
 
 No MQTT topic is handled as a control command. Start/Stop/Reset come from the HMI's HTTP path. The ST file is a reading comparison. QNX compilation and target OS execution remain unvalidated.
+
+The [Part 4 HMI guide](hmi-supervision.md) explains the distinction between acknowledgement, cause removal, Reset and Start. Its 32-row signal trail and 40-row alarm history are observations of the running workbench; they are not durable storage or the later replay feature.
 
 ## Diagram 2A — more belts inside each future factory
 

@@ -62,6 +62,8 @@ class Conveyor:
         self.events = deque(maxlen=60)
         self.last_error = ""
         self.telemetry = None
+        from app.supervision import OperatorView
+        self.operator = OperatorView()
         self.output = {}
         self.control()
         if mqtt_port is not None:
@@ -98,14 +100,17 @@ class Conveyor:
                                                jam=bool(values[2]), link_ok=bool(values[3]), **flags)
             self.io.write_outputs(self.output, values, self.now)
             self.link_ok = True
+            if self.output["sensor_rising"]:
+                self.operator.detection(self)
         except ModbusUnavailable:
             self.link_ok = False
             self.output = self.controller.step(self.now, link_ok=False, **flags)
         event = self.output.get("event")
         if event and (event not in ("JAM", "INPUT_LINK_LOST", "SENSOR_STUCK") or old_state != "FAULT"):
             self.log(event)
+        self.operator.snapshot(self, self.telemetry.snapshot() if self.telemetry else {"enabled": False})
         self.report_status()
-    def command(self, command):
+    def command(self, command, alarm_id=None):
         with self.lock:
             if command in ("add_plastic", "add_other"):
                 if len(self.queue) >= 12:
@@ -140,6 +145,9 @@ class Conveyor:
                 else:
                     self.telemetry.reconnect()
                 self.log(command)
+            elif command == "ack_alarm":
+                self.snapshot()  # Reconcile current alarm conditions before acknowledging.
+                self.operator.alarms.acknowledge(alarm_id, self.now)
             else:
                 raise ValueError("Unknown command")
     def tick(self, delta_ms=100):
@@ -150,6 +158,8 @@ class Conveyor:
                     self.item = {"id": self.next_id, "kind": self.queue.popleft(),
                                  "position": 0.0, "route": None}
                     self.next_id += 1
+                    self.operator.record("feed", self.now, self.item["id"],
+                                         detail=f"Preset class {self.item['kind']}; gate not commanded by queuing")
                 if self.item:
                     self.item["position"] += 22 * delta_ms / 1000
             self.control()
@@ -157,12 +167,15 @@ class Conveyor:
             if self.item and self.io.connected and actuators[0]:
                 if self.item["position"] >= 68 and self.item["route"] is None:
                     self.item["route"] = "plastic" if actuators[1] else "other"
+                    self.operator.record("branch capture", self.now, self.item["id"],
+                                         detail="Device gate coil selected " + self.item["route"])
                 if self.item["position"] >= 100:
                     if self.item["route"] == "plastic":
                         self.plastic += 1
                     else:
                         self.other += 1
                     self.log("Item " + str(self.item["id"]) + " sorted to " + self.item["route"])
+                    self.operator.arrival(self)
                     if self.telemetry:
                         self.telemetry.emit("item_sorted", time_ms=self.now,
                                             item_id=self.item["id"], item_kind=self.item["kind"],
@@ -177,6 +190,7 @@ class Conveyor:
                     "modbus": "connected" if self.io.connected else "disconnected",
                     "mqtt": "connected" if telemetry["connected"] else "not connected",
                     "mqtt_io": telemetry,
+                    "supervision": self.operator.snapshot(self, telemetry),
                     "modbus_io": self.io.snapshot(),
                     "actuators": {"belt": self.io.actuator_outputs()[0],
                                   "gate_plastic": self.io.actuator_outputs()[1]},
@@ -215,7 +229,7 @@ def make_handler(model):
                 if self.headers.get_content_type() != "application/json":
                     raise ValueError("Use application/json")
                 body = json.loads(self.rfile.read(length))
-                model.command(body["command"])
+                model.command(body["command"], alarm_id=body.get("alarm_id"))
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
             except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
                 self.reply(400, json.dumps({"error": str(exc)}).encode(), "application/json")

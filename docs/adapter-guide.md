@@ -105,6 +105,13 @@ At that historical checkpoint no QNX compilation/runtime or Modbus/MQTT connecti
 - The actual broker/publisher/subscriber run on loopback in cloud Linux. Only application-owned message history/queues are bounded by the stated limits; this is not a fully hardened public broker.
 - QNX compilation/runtime remain unvalidated. No QNX port of the Python gateway or protocol libraries is claimed.
 
+## Part 4 verification — 10 December 2026
+
+- **39 controller/protocol/supervision tests passed.** Seven new tests verify that acknowledgement leaves C/device outputs unchanged, cause removal still requires reset/start, recurrences have new IDs, telemetry warnings do not fault control, sensor-to-arrival observations follow the real model, histories stay bounded and a held eye blocks reset guidance.
+- A live HTTP exercise verified acknowledgement, rejection of a cleared alarm ID, cause-clear/reset/start sequencing and a telemetry warning while sorting continues.
+- Browser-script checks cover dynamic alarm controls, command availability, stale HMI values and recovery. A new rendered-browser visual review is not claimed.
+- No dependency or database was added. QNX build/runtime remain unvalidated; deterministic replay remains a separate milestone. [HMI guide](hmi-supervision.md).
+
 ## Submission scope
 
 The mock path is useful for learning and developing interfaces. It does not by itself satisfy QNX hackathon evidence requirements. The Developer Tooling category allows host tools, but a meaningful, verifiable QNX connection is still needed.

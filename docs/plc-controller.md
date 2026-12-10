@@ -87,7 +87,7 @@ Stop a moving item. Simulate a jam and try Reset while the jam remains active. T
 
 ### Observe a timer fault
 
-With the belt running, click **Hold photoeye**. After about three seconds of simulated running time, the controller must show SENSOR_STUCK and stop. Reset while held must leave FAULT. Recover with **Release photoeye → Reset fault → Start belt**.
+With the belt running, click **Hold photoeye**. After about three seconds of simulated running time, the controller must show SENSOR_STUCK and stop. The current HMI disables Reset while the eye remains held; C also rejects a direct Reset command with that cause active. Recover with **Release photoeye → Reset fault → Start belt**.
 
 ### Change one timer
 
@@ -130,7 +130,7 @@ Reproduce the code checks in the Codespace:
 python3 tools/workbench.py test
 ```
 
-This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Parts 2–3 subsequently add verified cloud Modbus TCP and [MQTT telemetry](mqtt-telemetry.md), bringing assistant delivery to **29%**. Genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 32 controller/protocol tests.
+This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Parts 2–4 subsequently add Modbus TCP, MQTT and [HMI/SCADA supervision](hmi-supervision.md), bringing assistant delivery to **36%**. Genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 39 controller/protocol/supervision tests.
 
 ## Primary references
 

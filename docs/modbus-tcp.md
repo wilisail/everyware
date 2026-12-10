@@ -69,7 +69,7 @@ Startup prepares an isolated `.venv` and installs the pinned protocol library if
 2. Queue one plastic bottle and start. Queuing alone must not change the gate. Watch input 0 become 1 at the photoeye, input 1 become 1 and coil 1 select plastic. The bin count then changes. A 200 ms browser poll can miss a short transition; **Hold photoeye** makes the input easier to inspect, but release it before the stuck-eye timeout.
 3. Expand the frame tail. Pair TX/RX rows by transaction ID and identify FC04, FC15 and the readback functions. These are actual library callbacks; the browser samples the last 16 gateway frames rather than logging all traffic indefinitely.
 4. While an item is moving, click **Disconnect Modbus**. This closes the client and stops the real TCP server. The controller latches `INPUT_LINK_LOST`; movement stops. The register panel retains the last completed readback and marks it **stale**.
-5. Try Reset while disconnected: FAULT must remain. Click **Reconnect Modbus**. Communication recovers, but the fault stays latched. Click **Reset fault**, check STOPPED, then click **Start belt** separately.
+5. The current HMI makes Reset unavailable while disconnected; C also rejects a direct Reset with link loss active. Click **Reconnect Modbus**. Communication recovers, but the fault stays latched. Click **Reset fault**, check STOPPED, then click **Start belt** separately.
 6. Repeat with an other item. Confirm the other branch and count.
 
 The simulation has a deliberate local fail-stop: when communication fails, it clears the device's output coils directly. This is labelled as local model behaviour, **not an acknowledged Modbus write**. A physical device would need its own engineered communications-loss response and safety design; stopping a network server does not by itself guarantee that real outputs switch off.
@@ -100,7 +100,7 @@ At the 9 December checkpoint, **26 tests passed** with native C warnings treated
 
 A live HTTP/protocol exercise checks both bins, map values, real server loss, stale readback and clear/reset/separate-start recovery. JavaScript syntax and a browser-script DOM harness check the register/trace display; these do not establish a new rendered-browser visual review.
 
-**Part 2 delivery checkpoint: 23/100.** Your guided exercise is pending. Part 3 subsequently adds [working MQTT telemetry](mqtt-telemetry.md) and brings cumulative assistant delivery to **29/100**. QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
+**Part 2 delivery checkpoint: 23/100.** Your guided exercise is pending. Parts 3–4 subsequently add [MQTT telemetry](mqtt-telemetry.md) and [HMI/SCADA supervision](hmi-supervision.md), bringing cumulative assistant delivery to **36/100**. QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
 
 ## Why this is useful later
 

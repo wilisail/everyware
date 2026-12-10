@@ -15,14 +15,27 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 .lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lower .panel{margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{font-size:11px;border:1px solid #d4dfe4;padding:6px 9px;border-radius:5px;background:#f5f8f9}.events{list-style:none;padding:0;margin:12px 0 0;max-height:225px;overflow:auto}.events li{font-size:12px;padding:9px 0;border-bottom:1px solid #edf1f3;display:flex;gap:12px}.time{font-variant-numeric:tabular-nums;color:#758994;min-width:48px}h2{font-size:15px;margin:0}.help{font-size:12px;color:#647984;line-height:1.6;margin-top:12px}.state{display:flex;align-items:center;gap:8px}footer{padding:20px 0;font-size:12px;color:#7b8d97}
 .learning-scroll{overflow-x:auto}.learning-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;line-height:1.6}.learning-table th,.learning-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #dce4e7}.learning-table th{color:#233d4b;background:#f5f8f9}.learning-table td:first-child{font-weight:650;white-space:nowrap}.learning-table td{min-width:150px}.learning-note summary{font-size:15px;font-weight:650;cursor:pointer}.learning-note p{margin-top:12px}
 .protocol-table td{min-width:0}.protocol-table code{font-size:11px;overflow-wrap:anywhere;white-space:normal}.protocol-details{margin-top:16px}.protocol-details summary{cursor:pointer;font-size:13px;font-weight:650}.protocol-status{margin:12px 0 0}.stale{color:#a43131}.protocol-table td:last-child{min-width:180px}
-@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.tag{display:none}header{padding:20px 24px}h1{font-size:23px}.panel{padding:14px}main{padding:0 14px}}
+.overview{border-left:5px solid #197e5b}.overview[data-tone="stop"]{border-left-color:#b33232;background:#fff7f7}.overview[data-tone="warn"]{border-left-color:#a67515;background:#fffbee}.overview h2{font-size:18px}.quality{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.quality span{font-size:12px;border:1px solid #d4dfe4;border-radius:5px;padding:7px 10px;background:white}.signal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.signal-cell{padding:12px;background:#f5f8f9;border:1px solid #dce4e7;border-radius:6px}.signal-cell strong{display:block;font-size:14px;margin-top:7px;overflow-wrap:anywhere}.signal-cell small{display:block;color:#647984;font-size:11px;line-height:1.5;margin-top:5px}.alarm-table td{min-width:100px}.alarm-table td:last-child{min-width:180px}.alarm-table button{font-size:12px;padding:7px 10px}.connection-alert{padding:10px 12px;border:1px solid #c6dcd1;border-radius:6px;background:#eef7f1;font-size:13px;margin-bottom:12px}.connection-alert[data-quality="stale"]{background:#fff4df;border-color:#d5bd89;color:#775008}.connection-alert[data-quality="waiting"]{background:#f2f5f6;color:#647984}.muted{color:#647984}main[data-stale="true"] .cards .value,main[data-stale="true"] .signal-grid{opacity:.55}button:disabled{cursor:not-allowed}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.signal-grid{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.tag{display:none}header{padding:20px 24px}h1{font-size:23px}.panel{padding:14px}main{padding:0 14px}}
 </style>
 </head>
 <body>
 <header><div><div class="brand">Everyware: Garbage Collector</div><div class="sub">Virtual waste sorting / conveyor workbench</div></div><span class="tag">Cloud Linux · C · Modbus · MQTT</span></header>
-<main>
+<main id="workbench" data-stale="true">
 <div class="intro"><div><h1>See the signal. Follow the decision.</h1><p>A virtual waste-sorting line for learning control states, timers, interlocks and connected equipment.</p></div></div>
 <p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/architecture.md" target="_blank" rel="noopener">Stack and two-city recycling diagrams</a> · <a href="https://github.com/wilisail/everyware/blob/main/docs/security-boundaries.md" target="_blank" rel="noopener">Security boundaries and IT/OT learning map</a></p>
+<div id="dataHealth" class="connection-alert" data-quality="waiting" role="status">Waiting for the first cloud snapshot. Displayed values are not live yet.</div>
+<div class="quality"><span id="hmiHealth">HMI / HTTP: waiting</span><span id="modbusHealth">Modbus device I/O: waiting</span><span id="mqttHealth">MQTT subscriber: waiting</span></div>
+<section id="overview" class="panel overview" data-tone="normal" aria-labelledby="overviewHeading">
+<div class="row"><h2 id="overviewHeading">Operator overview</h2><span class="chip" id="alarmSummary">Alarms: waiting</span></div>
+<p class="help" id="nextAction">Waiting for current controller and connection state.</p>
+<div class="signal-grid">
+<div class="signal-cell"><span class="label">Current item</span><strong id="signalItem">—</strong><small id="signalPhase">Waiting for state</small></div>
+<div class="signal-cell"><span class="label">Last photoeye decision</span><strong id="signalDecision">Not detected yet</strong><small id="signalDecisionTime">Preset labels; no image recognition</small></div>
+<div class="signal-cell"><span class="label">Current device coils</span><strong id="signalDevice">—</strong><small>Model memory; not physical actuator feedback</small></div>
+<div class="signal-cell"><span class="label">Last bin arrival</span><strong id="signalArrival">No arrival yet</strong><small id="signalCheck">Destination comes from branch capture</small></div>
+</div>
+</section>
 <div class="cards">
 <div class="card"><div class="label">Controller state</div><div class="value small" id="state">Connecting…</div></div>
 <div class="card"><div class="label">Plastic bin</div><div class="value green" id="plastic">0</div></div>
@@ -45,6 +58,19 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </svg>
 <div class="row"><span class="help" id="sensor">Controller photoeye input: waiting</span><span class="help" id="connection">Modbus TCP: waiting</span><span class="help" id="fault">No active fault</span></div>
 <div id="message" class="notice" role="status" aria-live="polite"></div>
+</section>
+<section class="panel" aria-labelledby="alarms-heading">
+<h2 id="alarms-heading">Current alarms and recovery</h2>
+<p class="help">Acknowledge means “seen” in this shared demo. It does not clear a cause, reset a controller fault or start the belt. A STOP alarm follows the latched controller fault; a WARN alarm reports stale MQTT telemetry.</p>
+<div class="learning-scroll"><table class="learning-table alarm-table"><thead><tr><th scope="col">Severity / source</th><th scope="col">Alarm / raised</th><th scope="col">Condition</th><th scope="col">Seen</th><th scope="col">Next action</th></tr></thead><tbody id="activeAlarms"></tbody></table></div>
+<details class="protocol-details"><summary>Alarm transitions — last 40</summary>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Simulation time</th><th scope="col">Alarm ID / code</th><th scope="col">Transition</th><th scope="col">Acknowledged</th><th scope="col">UTC record time</th></tr></thead><tbody id="alarmHistory"></tbody></table></div>
+</details>
+<details class="protocol-details"><summary>Signal trail — last 32 observations</summary>
+<p class="help">Actual model observations: feed, Modbus photoeye/class input, C decision with coil readback, branch capture and bin arrival. Rows can outlive the short gate pulse; the overview labels the last decision separately from current coils.</p>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Simulation time</th><th scope="col">Item</th><th scope="col">Step</th><th scope="col">Observation</th></tr></thead><tbody id="signalHistory"></tbody></table></div>
+</details>
+<p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/hmi-supervision.md" target="_blank" rel="noopener">Part 4 operator exercise and alarm semantics</a>. Histories are bounded in memory and disappear on restart. There is no authenticated operator identity or production audit log.</p>
 </section>
 <section class="panel" aria-labelledby="plc-heading">
 <h2 id="plc-heading">PLC scan: inputs → logic → outputs</h2>
@@ -131,11 +157,74 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <script>
 (function(){
 'use strict';
-var busy=false, svgNS='http://www.w3.org/2000/svg';
+var busy=false, commandBusy=false, connected=false, lastSuccess=0, requestSequence=0, appliedSequence=0, lastData=null, svgNS='http://www.w3.org/2000/svg';
 function text(id,value){document.getElementById(id).textContent=value;}
+function updateButtons(){
+ document.querySelectorAll('[data-cmd]').forEach(function(button){
+  var disabled=!connected||commandBusy;
+  if(lastData&&lastData.supervision){
+   if(button.dataset.cmd==='start')disabled=disabled||!lastData.supervision.can_start;
+   if(button.dataset.cmd==='reset')disabled=disabled||!lastData.supervision.can_reset;
+  }
+  button.disabled=disabled;
+ });
+ document.querySelectorAll('[data-alarm-id]').forEach(function(button){button.disabled=!connected||commandBusy||button.dataset.acknowledged==='true';});
+}
+function connectionState(ok){
+ connected=ok;document.getElementById('workbench').dataset.stale=ok?'false':'true';
+ document.getElementById('dataHealth').dataset.quality=ok?'live':lastSuccess?'stale':'waiting';
+ text('hmiHealth',ok?'HMI / HTTP: live':'HMI / HTTP: '+(lastSuccess?'stale':'waiting'));
+ text('dataHealth',ok?'Live cloud snapshot. Last updated '+new Date(lastSuccess).toLocaleTimeString()+'.':
+  'Displayed process values are '+(lastSuccess?'stale':'not live')+'. Controls are unavailable until a fresh snapshot arrives. Losing this page does not stop the cloud controller.');
+ if(!ok&&lastSuccess){
+  text('modbusHealth','Modbus device I/O: unverified while HMI is offline');
+  text('mqttHealth','MQTT subscriber: unverified while HMI is offline');
+  text('mbStatus','last snapshot only / HMI offline');text('mqStatus','last snapshot only / HMI offline');
+  document.getElementById('mbStatus').className='stale';document.getElementById('mqStatus').className='stale';
+ }
+ updateButtons();
+}
+function applySnapshot(data,sequence){
+ if(sequence<appliedSequence)return;
+ appliedSequence=sequence;lastData=data;lastSuccess=Date.now();render(data);connectionState(true);
+}
 function tableRows(id,rows){
  var body=document.getElementById(id);body.replaceChildren();
  rows.forEach(function(values){var tr=document.createElement('tr');values.forEach(function(value){var td=document.createElement('td'),code=document.createElement('code');code.textContent=value;td.appendChild(code);tr.appendChild(td);});body.appendChild(tr);});
+}
+function renderSupervision(data){
+ var view=data.supervision;if(!view)return;
+ text('overviewHeading',view.guidance.heading);text('nextAction',view.guidance.action);
+ document.getElementById('overview').dataset.tone=view.guidance.tone;
+ text('alarmSummary',view.alarms.count+' current / '+view.alarms.unacknowledged+' unseen');
+ text('modbusHealth','Modbus device I/O: '+(data.modbus_io.connected?'connected':'lost / last readback stale'));
+ var mq=data.mqtt_io;text('mqttHealth','MQTT subscriber: '+(!mq||!mq.enabled?'not enabled':mq.stale?'stale / waiting':'fresh'));
+ text('signalItem',data.item?'Item '+data.item.id+' / preset '+(data.item.kind===1?'plastic':'other'):'No active item');
+ text('signalPhase',view.phase+(data.item?' · '+data.item.position.toFixed(1)+'% along model path':''));
+ var detection=view.last_detection;
+ text('signalDecision',detection?(detection.item_id===null?'Exercise':'Item '+detection.item_id)+' → '+(detection.gate_command?'plastic':'other'):'Not detected yet');
+ text('signalDecisionTime',detection?'Class '+detection.kind+' · C scan '+detection.scan+' · '+detection.time_s.toFixed(1)+'s'+(detection.forced?' · forced eye':''):'Preset labels; no image recognition');
+ text('signalDevice','Belt '+(data.actuators.belt?'ON':'OFF')+' / gate '+(data.actuators.gate_plastic?'plastic':'other'));
+ var arrival=view.last_sorted;
+ text('signalArrival',arrival?'Item '+arrival.item_id+' → '+arrival.route:'No arrival yet');
+ text('signalCheck',arrival?(arrival.matches_label?'Matches preset label':'CHECK: differs from preset label')+' · '+arrival.time_s.toFixed(1)+'s':'Destination comes from branch capture');
+ var body=document.getElementById('activeAlarms');body.replaceChildren();
+ if(!view.alarms.active.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No current alarms.';tr.appendChild(td);body.appendChild(tr);}
+ view.alarms.active.forEach(function(alarm){
+  var tr=document.createElement('tr');
+  function cell(value){var td=document.createElement('td');td.textContent=value;tr.appendChild(td);return td;}
+  cell(alarm.severity+' / '+alarm.source);cell(alarm.code+' · '+alarm.raised_s.toFixed(1)+'s');cell(alarm.condition);
+  var seen=cell(''),button=document.createElement('button');button.textContent=alarm.acknowledged?'Acknowledged':'Acknowledge';
+  button.dataset.alarmId=alarm.id;button.dataset.acknowledged=String(alarm.acknowledged);button.disabled=alarm.acknowledged||!connected||commandBusy;
+  button.addEventListener('click',function(){sendCommand('ack_alarm',{alarm_id:alarm.id});});seen.appendChild(button);
+  cell(alarm.action);body.appendChild(tr);
+ });
+ if(document.getElementById('alarmHistory').closest('details').open){
+  tableRows('alarmHistory',view.alarms.history.map(function(row){return [row.time_s.toFixed(1)+'s',row.id+' / '+row.code,row.transition,row.acknowledged?'yes':'no',row.at];}));
+ }
+ if(document.getElementById('signalHistory').closest('details').open){
+  tableRows('signalHistory',view.trace.map(function(row){return [row.time_s.toFixed(1)+'s',row.item_id===null?'exercise':row.item_id,row.step,row.detail];}));
+ }
 }
 function renderModbus(data){
  var io=data.modbus_io, actuators=data.actuators;
@@ -211,6 +300,7 @@ function render(data){
  drawItem(data.item);
  renderModbus(data);
  renderMqtt(data);
+ renderSupervision(data);
  var events=document.getElementById('events');events.replaceChildren();
  data.events.forEach(function(event){var li=document.createElement('li'),t=document.createElement('span'),m=document.createElement('span');
  t.className='time';t.textContent=event.time_s.toFixed(1)+'s';m.textContent=event.message;li.append(t,m);events.appendChild(li);});
@@ -218,18 +308,22 @@ function render(data){
 }
 async function poll(){
  if(busy)return;busy=true;
- try{var response=await fetch('/api/state');if(!response.ok)throw new Error('Preview server unavailable');render(await response.json());}
- catch(error){text('message','Connection paused. Check the Codespace is running.');}
+ var sequence=++requestSequence;
+ try{var response=await fetch('/api/state',{signal:AbortSignal.timeout(2500)});if(!response.ok)throw new Error('Preview server unavailable');applySnapshot(await response.json(),sequence);}
+ catch(error){if(sequence>=appliedSequence)connectionState(false);}
  finally{busy=false;}
 }
-document.querySelectorAll('[data-cmd]').forEach(function(button){button.addEventListener('click',async function(){
- button.disabled=true;text('message','');
- try{var response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:button.dataset.cmd})});
- var result=await response.json();if(!response.ok)throw new Error(result.error||'Command failed');render(result);}
- catch(error){text('message',error.message);}finally{button.disabled=false;}
-});});
-function schedule(){setTimeout(async function(){await poll();schedule();},document.hidden?1500:200);}
-poll();schedule();
+async function sendCommand(command,extra){
+ if(commandBusy||!connected)return;
+ commandBusy=true;updateButtons();text('message','');var sequence=++requestSequence;
+ try{var response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify(Object.assign({command:command},extra||{}))});
+ var result=await response.json();if(!response.ok)throw new Error(result.error||'Command failed');applySnapshot(result,sequence);}
+ catch(error){var uncertain=error.name==='TimeoutError'||error.name==='TypeError';text('message',(error.message||'Command response unavailable.')+(uncertain?' Check current state before retrying; a lost reply does not prove the command failed.':''));if(uncertain)connectionState(false);}
+ finally{commandBusy=false;updateButtons();}
+}
+document.querySelectorAll('[data-cmd]').forEach(function(button){button.addEventListener('click',function(){sendCommand(button.dataset.cmd);});});
+function schedule(){setTimeout(async function(){if(lastSuccess&&Date.now()-lastSuccess>3000)connectionState(false);await poll();schedule();},document.hidden?1500:200);}
+updateButtons();poll();schedule();
 })();
 </script>
 </body></html>

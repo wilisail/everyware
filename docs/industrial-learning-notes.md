@@ -2,7 +2,7 @@
 
 ## What runs in Codespaces?
 
-The learning workbench runs on cloud Linux. The browser is the operator screen; its terminal also executes on that cloud machine. The C controller, software conveyor, **real Modbus TCP device/gateway and real MQTT broker/clients** are implemented and tested. [Modbus guide](modbus-tcp.md) · [MQTT guide](mqtt-telemetry.md) · [Current and two-city diagrams](architecture.md) · [Security/IT–OT notes](security-boundaries.md).
+The learning workbench runs on cloud Linux. The browser is the operator screen; its terminal also executes on that cloud machine. The C controller, software conveyor, **real Modbus TCP device/gateway, real MQTT broker/clients and HMI/SCADA-style alarm view** are implemented and tested. [Modbus guide](modbus-tcp.md) · [MQTT guide](mqtt-telemetry.md) · [HMI guide](hmi-supervision.md) · [Current and two-city diagrams](architecture.md) · [Security/IT–OT notes](security-boundaries.md).
 
 These names describe different jobs, rather than four interchangeable imported functions:
 
@@ -11,8 +11,8 @@ These names describe different jobs, rather than four interchangeable imported f
 | PLC / control logic | A PLC is a programmable controller implemented on industrial hardware or a suitable software runtime. Its application repeatedly reads inputs, evaluates logic and updates outputs. | The native C program models states, timers and interlocks. The [PLC exercise](plc-controller.md) includes live scan values, editable timing and a [Structured Text reading comparison](../plc/ConveyorControl.st). A real PLC-language execution exercise needs an additional compiler/runtime. |
 | Modbus TCP | A request/reply communications protocol for reading and writing device values such as coils and registers over TCP. | **Working:** pyModbusTCP client/device on loopback; sensor registers, actuator coils, status registers, actual frame capture and failure recovery. The protocol needs register mapping and integration, beyond an import statement. |
 | MQTT | A publish/subscribe messaging protocol with clients and a broker that routes messages by topic. | **Working:** an aMQTT broker plus Paho publisher/subscriber report status, availability and events. The HMI panel shows actual received messages. A library import alone does not start a broker. |
-| HMI | The human-machine interface: controls and process values shown to an operator. | The existing browser screen connects to the cloud backend; it displays and sends commands to the running model. |
-| SCADA | Supervisory control and data acquisition across equipment, typically combining monitoring, alarms, history and supervisory commands. | The workbench provides a small introductory subset: state, counts, alarms and bounded in-memory history. It is not a complete industrial SCADA deployment or durable historian. |
+| HMI | The human-machine interface: controls and process values shown to an operator. | The browser operates the model and shows a current item, historical decision, current coils and bin arrival. It marks all values stale if its HTTP connection fails. |
+| SCADA | Supervisory control and data acquisition across equipment, typically combining monitoring, alarms, history and supervisory commands. | The small introductory subset now includes current alarms, acknowledgement independent of reset, recovery guidance, 40 alarm transitions and 32 signal observations. It is not a complete industrial SCADA deployment or durable historian. |
 | QNX | A target operating system and development toolchain. | Prepared scripts can invoke real qcc after licensed SDK setup. A Linux Codespace is not itself the QNX operating system. Target OS execution is separate from cross-compilation. |
 
 The user exercises for control logic, Modbus, MQTT, HMI and replay can all be performed in the Codespace and its browser preview. No physical PLC or laptop installation is needed for that scope. QNX SDK installation still depends on host compatibility and the user's private licence setup. A supported, licensed free cloud QNX OS target is not established.
@@ -47,7 +47,7 @@ Movement is a constant-speed, one-active-item model and gate response is simplif
 - **PLC-style control:** follow the [Part 1 exercise](plc-controller.md): change a timer; stop before the eye; cause a jam or stuck eye; clear the cause, reset and restart. Compare the C and Structured Text examples.
 - **Modbus:** follow the [Part 2 exercise](modbus-tcp.md): identify the presence/class registers, inspect coil writes/readback and actual frame pairs, then stop the TCP server and recover through reconnect/reset/Start. Stale values are labelled, rather than presented as current readings.
 - **MQTT:** follow the [Part 3 exercise](mqtt-telemetry.md): subscribe to status/events, inspect a sorted-item message and stop/restart the actual broker. Sorting continues during this telemetry outage; MQTT is not the controller's input link. Current messages are best effort, not a durable audit trail.
-- **HMI / SCADA:** explain an observed alarm using the state and event history, then recover using the documented sequence.
+- **HMI / SCADA:** follow the [Part 4 exercise](hmi-supervision.md): distinguish a current coil from a past decision, acknowledge a jam without resetting it, inspect its cause/transition history, then clear/reset/start. Contrast a stale HMI connection, Modbus loss and MQTT loss.
 - **QNX (after SDK setup):** build the same C source with real qcc and inspect the resulting build report. Do not infer target OS execution from compilation alone.
 
 ## Primary references
