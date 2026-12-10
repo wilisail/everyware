@@ -13,6 +13,7 @@ Checkpoint: **10 December 2026 (WIB)**. This supplements the [daily plan](qnx-co
 - [x] **Part 5 replay/scenarios complete, 10 December:** five live-component lessons, browser play/pause/step/import/export, expected/observed checks and independently replayable C traces. [Exercise and evidence](replay-scenarios.md).
 - [x] **Part 6 cloud startup complete, 10 December:** click-to-run setup/start/check tasks, read-only prerequisite/live-service checks, occupied-port protection and graceful shutdown. [Start/check/stop guide](cloud-startup.md).
 - [x] **Part 7 QNX tooling complete, 10 December:** host/compiler diagnostics, guarded qcc build, version/variant metadata, fresh-artifact checks, source/binary evidence validation and an installed-SDK task wrapper. [QNX guide and observed blocked result](qnx-build-evidence.md).
+- [x] **Part 8 learning/draft submission pack complete, 10 December:** [start page](START-HERE.md), [guided workbook](guided-session.md), [class/wiring notes](industrial-class-prep.md), [submission checklist](submission/README.md), [English draft](submission/devpost-draft.md), [timed video script](submission/demo-script.md) and [evidence record template](submission/evidence-record-template.md). QNX results and account-bound final deliverables remain pending.
 - [x] **61 tests** passed at the 10 December implementation checkpoint. Earlier live HTTP/import/download and clean-workspace checks remain recorded. QNX-adapter fixtures test the tooling; they are not genuine QNX build/runtime evidence.
 - [x] The user reports that the myQNX account is active.
 - [ ] QNX SDP 8 licence acceptance/deployment is confirmed.
@@ -29,7 +30,7 @@ The add-item buttons supply a known class label. The position-based photoeye and
 
 This replaces the original daily plan's percentage targets. Items remain open until their stated evidence exists. The table pairs related activities; it does not require doing your activity immediately after each assistant activity.
 
-**Current delivered milestone: 51/100.** The first seven assistant rows are complete. Your main guided batch starts after assistant preparation reaches **55%**; your exercises can remain grouped later. The implemented sorter is still **one virtual belt, one diverter and two bins: plastic and other**; [three sorting gates remain a future note](future-expansion.md). Genuine QNX compilation/runtime remain unvalidated; this milestone covers the prepared tooling. The later user targets below assume all assistant preparation is complete. [Current/future architecture](architecture.md) and [security/IT–OT notes](security-boundaries.md) are also available.
+**Current delivered milestone: 55/100.** All eight assistant preparation rows are complete, and your guided batch can begin using [Start here](START-HERE.md). This is preparation completion, not submission readiness: genuine QNX compilation/runtime, your review, final video and submission confirmation remain pending. The implemented sorter is still **one virtual belt, one diverter and two bins: plastic and other**; [three sorting gates remain a future note](future-expansion.md). The later user targets below assume preceding exercises are complete. [Current/future architecture](architecture.md) and [security/IT–OT notes](security-boundaries.md) are also available.
 
 | Part | What you will receive from the assistant | What you will do later | Assistant cumulative target | Your later cumulative target | Assistant work block | Your work block |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,17 +41,17 @@ This replaces the original daily plan's percentage targets. Items remain open un
 | Replay / fault tests | **Complete:** five browser lessons, JSON import/export, recorded inputs/outputs, checkpoints and native replay verification | Play/step a mixed-item and fault lesson; compare results; optionally import/export | 43% | 80% | 60–90 min — delivered | 15–20 min |
 | Cloud startup | **Complete:** packaged dependencies, click-to-run tasks, prerequisite/live checks, graceful stop and Ports instructions | Pull the repo, start the prepared stack and stop the Codespace | 47% | 83% | 30–45 min — delivered | 5–10 min |
 | QNX tools and evidence | **Complete tooling:** guarded qcc adapter, host/version/target metadata, fresh-artifact and report/hash checks; genuine QNX build still pending | Confirm licence and host route; activate SDK in the chosen cloud host; run and review the genuine build | 51% | 95%* | 30–60 min — delivered | 60–120 min* |
-| Learning / submission pack | Learning notes, README, reproducible guide, demo script and draft submission | Review claims, record narration, upload and submit | 55% | 100%* | 45–60 min | 30–60 min |
+| Learning / draft submission pack | **Complete preparation:** start page, guided exercises, notes, reproducible workflow, English draft, timed script and evidence/checklist templates; final QNX section pending | Review actual claims/evidence, record narration, upload and submit | 55% | 100%* | 45–60 min — delivered | 30–60 min |
 
 *The QNX 95% milestone requires a genuine successful QNX build plus evidence review. Account activation and prepared scripts alone do not reach it. QNX OS execution is a separate status and remains optional only where the final host-tool submission's claims and requirements allow it. The 100% milestone requires all applicable evidence, final review and confirmed submission.*
 
 ### Remaining active time
 
-- Assistant preparation remaining after Part 7: **45–60 minutes** for the learning/submission pack.
+- Assistant preparation after Part 8: **complete**. Active support for your review, setup, actual compiler failures and final evidence updates remains available during the guided session.
 - Your guided work: **160–280 minutes = 2 h 40 min–4 h 40 min**.
-- Combined remaining active work: **205–340 minutes = 3 h 25 min–5 h 40 min**.
+- Planned user-batch active allowance: **160–280 minutes = 2 h 40 min–4 h 40 min**, with assistant support. Extra troubleshooting can extend this.
 - These estimates exclude account processing, download waiting, an optional QNX cloud runtime investigation and extra troubleshooting. The QNX row is a planning allowance, not an installation-time guarantee.
-- At roughly three hours per session, allow **1 assistant preparation session**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
+- At roughly three hours per session, allow **1–2 user sessions**. A half-day on **11 December** could finish the batch if the QNX host/licence/SDK route succeeds. Start with the readiness gate before final recording; retain **12 December** as buffer. [Session plan](START-HERE.md).
 - The QNX licence/status check can be done early in a short visit even if the rest of your hands-on work is deferred.
 
 Use loopback/private cloud services for the protocol demonstration. Keep item queues, logs and polling bounded. No model training, physical hardware, local VM, Windows/WSL installation or paid deployment is part of this batch.
@@ -79,5 +80,5 @@ Ordinary guided review/demo actions can be grouped together. Licence processing,
 - Account activation alone does not demonstrate an installed SDK or a successful QNX build.
 - A complete Linux learning workbench can be prepared first. Submission readiness still requires meaningful, genuine QNX functionality and the organizer's eligibility decision.
 - Repository preparation does not require keeping the user's Codespace open. The assistant works during active sessions; it does not keep working unattended after a reply.
-- Preserve the 12 December submission target, subject to the remaining real QNX setup and verification gate.
+- Aim early for 11 December when setup permits; retain 12 December as buffer. The published cutoff checked on 10 December is 15 December at 14:00 EST = 16 December at 02:00 WIB. [Official rules](https://qnx.devpost.com/rules).
 

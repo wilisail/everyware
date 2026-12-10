@@ -1,5 +1,7 @@
 # Everyware: Garbage Collector — QNX work plan, 7–12 December 2026
 
+**Current handoff, 10 December:** all eight assistant preparation parts are delivered (**55/100**). Use [Start here](START-HERE.md) and the [guided workbook](guided-session.md) for the remaining user batch. Aim for 11 December if QNX access/setup succeeds, retain 12 December as buffer, and keep final submission pending until evidence and account-bound steps are complete. The dated build milestones below remain historical planning references; they do not override the current [progress table](assistant-first-checklist.md).
+
 ## Budget and scope
 
 Original budget: five three-hour build sessions on **7–11 December**, followed by up to three hours for final checks and submission on **12 December**: **18 hours planned maximum**. Dates use Asia/Jakarta (WIB).

@@ -1,6 +1,6 @@
 # Everyware: Garbage Collector
 
-[Workbench](#open-the-working-preview-in-your-codespace) · **[Progress table](docs/assistant-first-checklist.md)** · [Cloud start/check/stop](docs/cloud-startup.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
+**[Start here: guided learning and draft submission pack](docs/START-HERE.md)** · [Workbench](#open-the-working-preview-in-your-codespace) · [Progress table](docs/assistant-first-checklist.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
 **Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
 
@@ -8,7 +8,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Parts 1–7 preparation complete, 10 December 2026 — cumulative assistant delivery 51%.** The [QNX tooling](docs/qnx-build-evidence.md) now records host/compiler/variant metadata, guards against substituting a Linux build, checks fresh artifacts and verifies report/source/binary consistency. **61 tests** passed; synthetic adapter fixtures remain separate from genuine QNX evidence. The operator HMI and five Scenario lab lessons exercise the actual Linux C/Modbus/MQTT stack. **Your main guided batch starts after assistant preparation reaches 55%.** The sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md). QNX compilation/runtime remain **blocked / not validated**: qcc is missing in the implementation cloud.
+**Status: all eight assistant preparation parts delivered, 10 December 2026 — 55/100.** Your guided batch can now begin with [Start here](docs/START-HERE.md). The pack includes a workbook, class/wiring notes, English Devpost draft, timed video script and evidence/checklist templates. **Not yet submission-ready:** genuine QNX compilation/runtime, user review, public video and submission confirmation remain pending. **61 tests** and the documented host replay workflow passed; synthetic adapter fixtures remain separate from QNX evidence. The working sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md).
 
 ## How the working stack fits together
 
@@ -66,6 +66,8 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 [Part 6 cloud startup guide](docs/cloud-startup.md): prepare once, start/check through the task menu, diagnose stale setup or occupied ports, and stop both the application and cloud compute.
 
 [Part 7 QNX build/evidence guide](docs/qnx-build-evidence.md): inspect the actual host, activate an already installed official SDK inside a task, build with the selected QNX variant and verify current report/source/binary hashes. The [observed checkpoint](docs/evidence/qnx-checkpoint.json) records the current blocked attempt, not a successful QNX build.
+
+[Part 8 start page](docs/START-HERE.md): the [guided workbook](docs/guided-session.md), [industrial class notes](docs/industrial-class-prep.md) and [draft submission pack](docs/submission/README.md) collect the remaining user steps. Allow 2 h 40 min–4 h 40 min active work, plus access/download delays; a half-day on 11 December is conditional on the QNX setup gate succeeding. Final recording/submission cannot be marked complete from prepared text alone.
 
 This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `setup`, `serve`, `test`, `inspect`, `watch` or replay commands. There are no frontend packages, model downloads, paid APIs or administrator package-install steps. New containers declare the Python 3.12 Bookworm development image; an existing Codespace can use the tasks above without rebuilding its container. If setup fails, retain the error output for diagnosis in the cloud.
 
@@ -173,6 +175,8 @@ A recent Git version supporting SHA-256 alone does not establish compatibility a
 
 ## Submission evidence
 
+Use the [submission checklist](docs/submission/README.md), [English draft](docs/submission/devpost-draft.md), [2:45 recording script](docs/submission/demo-script.md) and [evidence record template](docs/submission/evidence-record-template.md). These are preparation artifacts with explicit pending QNX/results fields, not a completed submission. Our early aim is 11 December, with 12 December as buffer. The published cutoff checked on 10 December is **15 December 2026 at 14:00 EST = 16 December at 02:00 WIB**.
+
 The [official rules](https://qnx.devpost.com/rules) allow host developer tools with meaningful QNX functionality. Plan for:
 
 - A public repository with an appropriate open-source licence and retained third-party notices.
@@ -195,6 +199,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA, scenario/replay, cloud startup and QNX build/evidence tooling are prepared; see the seven linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest preparation checkpoint: **10 December 2026** — all eight assistant parts are delivered, including the [guided session and draft submission pack](docs/START-HERE.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is reported active. Remaining user actions and evidence gates are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation/runtime, user review and final video/submission remain unconfirmed.
 
 
