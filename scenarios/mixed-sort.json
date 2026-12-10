@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "mixed-sort",
+  "title": "Follow two items through the full stack",
+  "description": "The photoeye and C decision drive the device coils; the HMI observes the resulting bins.",
+  "steps": [
+    {"command": "add_plastic", "focus": "hmi", "note": "Queue a preset plastic item. Queuing must not command the gate."},
+    {"command": "add_other", "focus": "hmi", "note": "Queue another material; the current demo has plastic/other outputs."},
+    {"check": {"queued": 2, "controller.state": "STOPPED", "actuators.gate_plastic": false}, "focus": "plc", "note": "Two items are waiting, but the belt and gate have not been started."},
+    {"command": "start", "focus": "plc", "note": "A fresh Start goes through the C state machine."},
+    {"advance_ms": 3000, "focus": "modbus", "note": "Watch the first item reach the photoeye. Presence/class travel through Modbus and the gate coil is read back."},
+    {"check": {"controller.inputs.photoeye": true, "controller.inputs.item_kind": 1, "actuators.gate_plastic": true}, "focus": "modbus", "note": "The item is at the eye and the verified device gate selects plastic."},
+    {"advance_ms": 7000, "focus": "hmi", "note": "Follow branch capture and arrival for both item IDs."},
+    {"check": {"plastic": 1, "other": 1, "last_arrival.route": "other", "last_arrival.matches_label": true}, "focus": "hmi", "note": "Compare bins with the signal trail; these destinations came from the running model."}
+  ]
+}

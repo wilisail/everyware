@@ -1,6 +1,7 @@
 """Cloud preview: Modbus TCP carries device I/O; control decisions come from native C."""
 from __future__ import annotations
 from collections import deque
+from copy import deepcopy
 import json
 from pathlib import Path
 import select
@@ -13,13 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class NativeController:
     def __init__(self, binary):
+        self.records = deque(maxlen=512)
+        self.records_dropped = 0
         self.process = subprocess.Popen([str(binary)], stdin=subprocess.PIPE,
                                         stdout=subprocess.PIPE, text=True, bufsize=1)
     def step(self, now_ms, *, start=False, stop=False, reset=False, jam=False,
              link_ok=True, sensor=False, kind=0):
         values = [now_ms, int(start), int(stop), int(reset), int(jam),
                   int(link_ok), int(sensor), kind]
-        self.process.stdin.write(",".join(map(str, values)) + "\n")
+        csv = ",".join(map(str, values))
+        self.process.stdin.write(csv + "\n")
         self.process.stdin.flush()
         if not select.select([self.process.stdout], [], [], 2)[0]:
             raise RuntimeError("Controller response timed out")
@@ -29,6 +33,9 @@ class NativeController:
         result = json.loads(line)
         if "error" in result:
             raise RuntimeError(result["error"])
+        if len(self.records) == self.records.maxlen:
+            self.records_dropped += 1
+        self.records.append({"input_csv": csv, "expected": deepcopy(result)})
         return result
     def close(self):
         if self.process.poll() is None:
@@ -216,31 +223,58 @@ def make_handler(model):
                 self.reply(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/state":
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
+            elif self.path == "/api/scenarios" and hasattr(model, "catalogue"):
+                self.reply(200, json.dumps({"schema": 1, "scenarios": model.catalogue()}).encode(), "application/json")
+            elif self.path in ("/api/replay/recipe", "/api/replay/report", "/api/replay/core-inputs.csv") and hasattr(model, "report"):
+                try:
+                    if self.path.endswith("core-inputs.csv"):
+                        text = "\n".join(row["input_csv"] for row in model.report()["core_trace"]) + "\n"
+                        self.reply(200, text.encode(), "text/csv; charset=utf-8", "everyware-controller-inputs.csv")
+                    else:
+                        value = model.export_recipe() if self.path.endswith("recipe") else model.report()
+                        filename = "everyware-scenario.json" if self.path.endswith("recipe") else "everyware-run-report.json"
+                        encoded = json.dumps(value, indent=2, ensure_ascii=False)
+                        if self.path.endswith("recipe") and len(encoded.encode()) + 1 > 24576:
+                            encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+                        self.reply(200, (encoded + "\n").encode(), "application/json", filename)
+                except ValueError as exc:
+                    self.reply(400, json.dumps({"error": str(exc)}).encode(), "application/json")
             else:
                 self.reply(404, b"Not found", "text/plain")
         def do_POST(self):
-            if self.path != "/api/command":
+            replay = self.path == "/api/replay" and hasattr(model, "replay_action")
+            if self.path != "/api/command" and not replay:
                 self.reply(404, b"Not found", "text/plain")
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 4096:
+                if not 0 < length <= (25600 if replay else 4096):
                     raise ValueError("Invalid request size")
                 if self.headers.get_content_type() != "application/json":
                     raise ValueError("Use application/json")
                 body = json.loads(self.rfile.read(length))
-                model.command(body["command"], alarm_id=body.get("alarm_id"))
+                if not isinstance(body, dict):
+                    raise ValueError("Use a JSON object")
+                if replay:
+                    if set(body) - {"action", "scenario_id", "recipe", "review_checks"}:
+                        raise ValueError("Unknown replay request field")
+                    model.replay_action(body["action"], scenario_id=body.get("scenario_id"), recipe=body.get("recipe"),
+                                        review_checks=body.get("review_checks", True))
+                else:
+                    model.command(body["command"], alarm_id=body.get("alarm_id"))
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
-            except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            except (ValueError, KeyError, TypeError, RecursionError, json.JSONDecodeError) as exc:
                 self.reply(400, json.dumps({"error": str(exc)}).encode(), "application/json")
             except (OSError, RuntimeError) as exc:
                 self.reply(503, json.dumps({"error": str(exc)}).encode(), "application/json")
-        def reply(self, status, body, content_type):
+        def reply(self, status, body, content_type, filename=None):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            if filename:
+                self.send_header("Content-Disposition", 'attachment; filename="' + filename + '"')
             self.end_headers()
             try:
                 self.wfile.write(body)
@@ -249,22 +283,15 @@ def make_handler(model):
     return Handler
 
 def serve(binary, port, modbus_port=1502, mqtt_port=1883):
-    model = Conveyor(binary, modbus_port=modbus_port, mqtt_port=mqtt_port)
+    from app.replay import ScenarioWorkbench
+    model = ScenarioWorkbench(binary, modbus_port=modbus_port, mqtt_port=mqtt_port)
     stop = threading.Event()
     def loop():
         while not stop.wait(0.1):
             try:
                 model.tick()
             except (OSError, RuntimeError, ValueError) as exc:
-                with model.lock:
-                    model.last_error = str(exc)
-                    model.output.update(state="FAULT", belt=False, gate_plastic=False,
-                                        fault="CONTROLLER_EXITED")
-                    model.io.safe_stop()
-                    model.io.connected = False
-                    model.io.error = "Controller worker stopped: " + str(exc)
-                    model.log("Controller stopped: " + str(exc))
-                    model.report_status()
+                model.worker_failed(exc)
                 stop.set()
     worker = threading.Thread(target=loop, daemon=True)
     try:
@@ -274,8 +301,9 @@ def serve(binary, port, modbus_port=1502, mqtt_port=1883):
         raise
     worker.start()
     print("Everyware: http://localhost:" + str(port), flush=True)
-    print("Modbus TCP: " + model.io.snapshot()["endpoint"] + " (loopback only).", flush=True)
-    print("MQTT: " + model.telemetry.snapshot()["endpoint"] + " (loopback only; awaiting subscriber status).", flush=True)
+    state = model.snapshot()
+    print("Modbus TCP: " + state["modbus_io"]["endpoint"] + " (loopback only).", flush=True)
+    print("MQTT: " + state["mqtt_io"]["endpoint"] + " (loopback only; awaiting subscriber status).", flush=True)
     print("Runtime: Linux C controller; QNX not validated.", flush=True)
     try:
         server.serve_forever(poll_interval=0.2)

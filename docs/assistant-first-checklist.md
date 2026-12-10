@@ -10,7 +10,8 @@ Checkpoint: **10 December 2026 (WIB)**. This supplements the [daily plan](qnx-co
 - [x] **Part 2 Modbus TCP complete, 9 December:** real loopback device/client, register map, coil/status readback, frame inspection and actual server disconnect/reconnect. [Exercise and evidence](modbus-tcp.md).
 - [x] **Part 3 MQTT complete, 10 December:** real loopback broker/publisher/subscriber, received status/events, retained status and broker-loss independence/recovery. [Exercise and evidence](mqtt-telemetry.md).
 - [x] **Part 4 HMI/SCADA complete, 10 December:** operator overview, item-specific signal trail, current alarms, independent acknowledgement, recovery guidance and bounded history. [Exercise and evidence](hmi-supervision.md).
-- [x] **39 controller/protocol/supervision tests** and a live HTTP exercise passed at the 10 December implementation checkpoint.
+- [x] **Part 5 replay/scenarios complete, 10 December:** five live-component lessons, browser play/pause/step/import/export, expected/observed checks and independently replayable C traces. [Exercise and evidence](replay-scenarios.md).
+- [x] **47 tests** and a live HTTP/import/download exercise passed at the 10 December implementation checkpoint.
 - [x] The user reports that the myQNX account is active.
 - [ ] QNX SDP 8 licence acceptance/deployment is confirmed.
 - [ ] Genuine QNX compilation succeeds.
@@ -26,7 +27,7 @@ The add-item buttons supply a known class label. The position-based photoeye and
 
 This replaces the original daily plan's percentage targets. Items remain open until their stated evidence exists. The table pairs related activities; it does not require doing your activity immediately after each assistant activity.
 
-**Current delivered milestone: 36/100.** The first four assistant rows are complete. Your corresponding exercises can be grouped later; the later user targets below still assume all assistant preparation is complete. [Current/future architecture](architecture.md) and [security/IT–OT notes](security-boundaries.md) are also available.
+**Current delivered milestone: 43/100.** The first five assistant rows are complete. Your corresponding exercises can be grouped later; the later user targets below still assume all assistant preparation is complete. [Current/future architecture](architecture.md) and [security/IT–OT notes](security-boundaries.md) are also available.
 
 | Part | What you will receive from the assistant | What you will do later | Assistant cumulative target | Your later cumulative target | Assistant work block | Your work block |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +35,7 @@ This replaces the original daily plan's percentage targets. Items remain open un
 | Modbus TCP | **Complete:** real client/server traffic, register map, visible I/O/readback, frame tail and disconnect recovery | Read presence/class registers and trace the gate output | 23% | 65% | 90–120 min — delivered | 15–20 min |
 | MQTT | **Complete:** broker, publisher, subscriber, received status/events, stale-data display and real broker-loss exercise | Subscribe; see a sorted-item event; observe broker loss | 29% | 69% | 45–75 min — delivered | 10–15 min |
 | HMI / SCADA concepts | **Complete:** item-specific signal trail, three connection states, current alarms, acknowledgement, recovery guidance and bounded history | Operate from the screen; diagnose and acknowledge one jam, then recover | 36% | 74% | 45–60 min — delivered | 10–15 min |
-| Replay / fault tests | Recorded inputs, expected decisions and repeatable cloud tests | Replay a mixed-item/fault case and compare outputs | 43% | 80% | 60–90 min | 15–20 min |
+| Replay / fault tests | **Complete:** five browser lessons, JSON import/export, recorded inputs/outputs, checkpoints and native replay verification | Play/step a mixed-item and fault lesson; compare results; optionally import/export | 43% | 80% | 60–90 min — delivered | 15–20 min |
 | Cloud startup | Packaged dependencies, start/stop actions and Ports instructions | Pull the repo, start the prepared stack and stop the Codespace | 47% | 83% | 30–45 min | 5–10 min |
 | QNX tools and evidence | Real qcc adapter, version/target metadata and build reports | Confirm licence; activate SDK in the chosen cloud host; run the genuine build | 51% | 95%* | 30–60 min | 60–120 min* |
 | Learning / submission pack | Learning notes, README, reproducible guide, demo script and draft submission | Review claims, record narration, upload and submit | 55% | 100%* | 45–60 min | 30–60 min |
@@ -43,11 +44,11 @@ This replaces the original daily plan's percentage targets. Items remain open un
 
 ### Remaining active time
 
-- Assistant preparation remaining after Part 4: **165–255 minutes = 2 h 45 min–4 h 15 min**.
+- Assistant preparation remaining after Part 5: **105–165 minutes = 1 h 45 min–2 h 45 min**.
 - Your guided work: **160–280 minutes = 2 h 40 min–4 h 40 min**.
-- Combined remaining active work: **325–535 minutes = 5 h 25 min–8 h 55 min**.
+- Combined remaining active work: **265–445 minutes = 4 h 25 min–7 h 25 min**.
 - These estimates exclude account processing, download waiting, an optional QNX cloud runtime investigation and extra troubleshooting. The QNX row is a planning allowance, not an installation-time guarantee.
-- At roughly three hours per session, allow **2 assistant preparation sessions**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
+- At roughly three hours per session, allow **1 assistant preparation session**, then **1–2 user sessions**, with small overlap/support time as needed. Preserve the submission target when setup permits; carry unresolved setup into the buffer rather than claiming success.
 - The QNX licence/status check can be done early in a short visit even if the rest of your hands-on work is deferred.
 
 Use loopback/private cloud services for the protocol demonstration. Keep item queues, logs and polling bounded. No model training, physical hardware, local VM, Windows/WSL installation or paid deployment is part of this batch.

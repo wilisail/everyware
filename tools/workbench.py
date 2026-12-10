@@ -110,6 +110,13 @@ def main():
     compile_parser.add_argument("--target", choices=["host", "qnx"], default="host")
     sub.add_parser("status")
     sub.add_parser("test", help="Build and run the cloud controller/protocol tests")
+    replay_parser = sub.add_parser("replay", help="Run a bounded scenario using real cloud C/Modbus/MQTT")
+    selection = replay_parser.add_mutually_exclusive_group()
+    selection.add_argument("--scenario", choices=sorted(p.stem for p in (ROOT / "scenarios").glob("*.json")))
+    selection.add_argument("--recipe", type=Path, help="Import a data-only recipe JSON file")
+    replay_parser.add_argument("--report", type=Path, help="Report output; defaults to build/replay/<id>.json")
+    verify_parser = sub.add_parser("replay-verify", help="Run captured input rows through the host C controller")
+    verify_parser.add_argument("report", type=Path)
     inspect_parser = sub.add_parser("inspect", help="Read the running Modbus device without writing")
     inspect_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
     watch_parser = sub.add_parser("watch", help="Subscribe to the running MQTT broker without writing")
@@ -120,7 +127,7 @@ def main():
     serve_parser.add_argument("--modbus-port", type=cloud_port, default=1502)
     serve_parser.add_argument("--mqtt-port", type=cloud_port, default=1883)
     args = parser.parse_args()
-    if args.action in ("serve", "test", "inspect", "watch"):
+    if args.action in ("serve", "test", "inspect", "watch", "replay", "replay-verify"):
         prepare_runtime()
     if args.action == "status":
         print(json.dumps(target_status(), indent=2))
@@ -147,6 +154,38 @@ def main():
     if args.action == "test":
         return subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
                               cwd=ROOT).returncode
+    if args.action in ("replay", "replay-verify"):
+        sys.path.insert(0, str(ROOT))
+        from app.replay import catalogue, run_recipe, validate_recipe, verify_core_report
+        try:
+            if args.action == "replay-verify":
+                if args.report.stat().st_size > 1048576:
+                    raise ValueError("Run report is too large")
+                result = verify_core_report(Path(report["binary"]), json.loads(args.report.read_text()))
+                print(json.dumps(result, indent=2))
+                return 0 if result["passed"] else 2
+            if args.recipe:
+                if args.recipe.stat().st_size > 24576:
+                    raise ValueError("Recipe file is too large")
+                recipe = validate_recipe(json.loads(args.recipe.read_text()))
+            else:
+                recipe = catalogue()[args.scenario or "mixed-sort"]
+            result = run_recipe(Path(report["binary"]), recipe)
+            target = args.report or ROOT / "build/replay" / (recipe["id"] + ".json")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(result, indent=2) + "\n")
+            csv_path = target.with_suffix(".inputs.csv")
+            expected_path = target.with_suffix(".expected.jsonl")
+            csv_path.write_text("\n".join(row["input_csv"] for row in result["core_trace"]) + "\n")
+            expected_path.write_text("\n".join(json.dumps(row["expected"]) for row in result["core_trace"]) + "\n")
+            print(json.dumps({"passed": result["passed"], "status": result["status"],
+                              "checks": len(result["checks"]), "controller_rows": len(result["core_trace"]),
+                              "report": str(target), "inputs_csv": str(csv_path), "expected_jsonl": str(expected_path),
+                              "runtime": result["runtime"], "qnx_runtime_validated": False}, indent=2))
+            return 0 if result["passed"] else 2
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError, RecursionError) as exc:
+            print("Replay failed: " + str(exc), file=sys.stderr)
+            return 2
     sys.path.insert(0, str(ROOT))
     from app.server import serve
     try:

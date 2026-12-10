@@ -8,7 +8,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: Parts 1–4 complete, 10 December 2026 — cumulative assistant delivery 36%.** Native C controls the virtual line through real loopback **Modbus TCP**, with **MQTT** status/events received by a separate subscriber. The HMI now adds an operator overview, item-specific signal trail, current alarms, independent acknowledgement, recovery guidance and bounded alarm history. Loss of browser contact marks all displayed values stale and makes commands unavailable until a fresh snapshot arrives. **39 controller/protocol/supervision tests** and a live HTTP exercise passed in the development cloud environment. Your guided exercises remain pending. The executed controller is C on Linux; the ST file is explanatory. QNX compilation/runtime remain **blocked / not validated**.
+**Status: Parts 1–5 complete, 10 December 2026 — cumulative assistant delivery 43%.** The browser's **Scenario lab** now lets you load, play, pause, step through and import/export five learning recipes against the actual C/Modbus/MQTT stack. Checkpoints show expected and observed results; reports capture controller inputs/outputs for a separate native replay check. The existing operator overview, signal trail, alarms and manual controls remain available. **47 tests** passed, including all five lessons and their captured controller replays; the live HTTP/import/download path was also checked. Your guided exercises remain pending. The executed controller is C on Linux; ST is explanatory. QNX compilation/runtime remain **blocked / not validated**.
 
 ## How the working stack fits together
 
@@ -17,6 +17,7 @@ flowchart TD
     H["Browser HMI"] <-->|"HTTP controls and state"| G["Gateway and virtual plant"]
     G <-->|"Modbus TCP: sensors and coils"| D["Virtual device I/O"]
     G <-->|"Samples and decisions"| C["C controller: PLC-style logic"]
+    G <-->|"Lesson actions and observed checks"| L["Optional scenario runner"]
     G -->|"MQTT status and events"| B["aMQTT broker"]
     B -->|"Subscription"| S["Separate Paho subscriber"]
     S -->|"Received messages via HTTP"| H
@@ -44,6 +45,7 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 6. Inspect **PLC scan: inputs → logic → outputs**. Try **Hold photoeye**, then **Release photoeye → Reset fault → Start belt**.
 7. Inspect **MQTT: publish → broker → subscriber**. Try **Stop MQTT broker** while sorting: only MQTT becomes stale. **Restart MQTT broker** restores fresh status without a controller reset.
 8. Inspect **Current alarms and recovery**. Acknowledge a jam, then clear its cause, reset and press Start separately. Acknowledgement must not remove the fault or move the belt.
+9. In **Scenario lab**, load **Follow two items through the full stack** and Play. Pause at checkpoints or use Next step, then try the Modbus-loss/MQTT-loss lessons to compare their effects. Import/export uses data-only lesson JSON; no terminal is needed for those controls.
 
 [Part 1 PLC exercise](docs/plc-controller.md): follow a decision, read the state transitions and change one timer in the Codespaces editor.
 
@@ -52,6 +54,8 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 [Part 3 MQTT exercise](docs/mqtt-telemetry.md): inspect received events, late-subscriber retained status, message age and broker-loss recovery.
 
 [Part 4 HMI / SCADA exercise](docs/hmi-supervision.md): follow an item by ID, acknowledge an alarm without resetting it, inspect recovery guidance and distinguish three connection states.
+
+[Part 5 scenario and replay exercise](docs/replay-scenarios.md): load/play/step lessons, import/export JSON, compare observations and download a controller trace. The sorter remains plastic/other; a future three-way extension would change class/gate logic as well as the drawing.
 
 This starter needs Python 3.10+ with venv/pip and a C compiler in the cloud workspace. It reuses **pyModbusTCP 0.3.1, Paho MQTT 2.2.0 and aMQTT 0.12.2**, with their transitive Python dependencies, installed automatically by `serve`, `test`, `inspect` or `watch`. There are no frontend packages, model downloads, paid APIs, Docker daemon or administrator package-install steps. The default Codespaces Linux image is the intended starting environment; an existing Codespace can use the commands above without rebuilding its container. If setup fails, retain the error output rather than installing on the laptop.
 
@@ -72,6 +76,7 @@ Target category: **Developer Tooling & Host Tools** in the [QNX Global Hackathon
 - Actual MQTT publish/subscribe for status, availability and sorted-item/log events; retained status and stale-data display.
 - Browser HMI, alarms and a small event history.
 - Item-specific sensor/decision/readback/branch/arrival observations; acknowledgement separate from cause removal and reset.
+- Five repeatable data-only lessons with browser controls, actual checkpoints, downloadable reports and independent recorded-C replay.
 - A shared C control core, host simulation and genuine QNX build/report functionality.
 
 All items, sensors, gates and machinery are simulated. There are **no physical boards, PLCs, motors, electrical wiring or purchases** in this submission scope. Item types initially come from known simulation labels. A later camera/AI classifier could supply those labels.
@@ -92,6 +97,7 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
 | Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
 | MQTT broker and clients | Cloud Linux loopback | Implemented and tested; browser shows actual subscriber messages and freshness |
+| Scenario lessons and recorded C replay | Cloud Linux; browser or optional CLI | Implemented and tested; virtual-time pause is distinct from controller Stop |
 
 **Cloud execution is the current choice.** A Codespaces terminal executes on cloud Linux, not on the laptop's Windows/WSL environment. No local QNX installation or local VM is part of the active workaround.
 
@@ -123,6 +129,7 @@ The assistant can work on authorized repository changes and ordinary tests in it
 - One active item and a queue of at most 12 items.
 - A maximum of 60 in-memory log entries.
 - At most 40 alarm transitions and 32 signal observations; histories are volatile, with no new database or persistence service.
+- One active lesson; imports limited to 24 KiB/40 approved steps and a work budget. Controller traces retain at most 512 rows; full traces are downloaded separately from the live state poll.
 - At most 16 captured Modbus gateway frames; the register/trace tables render only when expanded.
 - At most 24 queued MQTT events and 24 received messages; status is coalesced and published at most once per second. Offline/overflow events are counted as skipped.
 - Simulation ticks at 10 Hz; visible browser polling is about 5 Hz, reduced when the page is hidden.
@@ -175,6 +182,6 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT and HMI/SCADA preparation are complete; see the four linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
+Latest implementation checkpoint: **10 December 2026** — controller/PLC concepts, Modbus TCP, MQTT, HMI/SCADA and scenario/replay preparation are complete; see the five linked guides. User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is active. Remaining assistant preparation and later user actions are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation and runtime remain unconfirmed.
 
 

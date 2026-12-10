@@ -34,6 +34,8 @@ python3 tools/workbench.py build --target host
 python3 tools/workbench.py test
 python3 tools/workbench.py inspect
 python3 tools/workbench.py watch --seconds 5
+python3 tools/workbench.py replay --scenario mixed-sort
+python3 tools/workbench.py replay-verify build/replay/mixed-sort.json
 python3 tools/workbench.py build --target qnx
 ```
 
@@ -111,6 +113,13 @@ At that historical checkpoint no QNX compilation/runtime or Modbus/MQTT connecti
 - A live HTTP exercise verified acknowledgement, rejection of a cleared alarm ID, cause-clear/reset/start sequencing and a telemetry warning while sorting continues.
 - Browser-script checks cover dynamic alarm controls, command availability, stale HMI values and recovery. A new rendered-browser visual review is not claimed.
 - No dependency or database was added. QNX build/runtime remain unvalidated; deterministic replay remains a separate milestone. [HMI guide](hmi-supervision.md).
+
+## Part 5 verification — 10 December 2026
+
+- **47 tests passed**, including all five live-component scenarios and independent replay of their captured C inputs/expected outputs. Additional replay checks cover bounded/typed recipe validation, pause/step, manual interruption, honest failures, source/output mismatches and clipped/invalid trace rejection.
+- The live HTTP path verifies Load/Play/Next step/checkpoint pauses, JSON import/export, report/CSV downloads, invalid-import preservation and expected/observed failure reporting.
+- Browser-script logic checks cover lesson controls and checkpoint rendering. A newly rendered-browser visual review is not claimed.
+- Scenario execution exercises actual Modbus/MQTT where used. Recorded-C verification runs the host C core only. Both keep QNX compilation/runtime unvalidated. [Part 5 guide](replay-scenarios.md).
 
 ## Submission scope
 

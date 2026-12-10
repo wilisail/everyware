@@ -130,7 +130,7 @@ Reproduce the code checks in the Codespace:
 python3 tools/workbench.py test
 ```
 
-This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Parts 2–4 subsequently add Modbus TCP, MQTT and [HMI/SCADA supervision](hmi-supervision.md), bringing assistant delivery to **36%**. Genuine QNX compilation and QNX OS execution retain their separate pending statuses. The combined test command above now runs all 39 controller/protocol/supervision tests.
+This records the first controller/PLC-concepts preparation milestone (**15% on the agreed delivery scale**). Your guided exercise remains pending. Later guides add Modbus, MQTT, HMI and the [Scenario lab](replay-scenarios.md); the [checklist](assistant-first-checklist.md) tracks current progress. Genuine QNX compilation and QNX OS execution remain pending. The combined command above runs the full current test suite.
 
 ## Primary references
 

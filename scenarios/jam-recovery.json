@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "jam-recovery",
+  "title": "Jam: acknowledge, clear, reset, then start",
+  "description": "Acknowledgement changes the alarm record; only the controller owns the fault latch and restart.",
+  "steps": [
+    {"command": "add_plastic", "focus": "hmi", "note": "Queue one plastic item."},
+    {"command": "start", "focus": "plc", "note": "Start the controller."},
+    {"advance_ms": 1000, "focus": "plc", "note": "The item advances before the fault."},
+    {"command": "jam", "focus": "plc", "note": "Assert the simulated jam input."},
+    {"check": {"controller.state": "FAULT", "controller.fault": "JAM", "actuators.belt": false, "alarm.JAM.active": true}, "focus": "plc", "note": "The C interlock has stopped the device belt."},
+    {"acknowledge": "JAM", "focus": "hmi", "note": "Record that this alarm occurrence has been seen."},
+    {"check": {"alarm.JAM.acknowledged": true, "controller.state": "FAULT", "can_reset": false}, "focus": "hmi", "note": "Acknowledging did not clear the jam, reset C or move the belt."},
+    {"command": "clear_jam", "focus": "plc", "note": "Remove the cause, leaving the controller fault latched."},
+    {"check": {"controller.state": "FAULT", "can_reset": true}, "focus": "hmi", "note": "Reset is now available, but the controller is still in FAULT."},
+    {"command": "reset", "focus": "plc", "note": "Reset the cleared fault."},
+    {"check": {"controller.state": "STOPPED", "actuators.belt": false}, "focus": "plc", "note": "Reset does not start the belt."},
+    {"command": "start", "focus": "plc", "note": "Issue a separate fresh Start."},
+    {"advance_ms": 5000, "focus": "hmi", "note": "The same item continues to its destination."},
+    {"check": {"plastic": 1, "controller.state": "RUNNING"}, "focus": "hmi", "note": "Confirm the recovered sequence and the alarm transition history."}
+  ]
+}

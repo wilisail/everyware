@@ -16,6 +16,7 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 .learning-scroll{overflow-x:auto}.learning-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;line-height:1.6}.learning-table th,.learning-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #dce4e7}.learning-table th{color:#233d4b;background:#f5f8f9}.learning-table td:first-child{font-weight:650;white-space:nowrap}.learning-table td{min-width:150px}.learning-note summary{font-size:15px;font-weight:650;cursor:pointer}.learning-note p{margin-top:12px}
 .protocol-table td{min-width:0}.protocol-table code{font-size:11px;overflow-wrap:anywhere;white-space:normal}.protocol-details{margin-top:16px}.protocol-details summary{cursor:pointer;font-size:13px;font-weight:650}.protocol-status{margin:12px 0 0}.stale{color:#a43131}.protocol-table td:last-child{min-width:180px}
 .overview{border-left:5px solid #197e5b}.overview[data-tone="stop"]{border-left-color:#b33232;background:#fff7f7}.overview[data-tone="warn"]{border-left-color:#a67515;background:#fffbee}.overview h2{font-size:18px}.quality{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.quality span{font-size:12px;border:1px solid #d4dfe4;border-radius:5px;padding:7px 10px;background:white}.signal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.signal-cell{padding:12px;background:#f5f8f9;border:1px solid #dce4e7;border-radius:6px}.signal-cell strong{display:block;font-size:14px;margin-top:7px;overflow-wrap:anywhere}.signal-cell small{display:block;color:#647984;font-size:11px;line-height:1.5;margin-top:5px}.alarm-table td{min-width:100px}.alarm-table td:last-child{min-width:180px}.alarm-table button{font-size:12px;padding:7px 10px}.connection-alert{padding:10px 12px;border:1px solid #c6dcd1;border-radius:6px;background:#eef7f1;font-size:13px;margin-bottom:12px}.connection-alert[data-quality="stale"]{background:#fff4df;border-color:#d5bd89;color:#775008}.connection-alert[data-quality="waiting"]{background:#f2f5f6;color:#647984}.muted{color:#647984}main[data-stale="true"] .cards .value,main[data-stale="true"] .signal-grid{opacity:.55}button:disabled{cursor:not-allowed}
+.lesson{border-top:3px solid #2066a3}.lesson select{max-width:100%;min-width:220px;padding:10px;border:1px solid #cad6dd;border-radius:6px;font:inherit;font-size:13px}.lesson label{font-size:12px;display:inline-flex;gap:6px;align-items:center}.lesson-status{padding:11px;background:#edf4fa;border-radius:5px;font-size:13px;line-height:1.6;margin-top:12px}.lesson-status[data-mode="failed"],.lesson-status[data-mode="interrupted"]{background:#fff2df}.lesson-status[data-mode="completed"]{background:#e8f5ed}.downloads{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px}.downloads a[aria-disabled="true"]{pointer-events:none;opacity:.45}.focus-links{font-size:12px;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}progress{width:100%;height:8px;margin-top:10px;accent-color:#2066a3}.lesson input[type="file"]{max-width:100%;font-size:12px}.lesson .controls{margin-top:10px}
 @media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.signal-grid{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.tag{display:none}header{padding:20px 24px}h1{font-size:23px}.panel{padding:14px}main{padding:0 14px}}
 </style>
 </head>
@@ -26,6 +27,23 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <p class="help"><a href="https://github.com/wilisail/everyware/blob/main/docs/architecture.md" target="_blank" rel="noopener">Stack and two-city recycling diagrams</a> · <a href="https://github.com/wilisail/everyware/blob/main/docs/security-boundaries.md" target="_blank" rel="noopener">Security boundaries and IT/OT learning map</a></p>
 <div id="dataHealth" class="connection-alert" data-quality="waiting" role="status">Waiting for the first cloud snapshot. Displayed values are not live yet.</div>
 <div class="quality"><span id="hmiHealth">HMI / HTTP: waiting</span><span id="modbusHealth">Modbus device I/O: waiting</span><span id="mqttHealth">MQTT subscriber: waiting</span></div>
+<section class="panel lesson" aria-labelledby="lesson-heading">
+<h2 id="lesson-heading">Scenario lab: see what each part contributes</h2>
+<p class="help">Load a lesson into a fresh virtual run, then Play or take the Next step. Checkpoints compare observed and expected results. Loading/restarting/free play clears the current virtual trial; download a report first if you want to keep it.</p>
+<div class="row"><select id="scenarioSelect" aria-label="Choose a learning scenario"><option value="">Loading lessons…</option></select><button data-replay="load">Load lesson (new run)</button></div>
+<p class="help" id="scenarioDescription">Five small lessons cover the same running C/Modbus/MQTT stack.</p>
+<div class="controls"><button class="primary" data-replay="play">Play / continue</button><button data-replay="pause">Pause timeline</button><button data-replay="step">Next step</button><button data-replay="restart">Restart lesson</button><button data-replay="freeplay">Free play (new run)</button></div>
+<label class="help"><input id="reviewChecks" type="checkbox" checked>Pause at successful checkpoints so I can inspect the values</label>
+<div id="replayStatus" class="lesson-status" data-mode="manual" role="status">Free play: existing manual controls are available.</div>
+<progress id="replayProgress" max="100" value="0" aria-label="Completed lesson steps"></progress>
+<p class="help" id="replayNote">Select a lesson or keep using the manual controls below.</p>
+<div class="focus-links"><a href="#plc-heading">PLC: decisions and interlocks</a><a href="#modbus-heading">Modbus: device I/O</a><a href="#mqtt-heading">MQTT: reports</a><a href="#alarms-heading">HMI/SCADA: observation and alarms</a></div>
+<details class="protocol-details"><summary>Checkpoint results</summary>
+<div class="learning-scroll"><table class="learning-table protocol-table"><thead><tr><th scope="col">Step / focus</th><th scope="col">Result</th><th scope="col">Expected → observed</th><th scope="col">What to notice</th></tr></thead><tbody id="replayChecks"></tbody></table></div>
+</details>
+<div class="downloads"><a id="recipeDownload" href="/api/replay/recipe" download aria-disabled="true">Download lesson JSON</a><a id="reportDownload" href="/api/replay/report" download aria-disabled="true">Download run report</a><a id="coreDownload" href="/api/replay/core-inputs.csv" download aria-disabled="true">Controller inputs CSV</a></div>
+<p class="help"><label>Import lesson JSON <input id="recipeImport" type="file" accept=".json,application/json"></label>. Data-only recipes, up to 24 KiB; no code, firmware or shell execution. A manual process button interrupts lesson automation. <a href="https://github.com/wilisail/everyware/blob/main/docs/replay-scenarios.md" target="_blank" rel="noopener">Part 5 learning and replay guide</a>.</p>
+</section>
 <section id="overview" class="panel overview" data-tone="normal" aria-labelledby="overviewHeading">
 <div class="row"><h2 id="overviewHeading">Operator overview</h2><span class="chip" id="alarmSummary">Alarms: waiting</span></div>
 <p class="help" id="nextAction">Waiting for current controller and connection state.</p>
@@ -157,7 +175,7 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <script>
 (function(){
 'use strict';
-var busy=false, commandBusy=false, connected=false, lastSuccess=0, requestSequence=0, appliedSequence=0, lastData=null, svgNS='http://www.w3.org/2000/svg';
+var busy=false, commandBusy=false, connected=false, lastSuccess=0, requestSequence=0, appliedSequence=0, lastData=null, lessons=[], svgNS='http://www.w3.org/2000/svg';
 function text(id,value){document.getElementById(id).textContent=value;}
 function updateButtons(){
  document.querySelectorAll('[data-cmd]').forEach(function(button){
@@ -169,6 +187,18 @@ function updateButtons(){
   button.disabled=disabled;
  });
  document.querySelectorAll('[data-alarm-id]').forEach(function(button){button.disabled=!connected||commandBusy||button.dataset.acknowledged==='true';});
+ var replay=lastData&&lastData.replay,mode=replay?replay.mode:'manual',loaded=Boolean(replay&&replay.loaded);
+ document.querySelectorAll('[data-replay]').forEach(function(button){
+  var action=button.dataset.replay,disabled=!connected||commandBusy;
+  if(action==='load')disabled=disabled||!document.getElementById('scenarioSelect').value;
+  else if(action==='play'||action==='step')disabled=disabled||!loaded||(mode!=='ready'&&mode!=='paused');
+  else if(action==='pause')disabled=disabled||(mode!=='running'&&mode!=='stepping');
+  else disabled=disabled||!loaded;
+  button.disabled=disabled;
+ });
+ document.getElementById('recipeImport').disabled=!connected||commandBusy;
+ document.getElementById('scenarioSelect').disabled=!connected||commandBusy;
+ ['recipeDownload','reportDownload','coreDownload'].forEach(function(id){document.getElementById(id).setAttribute('aria-disabled',String(!loaded||!connected||commandBusy));});
 }
 function connectionState(ok){
  connected=ok;document.getElementById('workbench').dataset.stale=ok?'false':'true';
@@ -224,6 +254,22 @@ function renderSupervision(data){
  }
  if(document.getElementById('signalHistory').closest('details').open){
   tableRows('signalHistory',view.trace.map(function(row){return [row.time_s.toFixed(1)+'s',row.item_id===null?'exercise':row.item_id,row.step,row.detail];}));
+ }
+}
+function renderReplay(data){
+ var run=data.replay||{loaded:false,mode:'manual',checks:[]};
+ document.getElementById('replayStatus').dataset.mode=run.mode;
+ if(!run.loaded){text('replayStatus','Free play: existing manual controls are available.');text('replayNote','Load a lesson to inspect expected results, or keep using the manual controls.');document.getElementById('replayProgress').value=0;tableRows('replayChecks',[]);return;}
+ var passed=run.checks.filter(function(c){return c.passed;}).length;
+ text('replayStatus',run.title+' · '+run.mode.toUpperCase()+' · '+run.completed_steps+'/'+run.total_steps+' steps · '+passed+'/'+run.checks.length+' checks passed');
+ document.getElementById('replayProgress').value=Math.round(run.completed_steps/run.total_steps*100);
+ text('replayNote','Focus: '+run.focus.toUpperCase()+'. '+run.note+(run.timeline_paused?' Virtual time is paused; C keeps its last state.':'')+(run.mode==='paused'?' Next: '+run.next_note:''));
+ if(run.timeline_paused&&data.controller.state==='RUNNING'){
+  text('overviewHeading','Timeline paused; controller retains RUNNING');
+  text('nextAction','The virtual plant clock is frozen for inspection. Play resumes it; Pause did not send a controller Stop.');
+ }
+ if(document.getElementById('replayChecks').closest('details').open){
+  tableRows('replayChecks',run.checks.map(function(check){return [check.step+' / '+check.focus,check.passed?'PASS':'FAIL',check.fields.map(function(f){return f.path+': '+JSON.stringify(f.expected)+' → '+JSON.stringify(f.actual);}).join('; '),check.note];}));
  }
 }
 function renderModbus(data){
@@ -301,6 +347,7 @@ function render(data){
  renderModbus(data);
  renderMqtt(data);
  renderSupervision(data);
+ renderReplay(data);
  var events=document.getElementById('events');events.replaceChildren();
  data.events.forEach(function(event){var li=document.createElement('li'),t=document.createElement('span'),m=document.createElement('span');
  t.className='time';t.textContent=event.time_s.toFixed(1)+'s';m.textContent=event.message;li.append(t,m);events.appendChild(li);});
@@ -313,17 +360,34 @@ async function poll(){
  catch(error){if(sequence>=appliedSequence)connectionState(false);}
  finally{busy=false;}
 }
-async function sendCommand(command,extra){
+async function postAction(url,payload,timeout){
  if(commandBusy||!connected)return;
  commandBusy=true;updateButtons();text('message','');var sequence=++requestSequence;
- try{var response=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify(Object.assign({command:command},extra||{}))});
+ try{var response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(timeout||5000),body:JSON.stringify(payload)});
  var result=await response.json();if(!response.ok)throw new Error(result.error||'Command failed');applySnapshot(result,sequence);}
  catch(error){var uncertain=error.name==='TimeoutError'||error.name==='TypeError';text('message',(error.message||'Command response unavailable.')+(uncertain?' Check current state before retrying; a lost reply does not prove the command failed.':''));if(uncertain)connectionState(false);}
  finally{commandBusy=false;updateButtons();}
 }
+function sendCommand(command,extra){return postAction('/api/command',Object.assign({command:command},extra||{}),5000);}
+function sendReplay(action,extra){return postAction('/api/replay',Object.assign({action:action,review_checks:document.getElementById('reviewChecks').checked},extra||{}),10000);}
+function describeLesson(){var id=document.getElementById('scenarioSelect').value,lesson=lessons.find(function(row){return row.id===id;});text('scenarioDescription',lesson?lesson.description:'Choose a listed lesson.');updateButtons();}
+async function loadLessons(){
+ try{var response=await fetch('/api/scenarios',{signal:AbortSignal.timeout(3000)});if(!response.ok)throw new Error('Restart the preview after pulling the Part 5 update.');
+ var result=await response.json();lessons=result.scenarios;var select=document.getElementById('scenarioSelect');select.replaceChildren();
+ lessons.forEach(function(lesson){var option=document.createElement('option');option.value=lesson.id;option.textContent=lesson.title;select.appendChild(option);});select.value=lessons.some(function(r){return r.id==='mixed-sort';})?'mixed-sort':lessons[0].id;describeLesson();}
+ catch(error){text('scenarioDescription','Lessons unavailable. '+error.message);}
+}
 document.querySelectorAll('[data-cmd]').forEach(function(button){button.addEventListener('click',function(){sendCommand(button.dataset.cmd);});});
+document.querySelectorAll('[data-replay]').forEach(function(button){button.addEventListener('click',function(){sendReplay(button.dataset.replay,button.dataset.replay==='load'?{scenario_id:document.getElementById('scenarioSelect').value}:{});});});
+document.getElementById('scenarioSelect').addEventListener('change',describeLesson);
+document.getElementById('recipeImport').addEventListener('change',async function(event){
+ var file=event.target.files[0];if(!file)return;
+ try{if(file.size>24576)throw new Error('Choose a lesson JSON file up to 24 KiB.');var recipe=JSON.parse(await file.text());await sendReplay('import',{recipe:recipe});}
+ catch(error){text('message','Import failed: '+error.message);}finally{event.target.value='';}
+});
+['recipeDownload','reportDownload','coreDownload'].forEach(function(id){document.getElementById(id).addEventListener('click',function(event){if(!connected||!lastData||!lastData.replay||!lastData.replay.loaded||commandBusy)event.preventDefault();});});
 function schedule(){setTimeout(async function(){if(lastSuccess&&Date.now()-lastSuccess>3000)connectionState(false);await poll();schedule();},document.hidden?1500:200);}
-updateButtons();poll();schedule();
+updateButtons();poll();loadLessons();schedule();
 })();
 </script>
 </body></html>

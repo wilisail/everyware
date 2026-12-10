@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "modbus-loss",
+  "title": "Modbus: losing device I/O stops sorting",
+  "description": "Stop a real TCP server, inspect the fault, and recover without an automatic restart.",
+  "steps": [
+    {"command": "add_other", "focus": "hmi", "note": "Queue an other item."},
+    {"command": "start", "focus": "plc", "note": "Start sorting."},
+    {"advance_ms": 1000, "focus": "modbus", "note": "The device belt is driven through real coil writes."},
+    {"command": "disconnect", "focus": "modbus", "note": "Stop the actual loopback Modbus server."},
+    {"check": {"modbus.connected": false, "controller.fault": "INPUT_LINK_LOST", "actuators.belt": false}, "focus": "modbus", "note": "Register readback is stale and the model's explicit fail-stop has cleared its coils."},
+    {"advance_ms": 1000, "focus": "hmi", "note": "The virtual clock advances, but the item must not reach a bin."},
+    {"check": {"item.present": true, "other": 0, "controller.state": "FAULT"}, "focus": "hmi", "note": "The item remains on the stopped line."},
+    {"command": "reconnect", "focus": "modbus", "note": "Restore the actual TCP server."},
+    {"check": {"modbus.connected": true, "controller.state": "FAULT"}, "focus": "plc", "note": "Communication recovery does not clear the controller latch."},
+    {"command": "reset", "focus": "plc", "note": "Reset after the link has recovered."},
+    {"command": "start", "focus": "plc", "note": "Start separately."},
+    {"advance_ms": 5000, "focus": "hmi", "note": "Watch the item finish its route."},
+    {"check": {"other": 1, "last_arrival.route": "other"}, "focus": "hmi", "note": "The original item reaches the other bin after recovery."}
+  ]
+}

@@ -11,6 +11,7 @@ flowchart TD
     H["Browser HMI"] <-->|"HTTP controls and state, port 8000"| G["Python gateway and plant model"]
     G <-->|"Modbus TCP, loopback 1502"| D["Virtual device: registers and coils"]
     G <-->|"Input samples and decisions"| C["Native C controller: PLC-style scan"]
+    G <-->|"Lesson commands, clock and checkpoints"| L["Optional scenario runner"]
     G -->|"MQTT status and events"| B["aMQTT broker: loopback 1883"]
     B -->|"MQTT subscription"| S["Separate Paho subscriber"]
     S -->|"Received messages via HTTP API"| H
@@ -32,7 +33,7 @@ The **gateway and plant are logical roles in one Python process**. The plant pub
 
 No MQTT topic is handled as a control command. Start/Stop/Reset come from the HMI's HTTP path. The ST file is a reading comparison. QNX compilation and target OS execution remain unvalidated.
 
-The [Part 4 HMI guide](hmi-supervision.md) explains the distinction between acknowledgement, cause removal, Reset and Start. Its 32-row signal trail and 40-row alarm history are observations of the running workbench; they are not durable storage or the later replay feature.
+The [HMI guide](hmi-supervision.md) explains acknowledgement, cause removal, Reset and Start. Its 32-row signal trail and 40-row alarm history remain observations, not durable storage. The separate [Scenario lab](replay-scenarios.md) drives approved commands and virtual-time advances, checks actual states and exports bounded C traces. An independent host replay feeds those captured input rows to a fresh C process; it does not pretend to run QNX or replay every network packet.
 
 ## Diagram 2A — more belts inside each future factory
 

@@ -48,6 +48,7 @@ Movement is a constant-speed, one-active-item model and gate response is simplif
 - **Modbus:** follow the [Part 2 exercise](modbus-tcp.md): identify the presence/class registers, inspect coil writes/readback and actual frame pairs, then stop the TCP server and recover through reconnect/reset/Start. Stale values are labelled, rather than presented as current readings.
 - **MQTT:** follow the [Part 3 exercise](mqtt-telemetry.md): subscribe to status/events, inspect a sorted-item message and stop/restart the actual broker. Sorting continues during this telemetry outage; MQTT is not the controller's input link. Current messages are best effort, not a durable audit trail.
 - **HMI / SCADA:** follow the [Part 4 exercise](hmi-supervision.md): distinguish a current coil from a past decision, acknowledge a jam without resetting it, inspect its cause/transition history, then clear/reset/start. Contrast a stale HMI connection, Modbus loss and MQTT loss.
+- **Play/import/replay:** use the [Part 5 Scenario lab](replay-scenarios.md). Components are already wired; load a JSON lesson, pause at checkpoints and inspect each component's contribution. Imported lessons are bounded data, not downloaded firmware or arbitrary code.
 - **QNX (after SDK setup):** build the same C source with real qcc and inspect the resulting build report. Do not infer target OS execution from compilation alone.
 
 ## Primary references

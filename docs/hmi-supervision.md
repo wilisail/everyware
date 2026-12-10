@@ -4,6 +4,8 @@
 
 **Assistant preparation complete, 10 December 2026 — cumulative delivery 36/100.** The browser now provides an operator overview, an item-specific signal trail, current alarms with acknowledgement, recovery guidance and bounded alarm history. It also distinguishes loss of the HMI connection from loss of Modbus or MQTT. Everything still runs in cloud Linux; there is no new package, database or laptop installation for this part.
 
+This is the Part 4 checkpoint. The subsequent [Part 5 Scenario lab](replay-scenarios.md) adds browser lessons, import/export and recorded-C replay; see the [checklist](assistant-first-checklist.md) for current delivery progress.
+
 ## Read the operator overview
 
 | Display | Source | Meaning |
@@ -87,7 +89,7 @@ A live HTTP exercise additionally verifies acknowledgement requests/rejection an
 python3 tools/workbench.py test
 ```
 
-QNX compilation and target OS execution remain unvalidated. Replay packaging is the next separate milestone; this short display history is not a deterministic replay facility.
+QNX compilation and target OS execution remain unvalidated. [Part 5](replay-scenarios.md) now supplies separate scenario/replay tooling; this short display history itself is not a replay facility. The combined test command includes that subsequent milestone's tests.
 
 ## Primary reference
 

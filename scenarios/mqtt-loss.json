@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "mqtt-loss",
+  "title": "MQTT: losing reports does not stop sorting",
+  "description": "Contrast a real broker outage with Modbus loss, then wait for actual fresh subscriber counts.",
+  "steps": [
+    {"wait_for": {"mqtt.connected": true, "mqtt.stale": false}, "timeout_s": 5, "focus": "mqtt", "note": "Wait for the real publisher/subscriber connection and a received status."},
+    {"command": "add_plastic", "focus": "hmi", "note": "Queue a plastic item."},
+    {"command": "add_other", "focus": "hmi", "note": "Queue another item."},
+    {"command": "start", "focus": "plc", "note": "Start the independent C/Modbus control loop."},
+    {"command": "mqtt_disconnect", "focus": "mqtt", "note": "Stop the real broker, leaving the device I/O link alone."},
+    {"advance_ms": 10000, "focus": "mqtt", "note": "Watch both items sort while the MQTT panel stays stale."},
+    {"check": {"controller.state": "RUNNING", "modbus.connected": true, "mqtt.connected": false, "mqtt.stale": true, "plastic": 1, "other": 1}, "focus": "mqtt", "note": "This outage loses telemetry, not the local control loop."},
+    {"command": "mqtt_reconnect", "focus": "mqtt", "note": "Restart the broker; the clients must reconnect and re-subscribe."},
+    {"wait_for": {"mqtt.stale": false, "mqtt.plastic": 1, "mqtt.other": 1}, "timeout_s": 5, "focus": "mqtt", "note": "Wait for counts actually received by the subscriber; do not substitute controller values."},
+    {"check": {"controller.state": "RUNNING", "mqtt.connected": true}, "focus": "hmi", "note": "No controller Reset was needed. Missed QoS-0 events are not replayed by MQTT."}
+  ]
+}

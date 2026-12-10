@@ -4,7 +4,7 @@
 
 **Assistant preparation complete, 10 December 2026 — cumulative delivery 29/100.** A real aMQTT 0.12.2 broker and two Paho 2.2.0 clients run on cloud Linux. One publishes; the other subscribes. The browser's MQTT panel shows messages received by the subscriber through the HTTP API. It does not manufacture received messages from the controller state.
 
-That is the Part 3 checkpoint. [Part 4 HMI/SCADA supervision](hmi-supervision.md) subsequently brings delivery to **36/100** and adds current alarms, acknowledgement and recovery guidance without changing the MQTT control policy.
+That is the Part 3 checkpoint. Subsequent guides add [HMI/SCADA supervision](hmi-supervision.md) and the [browser Scenario lab](replay-scenarios.md) without changing MQTT's telemetry-only policy. See the [checklist](assistant-first-checklist.md) for current progress.
 
 ## Roles and topics
 
@@ -89,7 +89,7 @@ The command subscribes over actual MQTT, collects at most 24 messages and prints
 
 The live development-cloud exercise sampled a peak **27.7 MiB RSS** for the preview application plus its native C child. This excludes the browser, IDE, SDK and the temporary verification process. It is one environment's observation, not a capacity guarantee for every Codespace.
 
-At the Part 3 checkpoint, the development cloud passed **32 controller/protocol tests**, including six MQTT checks: received sorting/count messages, broker-loss independence and fresh recovery, retained data for a late independent subscriber, absence of an MQTT-to-control handler, invalid/oversized telemetry rejection, and bounded event queuing. Part 4 adds seven supervision checks, so the combined command now runs **39 tests**. A live HTTP/independent-subscriber exercise and browser-script checks additionally validate the demo path. Test commands:
+At the Part 3 checkpoint, the development cloud passed **32 controller/protocol tests**, including six MQTT checks: received sorting/count messages, broker-loss independence and fresh recovery, retained data for a late independent subscriber, absence of an MQTT-to-control handler, invalid/oversized telemetry rejection, and bounded event queuing. The combined command also runs subsequent supervision/replay checks; see the checklist for current results. A live HTTP/independent-subscriber exercise and browser-script checks additionally validate the demo path. Test commands:
 
 ```sh
 python3 tools/workbench.py test

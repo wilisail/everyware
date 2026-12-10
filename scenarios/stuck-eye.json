@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "stuck-eye",
+  "title": "PLC timer: an eye held for too long",
+  "description": "Use an explicit sensor override to inspect a timed fault and its recovery interlock.",
+  "steps": [
+    {"command": "start", "focus": "plc", "note": "Start the controller without loading an item."},
+    {"command": "hold_sensor", "focus": "plc", "note": "Force a valid eye/class signal for the exercise; this is not image recognition."},
+    {"advance_ms": 3000, "focus": "plc", "note": "Advance three simulated seconds with the eye still held."},
+    {"check": {"controller.fault": "SENSOR_STUCK", "actuators.belt": false, "can_reset": false}, "focus": "plc", "note": "The C timer trips, and Reset cannot bypass the held input."},
+    {"command": "release_sensor", "focus": "modbus", "note": "Remove the forced sensor input."},
+    {"check": {"can_reset": true, "controller.state": "FAULT"}, "focus": "hmi", "note": "The cause is clear but the fault remains latched."},
+    {"command": "reset", "focus": "plc", "note": "Reset the cleared fault."},
+    {"check": {"controller.state": "STOPPED"}, "focus": "plc", "note": "The belt has not restarted."},
+    {"command": "start", "focus": "plc", "note": "Issue a fresh Start."},
+    {"check": {"controller.state": "RUNNING", "controller.fault": ""}, "focus": "hmi", "note": "The recovered controller is ready for new items."}
+  ]
+}

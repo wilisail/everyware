@@ -100,7 +100,7 @@ At the 9 December checkpoint, **26 tests passed** with native C warnings treated
 
 A live HTTP/protocol exercise checks both bins, map values, real server loss, stale readback and clear/reset/separate-start recovery. JavaScript syntax and a browser-script DOM harness check the register/trace display; these do not establish a new rendered-browser visual review.
 
-**Part 2 delivery checkpoint: 23/100.** Your guided exercise is pending. Parts 3–4 subsequently add [MQTT telemetry](mqtt-telemetry.md) and [HMI/SCADA supervision](hmi-supervision.md), bringing cumulative assistant delivery to **36/100**. QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
+**Part 2 delivery checkpoint: 23/100.** Your guided exercise is pending. Later guides add [MQTT](mqtt-telemetry.md), [HMI/SCADA](hmi-supervision.md) and [browser scenario/replay lessons](replay-scenarios.md); see the [checklist](assistant-first-checklist.md) for current progress. QNX compilation and OS execution are not validated. Modbus runs on cloud Linux, and no QNX port of this adapter or library is claimed.
 
 ## Why this is useful later
 
