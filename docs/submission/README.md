@@ -1,8 +1,8 @@
-# Submission pack — prepared, final QNX evidence pending
+# Submission pack — QNX cross-compile verified, demo and submission pending
 
 [Start here](../START-HERE.md) · [Progress](../assistant-first-checklist.md) · [Devpost draft](devpost-draft.md) · [Video script](demo-script.md) · [Evidence record](evidence-record-template.md)
 
-Prepared **10 December 2026 (WIB)**. Assistant preparation is **55/100**. **Not submitted; not yet submission-ready.** Current verified implementation is Linux host simulation. Genuine QNX compilation/runtime, user review and public-video/submission links remain pending.
+Updated **11 December 2026 (WIB)**. The Linux host workbench and a genuine QNX 8 x86-64 cross-compile are verified. [Workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) and [reviewed evidence](../evidence/qnx-2026-12-11/README.md) passed. **Not submitted:** user lesson review and public-video/submission links remain pending. QNX OS execution was not performed; it is separate from the host-tools cross-compilation result. The historical assistant-preparation checkpoint was 55/100.
 
 ## Dates and category
 
@@ -14,16 +14,18 @@ Choose **Developer Tooling & Host Tools**. The proposed deliverable is a host wo
 
 | Requirement/result | Current evidence | Final action |
 | --- | --- | --- |
-| Working virtual conveyor and protocol/HMI functions | 61 implementation tests; actual Linux C/Modbus/MQTT and five scenario lessons | User follows the [guided workbook](../guided-session.md) and confirms results |
+| Working virtual conveyor and protocol/HMI functions | 76 local implementation/integration tests; actual Linux C/Modbus/MQTT and five scenario lessons | User follows the [guided workbook](../guided-session.md) and confirms results |
 | Public source and open-source rights | [Repository](https://github.com/wilisail/everyware), [MIT licence](../../LICENSE), [third-party notices](../../NOTICE) | Verify public access, assets and retained notices at the final commit |
-| QNX support | Guarded adapter and a real [blocked attempt](../evidence/qnx-checkpoint.json); no qcc available in implementation cloud | Establish the supported/licensed SDK route, compile and preserve actual evidence |
-| Reproduction instructions | Host workflow is prepared; exact successful SDK host/release/target details are pending | Complete the [evidence record](evidence-record-template.md) from observed results and update instructions |
+| QNX support | Real qcc QNX 8 x86-64 build and seven passing checks; [reviewed reports](../evidence/qnx-2026-12-11/README.md) | Capture the successful workflow/report for the video; rerun if controller sources change |
+| Reproduction instructions | Manual remote workflow and observed Ubuntu 24.04/qcc target details recorded; exact SDP patch release not separately captured | Use the [remote-build guide](../qnx-remote-build.md) and preserve the exact baseline/variant in the final description |
 | English explanation and video | [Draft text](devpost-draft.md) and [timed script](demo-script.md) prepared | Remove unresolved placeholders, record actual results and upload a public YouTube video under three minutes |
 | Submitted entry | None confirmed | Complete Devpost fields, submit and verify the confirmation/entry link |
 
 The event accepts host tools, but the repository must demonstrate genuine QNX build/use rather than only name QNX. Our chosen proof path is an actual qcc build of the shared controller with reviewed metadata/hashes, alongside the host workbench demo. This is our evidence strategy, not a guarantee of organizer eligibility. Running the controller on QNX OS is an additional, separately labelled result if achieved. The Python gateway and MQTT/Modbus libraries currently execute on Linux.
 
-## QNX gate before final recording
+## QNX gate — passed for controller cross-compilation
+
+The owner-triggered remote workflow completed the SDK installation, real qcc build and evidence check. The following remains a reproduction checklist for a changed controller or another host; it does not require another Codespaces installation.
 
 1. Confirm accepted/deployed licence and the SDK host route privately. Account login alone is insufficient. Follow the [QNX guide](../qnx-build-evidence.md); the current Debian environments are not on the published SDP 8.0.6 host list.
 2. With the official SDK installed/activated, run the prepared QNX build task. Preserve the actual command, compiler output, selected target, source hash and binary hash. All generated files remain under ignored `build/` until reviewed.
@@ -31,13 +33,13 @@ The event accepts host tools, but the repository must demonstrate genuine QNX bu
 4. Review and publish only appropriate project evidence. Never commit licence files, credentials, SDK libraries/headers, vendor installation packages or QNX system images. Compiler output needs private review before publication.
 5. Fill the evidence record and replace the draft's pending QNX section. A fixture result from the adapter tests is never a substitute for a real build.
 
-If this gate stays blocked, keep the learning demo usable and the entry as a draft. Use the 12 December buffer or seek organizer clarification on an honestly described alternative; do not claim success merely to meet our internal date.
+This cross-compilation gate passed on 11 December. Continue with user scenario review and the real video capture, retaining the distinction between Linux operation, QNX compilation and QNX OS execution.
 
 ## Final account-bound checklist
 
 - [ ] Guided review completed; timer settings restored to documented defaults.
 - [ ] Current source passes the implementation checks; any new failure is investigated.
-- [ ] Genuine QNX evidence reviewed, linked and reproducible for the stated host/SDK/CPU.
+- [x] Genuine QNX cross-compilation evidence reviewed and linked for the recorded source/host/baseline/CPU; exact SDP patch release remains separately unrecorded.
 - [ ] Linux build, QNX compilation and QNX OS execution are separately labelled in text and footage.
 - [ ] Source/assets are public, with MIT and reused-component notices intact.
 - [ ] Description has no unresolved evidence placeholders or unsupported claims.

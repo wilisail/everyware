@@ -8,7 +8,7 @@ Prepared 11 December 2026 (WIB). Planning allowance: 30–45 minutes for the foc
 
 The user's screenshots show the browser workbench live, Modbus device I/O connected and MQTT subscriber status fresh. They show a stopped controller and empty bins. These are startup/connectivity observations; the five lesson results below have not yet been supplied or marked passed.
 
-QNX Software Center installation and licence activation succeeded. An SDK installation failed with connection timeouts to QNX download hosts; a clean retry was still displaying “Installing” at the pause. A successful SDK installation, genuine QNX build and QNX OS execution remain unverified.
+The earlier Codespaces SDK install timed out. On 11 December, the owner's [remote workflow](https://github.com/wilisail/everyware/actions/runs/48762054325) installed the official SDK, successfully cross-compiled the controller for QNX 8 x86-64 and passed all evidence checks. [Reviewed reports](../evidence/qnx-2026-12-11/README.md) are saved. QNX OS execution remains untested. No further Codespaces SDK installation is needed for this demo path.
 
 ## Pause now and resume later
 
@@ -142,7 +142,7 @@ Run one command at a time. **Capture 12 — host replay:** terminal result showi
 ## What to send for the edit
 
 - Existing clean title/overview image; no need to repeat every zero-state screenshot.
-- Captures **01–12**, with extra frames where two relevant sections do not fit.
+- Captures **01–12**, plus QNX captures **13–14** below, with extra frames where relevant sections do not fit.
 - The five original completed lesson run reports; the re-import report is useful too.
 - The mixed-sort lesson JSON and Controller inputs CSV.
 - Ideally the two short real screen recordings: sorting and jam/recovery. Screenshots support explanation, while clips make the functioning behaviour clear.
@@ -151,10 +151,12 @@ Use landscape capture and readable text. Prefer the app area over unrelated brow
 
 ## QNX scene and final submission
 
-The remaining QNX integration proof is the official SDK/compiler path and a genuine target build with its evidence check. It is more than adding a generic “connector.” For our host-tool category, a complete QNX OS/VM demonstration is not automatically required; a working tool with meaningful, verifiable QNX-specific build/test functionality is the intended route.
+The official SDK/compiler path, genuine target build and evidence check passed on 11 December. For our host-tool category, the intended QNX proof is the verified controller cross-compile alongside the working host tool; QNX OS execution is separately labelled untested.
 
-Prepare the Linux demonstration and narration first. Add the actual QNX build/report scene after it is verified, before finalizing the submission. Keep compiler/build evidence separate from licence activation logs and private credentials.
+**Capture 13 — real QNX build:** open [workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325), show its green success and the completed SDK, qcc compile and evidence steps. A short clip can open the compile/evidence log sections; keep secret settings and private account details outside the frame.
+
+**Capture 14 — verified result:** open [reviewed evidence-check.json](../evidence/qnx-2026-12-11/evidence-check.json), keeping qnx_build_current: true and the seven passing checks readable. Briefly show the target/variant and hashes in [build-report.json](../evidence/qnx-2026-12-11/build-report.json). The reports are actual reviewed outputs, not fixtures.
 
 The official rules require a meaningful QNX connection and a repository demonstrating genuine QNX build/run support. The video should show the functioning project, remain under three minutes, be publicly available on YouTube and use English or an English translation. Submission changes are restricted after the cutoff: **15 December 2026, 14:00 EST = 16 December, 02:00 WIB**. [Official rules](https://qnx.devpost.com/rules).
 
-The current [2:45 narration outline](demo-script.md) is the editing scaffold. Use verified results and actual footage for sorting, fault recovery, protocol comparison and replay; reserve the QNX scene until it exists. Passing these Linux lessons alone does not establish final QNX submission readiness.
+The current [2:45 narration outline](demo-script.md) is the editing scaffold. Use verified results and actual footage for sorting, fault recovery, protocol comparison and replay; use the now-verified QNX scene alongside the host demonstration. Passing these Linux lessons alone does not establish final QNX submission readiness.

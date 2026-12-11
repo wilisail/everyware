@@ -2,7 +2,7 @@
 
 **[Start here: guided learning and draft submission pack](docs/START-HERE.md)** · [Workbench](#open-the-working-preview-in-your-codespace) · [Progress table](docs/assistant-first-checklist.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
-**[QNX remote build](docs/qnx-remote-build.md)** — a manually triggered GitHub Actions job installs the official SDK on a separate runner, builds the controller and checks its evidence. The workbench shows the latest run status. **One-time repository-secret setup and the first genuine successful QNX build remain pending.**
+**[QNX remote build](docs/qnx-remote-build.md)** — a manually triggered GitHub Actions job installs the official SDK on a separate runner, builds the controller and checks its evidence. The workbench shows the latest run status. **Verified 11 December: [workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) installed the official SDK, compiled the shared controller for QNX 8 x86-64 and passed all source/artifact checks. [Reviewed evidence](docs/evidence/qnx-2026-12-11/README.md). QNX OS execution remains untested.**
 
 **Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
 
@@ -10,7 +10,7 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status: all eight assistant preparation parts delivered, 10 December 2026 — 55/100.** Your guided batch can now begin with [Start here](docs/START-HERE.md). The pack includes a workbook, class/wiring notes, English Devpost draft, timed video script and evidence/checklist templates. **Not yet submission-ready:** genuine QNX compilation/runtime, user review, public video and submission confirmation remain pending. **61 tests** and the documented host replay workflow passed; synthetic adapter fixtures remain separate from QNX evidence. The working sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md).
+**Status, 11 December 2026: genuine QNX controller cross-compilation verified; user demo review, public video and submission confirmation remain pending.** All eight preparation parts were delivered at the historical 55/100 checkpoint on 10 December. Continue with [Start here](docs/START-HERE.md) and the [test/capture checklist](docs/submission/test-and-capture.md). **76 local tests passed**, followed by the genuine successful QNX workflow; synthetic test fixtures remain separate from that build. The host replay workflow also passed at preparation time. QNX OS execution has not been performed. The working sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md).
 
 ## How the working stack fits together
 
@@ -23,7 +23,7 @@ flowchart TD
     G -->|"MQTT status and events"| B["aMQTT broker"]
     B -->|"Subscription"| S["Separate Paho subscriber"]
     S -->|"Received messages via HTTP"| H
-    C -.->|"Build evidence pending"| Q["QNX 8 target"]
+    C -.->|"Verified qcc cross-compile"| Q["QNX 8 x86-64 target"]
 ```
 
 **[Architecture diagrams](docs/architecture.md):** the current stack, a future plastic → glass → metal sorting sequence, and factories in two cities linked to inbound trucks, stock, buyers and dispatch. **[Security map](docs/security-boundaries.md):** endpoint/network weak points and our own IT/IoT/OT learning comparison. The larger system is explanatory; the implemented demo remains one virtual conveyor.
@@ -67,7 +67,7 @@ Startup prepares the pinned Modbus/MQTT packages in a cloud `.venv`, builds C an
 
 [Part 6 cloud startup guide](docs/cloud-startup.md): prepare once, start/check through the task menu, diagnose stale setup or occupied ports, and stop both the application and cloud compute.
 
-[Part 7 QNX build/evidence guide](docs/qnx-build-evidence.md): inspect the actual host, activate an already installed official SDK inside a task, build with the selected QNX variant and verify current report/source/binary hashes. The [observed checkpoint](docs/evidence/qnx-checkpoint.json) records the current blocked attempt, not a successful QNX build.
+[Part 7 QNX build/evidence guide](docs/qnx-build-evidence.md): inspect the actual host, activate an already installed official SDK inside a task, build with the selected QNX variant and verify current report/source/binary hashes. The [reviewed remote-build record](docs/evidence/qnx-2026-12-11/README.md) records the successful QNX 8 x86-64 cross-compile; the older blocked attempt is preserved as history.
 
 [Part 8 start page](docs/START-HERE.md): the [guided workbook](docs/guided-session.md), [industrial class notes](docs/industrial-class-prep.md) and [draft submission pack](docs/submission/README.md) collect the remaining user steps. Allow 2 h 40 min–4 h 40 min active work, plus access/download delays; a half-day on 11 December is conditional on the QNX setup gate succeeding. Final recording/submission cannot be marked complete from prepared text alone.
 
@@ -107,7 +107,7 @@ All items, sensors, gates and machinery are simulated. There are **no physical b
 | --- | --- | --- |
 | Native C controller and virtual device model | Cloud Linux / Codespaces | Implemented and tested in the development cloud environment |
 | Browser HMI, alarms and SVG conveyor | Browser connected to the cloud preview | Part 4 implementation/logic verified; user review of the new overview remains pending |
-| Genuine QNX cross-compilation | A supported, privately licensed cloud build environment when available | Guarded adapter, metadata and artifact/evidence checks prepared; qcc missing in the implementation cloud |
+| Genuine QNX cross-compilation | Separate GitHub-hosted Ubuntu 24.04 runner with privately installed official SDK | Verified 11 December: qcc gcc_ntox86_64 build and all evidence checks passed |
 | QNX OS execution | A supported cloud QNX target when available | Not validated; no runtime claimed |
 | Real Modbus TCP device and gateway | Cloud Linux loopback | Implemented and tested; the screen reports actual connection/stale-readback state |
 | MQTT broker and clients | Cloud Linux loopback | Implemented and tested; browser shows actual subscriber messages and freshness |
@@ -120,7 +120,7 @@ The host simulation and QNX build adapter share the same C source. The host path
 
 The declared Codespaces image is Debian Bookworm; the implementation cloud currently reports Debian 13. Neither appears in QNX SDP 8.0.6's published host list. The diagnostic makes that visible; preparing an adapter does not establish a supported, licensed SDK installation in either environment. See the [host and evidence boundaries](docs/qnx-build-evidence.md).
 
-A free, supported and licensed QNX cloud build/runtime route is still unverified. A working simulation does not establish QNX submission eligibility.
+The separate remote build route succeeded with the official SDK and the owner's credentials. It verifies cross-compilation, without qualifying every host configuration or demonstrating QNX OS execution. The Linux preview remains independent of that build.
 
 ## Cloud workspace and free usage
 
@@ -177,7 +177,7 @@ A recent Git version supporting SHA-256 alone does not establish compatibility a
 
 ## Submission evidence
 
-Use the [submission checklist](docs/submission/README.md), [English draft](docs/submission/devpost-draft.md), [2:45 recording script](docs/submission/demo-script.md) and [evidence record template](docs/submission/evidence-record-template.md). These are preparation artifacts with explicit pending QNX/results fields, not a completed submission. Our early aim is 11 December, with 12 December as buffer. The published cutoff checked on 10 December is **15 December 2026 at 14:00 EST = 16 December at 02:00 WIB**.
+Use the [submission checklist](docs/submission/README.md), [English draft](docs/submission/devpost-draft.md), [2:45 recording script](docs/submission/demo-script.md) and [evidence record template](docs/submission/evidence-record-template.md). The verified QNX build is linked in the pack; user-session results, the public video and final submission still need completion. Our early aim is 11 December, with 12 December as buffer. The published cutoff checked on 10 December is **15 December 2026 at 14:00 EST = 16 December at 02:00 WIB**.
 
 The [official rules](https://qnx.devpost.com/rules) allow host developer tools with meaningful QNX functionality. Plan for:
 

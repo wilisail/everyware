@@ -2,7 +2,7 @@
 
 [Workbench](../README.md) · [QNX evidence checks](qnx-build-evidence.md) · [Demo capture checklist](submission/test-and-capture.md)
 
-Implemented 11 December 2026 (WIB). The integration code and failure handling are tested separately from a genuine QNX build. The real remote SDK/build is pending until the repository owner supplies credentials and runs the workflow successfully.
+Verified 11 December 2026 (WIB): the owner completed secret setup and [workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) succeeded in 2 minutes 39 seconds. The official SDK installed, qcc cross-compiled the controller for QNX 8 x86-64 and all seven evidence checks passed. [Reviewed reports](evidence/qnx-2026-12-11/README.md). QNX OS execution remains untested. The setup below is retained for reproduction; it does not need repeating for this successful run.
 
 ## What this connection does
 
@@ -89,4 +89,4 @@ Read the failed step and remote-setup.json stage:
 | sdk-install | Inspect the final QNX error and elapsed timeout; use the network/offline route only if still needed. |
 | compile/evidence | Return the actual build/evidence result for source or toolchain diagnosis. No host-compiler fallback is treated as QNX. |
 
-This implementation is ready for its first owner-triggered run. Until that actual job passes, the QNX build remains unverified.
+The first owner-triggered run passed and its reviewed records are retained in the repository. Run the workflow again when controller sources change; a past successful run applies to its recorded source, not arbitrary later changes.

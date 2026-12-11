@@ -1,6 +1,6 @@
 # Devpost draft — Everyware: Garbage Collector
 
-**DRAFT, 10 December 2026 (WIB): genuine QNX build evidence pending.** This is prepared text, not a submitted entry. Finalize the marked QNX block and add the public video only after the evidence exists. A blocked report remains a blocked result.
+**DRAFT, updated 11 December 2026 (WIB): genuine QNX cross-compilation verified.** This is prepared text, not a submitted entry. User review and the public video remain pending. The verified QNX build and the Linux demonstration have distinct scopes.
 
 **Project name:** Everyware: Garbage Collector  
 **Tagline:** See the signal. Follow the decision. Test control behaviour before hardware arrives.  
@@ -28,15 +28,15 @@ The lightweight host stack uses C, Python, an SVG/JavaScript HMI, pyModbusTCP, E
 
 The QNX adapter selects qcc and an explicit QNX CPU variant, checks the documented QNX target macro, guards the compilation path, rejects failed/stale artifacts, records compiler output and verifies source/binary hashes. The same controller sources are used for Linux development and the QNX target build.
 
-### PENDING — replace from verified results before final submission
+### Verified QNX build
 
-At this preparation checkpoint the implementation cloud lacks qcc, so its QNX attempt returns blocked/nonzero. Genuine QNX compilation and QNX OS execution are unvalidated.
+On 11 December 2026, [GitHub Actions workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) installed the official QNX SDP 8 baseline on Ubuntu 24.04 x86-64 and compiled the shared C controller with real qcc, selecting gcc_ntox86_64. The compiler reported GCC toolchain version 12.2.0; the QNX target probe reported macro 800. Compilation/linking exited successfully, and all seven source/report/binary/architecture consistency checks passed. [Reviewed reports](../evidence/qnx-2026-12-11/README.md) retain the source commit, exact baseline IU, commands and hashes. The precise SDP patch release was not separately captured and is not inferred from the compiler version.
 
-After successful verification, replace this block with the **observed** SDK release, build host, selected target/variant, compiler version, actual build result and public project-evidence link. State QNX OS execution separately. For example, describe a successful cross-compile while retaining “target runtime not demonstrated” if that is the actual boundary. Do not copy a successful-build sentence before it is true.
+The browser workbench also displays the latest remote workflow status and links to its exact build result. This demonstrates QNX-target cross-compilation of the shared controller. The controller was not executed on QNX OS; the HMI, gateway, Modbus/MQTT services and virtual conveyor demonstration run on Linux.
 
 ## Challenges
 
-The main integration challenge was preserving the difference between commanding a gate, reading back device outputs and observing an item arrive. We also kept alarm acknowledgement separate from cause removal and controller reset. Connection-loss exercises stop actual local services, so their different effects can be tested. The QNX-specific challenge remains establishing and validating the licensed SDK host route; the adapter records failure honestly while ordinary learning work continues.
+The main integration challenge was preserving the difference between commanding a gate, reading back device outputs and observing an item arrive. We also kept alarm acknowledgement separate from cause removal and controller reset. Connection-loss exercises stop actual local services, so their different effects can be tested. QNX downloads repeatedly timed out in Codespaces. Moving the official SDK setup and controller build to a separately triggered GitHub runner resolved that observed installation blocker; the first remote build passed in 2 minutes 39 seconds. The adapter keeps setup, compile results and target execution separate.
 
 ## What we learned
 
@@ -48,7 +48,7 @@ A deferred extension would add three sequential plastic/glass/metal gates and a 
 
 ## Built with
 
-C; Python; JavaScript; HTML/SVG; Modbus TCP; MQTT; pyModbusTCP; Eclipse Paho; aMQTT; GitHub Codespaces. Add the actual verified QNX SDP release/target to the final list once established.
+C; Python; JavaScript; HTML/SVG; Modbus TCP; MQTT; pyModbusTCP; Eclipse Paho; aMQTT; GitHub Codespaces; GitHub Actions; QNX SDP 8 baseline; qcc gcc_ntox86_64. Exact SDP patch release is not separately recorded.
 
 ## Claim boundaries to retain
 

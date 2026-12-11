@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "qnx_build_current": true,
+  "qnx_runtime_validated": false,
+  "runtime_status": "No target execution evidence has been established by this tool.",
+  "scope": "Local report/hash consistency, not independent certification or signature verification.",
+  "checks": {
+    "successful_report": true,
+    "source_matches": true,
+    "qnx8_probe": true,
+    "variant_matches": true,
+    "target_matches": true,
+    "binary_matches": true,
+    "architecture_matches": true
+  },
+  "build_status": "built",
+  "build_reason": null,
+  "variant": "gcc_ntox86_64"
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "target": "QNX 8.0 x86_64",
+  "variant": "gcc_ntox86_64",
+  "timestamp": "2026-12-11T10:18:59.633884+00:00",
+  "source_sha256": "95341e7a1a7db854c90db940fd9e2fb8e46221156e80b0eb4081fac9f1174c44",
+  "compiler": "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+  "toolchain": {
+    "schema": 1,
+    "timestamp": "2026-12-11T10:18:59.625662+00:00",
+    "host": {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "distro": "ubuntu",
+      "version": "24.04",
+      "listed_os_family": true,
+      "support_note": "OS family appears in SDP 8.0.6 host list; container/edition support remains unverified.",
+      "reference": "https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html"
+    },
+    "compiler": "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+    "variant": "gcc_ntox86_64",
+    "environment": {
+      "QNX_HOST_set": true,
+      "QNX_TARGET_set": true
+    },
+    "ready_for_compile_attempt": true,
+    "qnx_version_macro": 800,
+    "licence": "Not inspected; a licensed compiler/link attempt is still required.",
+    "runtime_validated": false,
+    "compiler_version": {
+      "command": [
+        "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Toolchain:  gcc\tVersion:  12.2.0\t\n\n"
+    },
+    "available_targets": {
+      "command": [
+        "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "cc: targets available in /home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/etc/qcc:\n\t12.2.0,gcc_ntoaarch64le_gpp\n\t12.2.0,gcc_ntoaarch64le_cxx\n\t12.2.0,gcc_ntoaarch64le\n\t12.2.0,gcc_ntox86_64_cxx\n\t12.2.0,gcc_ntox86_64\t(default)\n\t12.2.0,gcc_ntox86_64_gpp\n"
+    },
+    "target_probe": {
+      "command": [
+        "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+        "-Vgcc_ntox86_64",
+        "-E",
+        "/tmp/everyware-qnx-probe-58876trf/target-probe.c"
+      ],
+      "exit_code": 0,
+      "output": "# 0 \"/tmp/everyware-qnx-probe-58876trf/target-probe.c\"\n# 0 \"<built-in>\"\n# 0 \"<command-line>\"\n# 1 \"/tmp/everyware-qnx-probe-58876trf/target-probe.c\"\n\n\n\nEVERYWARE_QNX_VERSION 800\n",
+      "source": "#if !defined(__QNX__) || __QNX__ < 800 || __QNX__ >= 900\n#error Everyware requires a genuine QNX 8 target compiler\n#endif\nEVERYWARE_QNX_VERSION __QNX__\n"
+    },
+    "status": "probe passed",
+    "reason": "QNX target macro observed; compilation, linking and runtime remain separate checks."
+  },
+  "build_succeeded": true,
+  "runtime_validated": false,
+  "status": "built",
+  "sdp_patch_release": "Not inferred from compiler/GCC version; record installed SDP release separately.",
+  "command": [
+    "/home/runner/work/_temp/everyware-qnx-zka2tsi8/qnx800/host/linux/x86_64/usr/bin/qcc",
+    "-Vgcc_ntox86_64",
+    "-DEVERYWARE_QNX_BUILD=1",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/home/runner/work/everyware/everyware/src",
+    "/home/runner/work/everyware/everyware/src/controller.c",
+    "/home/runner/work/everyware/everyware/src/runner.c",
+    "-o",
+    "/home/runner/work/everyware/everyware/build/qnx/attempt-w_cq81ik/conveyor-controller"
+  ],
+  "exit_code": 0,
+  "output": "",
+  "binary": "/home/runner/work/everyware/everyware/build/qnx/conveyor-controller",
+  "artifact": {
+    "class": 64,
+    "endianness": "little",
+    "machine": 62,
+    "type": 3,
+    "scope": "Header/architecture inspection; ELF alone does not prove a QNX origin or runtime."
+  },
+  "binary_sha256": "767cfe65607b242eea03589b6b8328643187278e8cad5514ce0fa3067b0e2bdd"
+}

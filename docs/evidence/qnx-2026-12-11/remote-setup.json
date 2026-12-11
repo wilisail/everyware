@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-11T10:16:41.518921+00:00",
+  "status": "installed",
+  "stage": "sdk-installed",
+  "qnx_build_validated": false,
+  "qnx_runtime_validated": false,
+  "installer_url": "https://www.qnx.com/download/download/79441/qnx-setup-2.0.4-202501021438-linux.run",
+  "installer_md5": "bca161a97ab3e14189cf8e7c8227fb7d",
+  "commit": "4c02bcefa5c6fba5c970a63db71294c32507a1a8",
+  "endpoints": [
+    {
+      "host": "www.qnx.com",
+      "https_responded": true,
+      "http_status": 301
+    },
+    {
+      "host": "support7.qnx.com",
+      "https_responded": true,
+      "http_status": 403
+    }
+  ],
+  "installer_verified": true,
+  "next": "Run the genuine qcc build and evidence check; installation alone is not a build."
+}
