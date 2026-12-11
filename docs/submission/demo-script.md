@@ -1,6 +1,6 @@
 # Demonstration script — target 2 minutes 45 seconds
 
-[Submission checklist](README.md) · [Draft description](devpost-draft.md) · [Workbook](../guided-session.md)
+[Submission checklist](README.md) · [Draft description](devpost-draft.md) · [Workbook](../guided-session.md) · [Test and capture checklist](test-and-capture.md)
 
 Prepared **10 December 2026 (WIB)**. This is a recording plan; no final video has been created or uploaded. Keep the final cut below **3:00**. Use original HMI footage and your own English narration. Exclude unrelated memes or unlicensed music/images. Close unrelated tabs and keep private account/licence details outside the recording.
 
