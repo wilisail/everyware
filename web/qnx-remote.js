@@ -4,6 +4,18 @@
   var workflow = "https://github.com/wilisail/everyware/actions/workflows/qnx-build.yml";
   var endpoint = "https://api.github.com/repos/wilisail/everyware/actions/workflows/qnx-build.yml/runs?branch=main&event=workflow_dispatch&per_page=1";
 
+  function describeRecordedBuild(reason) {
+    // Reviewed project evidence, not a replacement for live workflow metadata.
+    // See docs/evidence/qnx-2026-12-11/README.md and its original JSON reports.
+    return {
+      label: "Recorded QNX build: passed (11 Dec 2026)",
+      detail: "Live lookup unavailable: " + reason +
+        " Saved run #1 compiled source 4c02bcefa5c6 for QNX 8 x86-64 and passed its evidence checks. " +
+        "This is a recorded result; the latest workflow status and QNX OS execution are not established here.",
+      url: "https://github.com/wilisail/everyware/actions/runs/48762054325"
+    };
+  }
+
   function describeRun(payload) {
     if (!payload || !Array.isArray(payload.workflow_runs)) {
       throw new Error("Unexpected build-status response.");
@@ -33,7 +45,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = {describeRun: describeRun};
+    module.exports = {describeRun: describeRun, describeRecordedBuild: describeRecordedBuild};
   }
   if (typeof document === "undefined") return;
   var button = document.getElementById("qnxRemoteRefresh");
@@ -53,19 +65,27 @@
         headers: {Accept: "application/vnd.github+json"},
         credentials: "omit", signal: controller.signal
       });
-      if (!response.ok) throw new Error(response.status === 404 ?
-        "The workflow is not available yet. Open the setup guide." :
-        "GitHub status is unavailable (HTTP " + response.status + "). Open the build page.");
+      if (!response.ok) {
+        var reason = "GitHub returned HTTP " + response.status + ".";
+        try {
+          var failure = await response.json();
+          if (failure && typeof failure.message === "string") {
+            reason += " " + failure.message.slice(0, 180);
+          }
+        } catch (ignored) { /* Some denied responses have no JSON body. */ }
+        throw new Error(reason);
+      }
       var view = describeRun(await response.json());
       status.textContent = view.label;
       detail.textContent = view.detail;
       result.href = view.url;
       result.hidden = false;
     } catch (error) {
-      status.textContent = "Remote build: status unavailable";
-      detail.textContent = error.name === "AbortError" ?
-        "Status lookup timed out. The conveyor is unaffected; open the build page or retry later." : error.message;
-      result.href = workflow;
+      var reason = error.name === "AbortError" ? "GitHub status lookup timed out." : error.message;
+      var saved = describeRecordedBuild(reason);
+      status.textContent = saved.label;
+      detail.textContent = saved.detail;
+      result.href = saved.url;
       result.hidden = false;
     } finally {
       clearTimeout(timer);

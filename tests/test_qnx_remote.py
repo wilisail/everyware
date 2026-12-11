@@ -215,6 +215,73 @@ assert.match(api.describeRun({workflow_runs: [run]}).detail, /execution is not v
             server.server_close()
             thread.join(timeout=3)
 
+    @unittest.skipUnless(shutil.which("node"), "Node checks the actual browser error path")
+    def test_live_lookup_errors_use_labelled_history_without_masking_a_known_failure(self):
+        javascript = r"""
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const code = fs.readFileSync("./web/qnx-remote.js", "utf8");
+const run = {id: 12, head_sha: "a".repeat(40), head_branch: "main",
+  event: "workflow_dispatch", path: ".github/workflows/qnx-build.yml",
+  status: "completed", conclusion: "failure"};
+const live = value => ({ok: true, json: async () => ({workflow_runs: value})});
+const denied = {ok: false, status: 403, json: async () => ({message: "API rate limit exceeded"})};
+
+async function open(responses) {
+  const controls = Object.fromEntries(["qnxRemoteRefresh", "qnxRemoteStatus",
+    "qnxRemoteDetail", "qnxRemoteResult"].map(id => [id,
+      {disabled: false, hidden: true, textContent: "", handlers: {},
+       addEventListener(event, fn) {this.handlers[event] = fn;}}]));
+  let calls = 0;
+  const context = {document: {getElementById: id => controls[id]},
+    AbortController, setTimeout, clearTimeout,
+    fetch: async () => {
+      calls++;
+      const value = responses.shift();
+      if (value instanceof Error) throw value;
+      return value;
+    }};
+  vm.runInNewContext(code, context);
+  for (let n = 0; n < 20 && controls.qnxRemoteRefresh.disabled; n++) {
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  assert.equal(controls.qnxRemoteRefresh.disabled, false);
+  return {controls, calls: () => calls};
+}
+
+(async () => {
+  const aborted = new Error("cancelled lookup"); aborted.name = "AbortError";
+  const nonJson = {ok: false, status: 403, json: async () => {throw new SyntaxError("HTML denial");}};
+  for (const failure of [denied, nonJson, new TypeError("Failed to fetch"), aborted]) {
+    const state = await open([failure]);
+    assert.match(state.controls.qnxRemoteStatus.textContent, /^Recorded QNX build: passed/);
+    assert.match(state.controls.qnxRemoteDetail.textContent, /Live lookup unavailable/);
+    assert.match(state.controls.qnxRemoteDetail.textContent, /4c02bcefa5c6/);
+    assert.match(state.controls.qnxRemoteDetail.textContent, /latest workflow status.*not established/);
+    assert.equal(state.controls.qnxRemoteResult.href,
+      "https://github.com/wilisail/everyware/actions/runs/48762054325");
+    assert.equal(state.calls(), 1);  // No automatic retry loop after a denied request.
+  }
+  const retry = await open([denied, live([run])]);
+  assert.match(retry.controls.qnxRemoteDetail.textContent, /API rate limit exceeded/);
+  await retry.controls.qnxRemoteRefresh.handlers.click();
+  assert.equal(retry.controls.qnxRemoteStatus.textContent, "Remote workflow: failure");
+  assert.doesNotMatch(retry.controls.qnxRemoteStatus.textContent, /Recorded|passed|succeeded/);
+  assert.equal(retry.controls.qnxRemoteResult.href,
+    "https://github.com/wilisail/everyware/actions/runs/12");
+  assert.equal(retry.calls(), 2);
+  const empty = await open([live([])]);
+  assert.equal(empty.controls.qnxRemoteStatus.textContent, "Remote build: not run");
+  const success = await open([live([{...run, conclusion: "success"}])]);
+  assert.equal(success.controls.qnxRemoteStatus.textContent, "Remote workflow: succeeded");
+})().catch(error => {console.error(error); process.exitCode = 1;});
+"""
+        result = subprocess.run(["node", "-e", javascript], cwd=ROOT,
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
     def test_workflow_is_manual_owner_only_and_exports_only_project_outputs(self):
         import yaml
         value = yaml.load((ROOT / ".github/workflows/qnx-build.yml").read_text(), Loader=yaml.BaseLoader)

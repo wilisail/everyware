@@ -57,9 +57,9 @@ Open port **8000** and scroll to **QNX: remote controller build**.
 - **Open last build result** opens the exact run and source commit.
 - **Set up build access** opens this guide.
 
-The panel reads status once on page load and when requested. It does not add remote requests to the conveyor's state polling loop. API rate limits or lookup errors produce “status unavailable”; the conveyor keeps working. Browser code receives no account credentials.
+The panel reads status once on page load and when requested. It does not add remote requests to the conveyor's state polling loop. If the live lookup is denied (for example HTTP 403), times out or fails, the panel shows **Recorded QNX build: passed (11 Dec 2026)** and links to the genuinely reviewed run #1. It also keeps the live lookup failure visible. This historical result applies to source commit 4c02bcefa5c6; it is not a claim about the latest run, a changed checkout or QNX OS execution. A successful live lookup still shows its actual latest result, including failure, cancellation or an empty run list, without replacing it with the older success. The permanent **Reviewed QNX build record** link opens the retained reports. Browser code receives no account credentials.
 
-A successful badge describes the latest workflow and its displayed source commit. It is not a claim that a newer local checkout has been compiled, nor independent certification of the build report. Review the exact source/binary hashes before using a result as current evidence.
+**Remote workflow: succeeded** describes a successful live lookup for the displayed commit. **Recorded QNX build: passed** describes the reviewed historical run. Neither label asserts that a newer local checkout has been compiled or independently certifies the reports. Review the exact source/binary hashes before using a result as current evidence.
 
 ## What a successful run proves
 
