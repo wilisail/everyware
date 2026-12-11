@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+build
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.env
+.env.*
+.qnx
+**/qnx800
+**/qnx-tools
+**/qnx-setup
+**/*.run
