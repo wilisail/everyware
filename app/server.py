@@ -243,6 +243,8 @@ def make_handler(model):
         def do_GET(self):
             if self.path in ("/", "/index.html"):
                 self.reply(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/qnx-remote.js":
+                self.reply(200, (ROOT / "web/qnx-remote.js").read_bytes(), "text/javascript; charset=utf-8")
             elif self.path == "/api/state":
                 self.reply(200, json.dumps(model.snapshot()).encode(), "application/json")
             elif self.path == "/api/health":

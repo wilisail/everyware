@@ -148,11 +148,19 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 <section class="panel"><h2>Fault exercises</h2><p class="help">Queue an item and start the belt. A fault stops movement. Clear its cause, reset, then start again.</p>
 <div class="controls"><button class="danger" data-cmd="jam">Simulate jam</button><button data-cmd="clear_jam">Clear jam</button><button class="danger" data-cmd="disconnect">Disconnect Modbus</button><button data-cmd="reconnect">Reconnect Modbus</button><button class="danger" data-cmd="hold_sensor">Hold photoeye</button><button data-cmd="release_sensor">Release photoeye</button></div>
 <p class="help">Hold photoeye forces a valid presence/class input for the exercise. After 3 seconds of running it trips SENSOR_STUCK. Release the eye, reset, then press Start. Reset cannot bypass a held eye.</p>
-<div class="chips"><span class="chip">QNX: not validated</span><span class="chip" id="modbusBadge">Modbus: waiting</span><span class="chip" id="mqttBadge">MQTT: waiting</span></div>
+<div class="chips"><span class="chip">QNX runtime: not validated</span><span class="chip" id="modbusBadge">Modbus: waiting</span><span class="chip" id="mqttBadge">MQTT: waiting</span></div>
 <div class="help">Disconnect stops the actual loopback Modbus server. Reconnect restores communication; then reset and press Start separately. The model's local fail-stop is an exercise behaviour, not a physical safety circuit.</div>
 </section>
 <section class="panel"><h2>Local simulation event log</h2><ul class="events" id="events"></ul></section>
 </div>
+<section class="panel" aria-labelledby="qnx-heading">
+<h2 id="qnx-heading">QNX: remote controller build</h2>
+<p class="help">Build the shared controller on a separate build machine. This conveyor preview continues to run on cloud Linux.</p>
+<div class="chips"><span class="chip" id="qnxRemoteStatus" role="status" aria-live="polite">Remote build: not checked</span></div>
+<p class="help" id="qnxRemoteDetail">A successful remote workflow includes the real qcc build and artifact checks. It does not establish QNX OS execution.</p>
+<div class="controls"><a href="https://github.com/wilisail/everyware/actions/workflows/qnx-build.yml" target="_blank" rel="noopener">Run / view QNX build</a><button id="qnxRemoteRefresh" type="button">Refresh build status</button><a href="https://github.com/wilisail/everyware/blob/main/docs/qnx-remote-build.md" target="_blank" rel="noopener">Set up build access</a></div>
+<p class="help"><a id="qnxRemoteResult" hidden target="_blank" rel="noopener">Open last build result</a></p>
+</section>
 <section class="panel learning-note">
 <details><summary>Learning notes: what each piece adds</summary>
 <p class="help">These exercises run in cloud Linux and this browser. The C controller, HMI, Modbus TCP and MQTT paths are working. PLC-style logic here is a C program, with a Structured Text reading example available in the repository.</p>
@@ -172,6 +180,7 @@ svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font-family:in
 </section>
 <footer>No physical hardware or ML model. Simulation updates in cloud Linux; this page renders a bounded 2D display.</footer>
 </main>
+<script src="/qnx-remote.js" defer></script>
 <script>
 (function(){
 'use strict';

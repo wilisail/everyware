@@ -1,0 +1,73 @@
+name: QNX controller build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qnx-controller-build
+  cancel-in-progress: false
+
+jobs:
+  qnx:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Check out the requested source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the official SDK privately on this runner
+        timeout-minutes: 16
+        env:
+          QNX_USER: ${{ secrets.QNX_USER }}
+          QNX_PASSWORD: ${{ secrets.QNX_PASSWORD }}
+          QNX_LICENSE_KEY: ${{ secrets.QNX_LICENSE_KEY }}
+        run: python3 tools/qnx_ci_setup.py
+
+      - name: Compile the shared controller with qcc
+        env:
+          QNX_LICENSE_KEY: ${{ secrets.QNX_LICENSE_KEY }}
+        run: |
+          IFS= read -r everyware_sdk_env < build/qnx/remote-sdk-env.path
+          bash tools/qnx-env.sh "$everyware_sdk_env" build --target qnx
+
+      - name: Verify current source, target probe and artifact
+        run: python3 tools/workbench.py qnx-evidence | tee build/qnx/evidence-check.json
+
+      - name: Write the build summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          lines = ["## Everyware QNX build", "", "Source commit: " + os.environ["GITHUB_SHA"], ""]
+          for name in ("remote-setup.json", "build-report.json", "evidence-check.json"):
+              path = Path("build/qnx") / name
+              if path.is_file():
+                  value = json.loads(path.read_text())
+                  state = value.get("status", value.get("qnx_build_current", "not verified"))
+                  lines.append("- " + name + ": " + str(state))
+          lines += ["", "This workflow cross-compiles the controller. It does not execute QNX OS.",
+                    "The workbench continues to run on Linux. SDK and licence files are not uploaded."]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+              stream.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Keep only project build evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: everyware-qnx-${{ github.run_id }}
+          retention-days: 60
+          if-no-files-found: warn
+          path: |
+            build/qnx/remote-setup.json
+            build/qnx/build-report.json
+            build/qnx/evidence-check.json
+            build/qnx/conveyor-controller

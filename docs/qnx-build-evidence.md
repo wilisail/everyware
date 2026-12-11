@@ -1,6 +1,8 @@
 # Part 7 — QNX build and evidence tooling
 
-**Latest user Codespace checkpoint — 11 December:** Ubuntu 24.04 / x86-64, qcc unavailable, SDK environment unset, 18 GB available on the workspace filesystem. The user confirms web licence deployment and reports the Linux Software Center installer upload; checksum, Software Center/SDK installation, compiler activation and a genuine QNX build remain unconfirmed. [Sanitized user-supplied record](evidence/codespace-setup-2026-12-11.json). The Debian 13 observations below refer to the separate 10 December implementation environment.
+**Latest user setup checkpoint — 11 December:** QNX Software Center installation and licence activation are confirmed from the user's terminal output. SDK download/installation encountered connection timeouts to QNX hosts; the clean retry was still unverified when the session paused. The Linux workbench loaded with live HMI, connected Modbus and fresh MQTT status. A successful QNX controller build and target runtime remain unverified.
+
+**[Remote build route](qnx-remote-build.md):** a manually triggered GitHub Actions workflow now prepares the SDK on a separate runner and runs the real build/evidence checks. The browser can show that workflow's public status. One-time repository-secret setup and the first successful remote QNX build remain pending. These are separate from the historical implementation-host observations below.
 
 Implementation checkpoint: **10 December 2026 (WIB)**. Assistant preparation is **51/100**. The main guided user batch remains after **55%**; see the [progress table](assistant-first-checklist.md). Part 7 completes the adapter and verification tools. **A genuine QNX compile and target runtime have not succeeded in this environment.**
 

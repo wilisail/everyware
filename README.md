@@ -2,6 +2,8 @@
 
 **[Start here: guided learning and draft submission pack](docs/START-HERE.md)** · [Workbench](#open-the-working-preview-in-your-codespace) · [Progress table](docs/assistant-first-checklist.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
+**[QNX remote build](docs/qnx-remote-build.md)** — a manually triggered GitHub Actions job installs the official SDK on a separate runner, builds the controller and checks its evidence. The workbench shows the latest run status. **One-time repository-secret setup and the first genuine successful QNX build remain pending.**
+
 **Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
 
 ![A worker hesitates to report a blue circular item among red triangles on a conveyor.](assets/conveyor-quality-meme.jpg)
