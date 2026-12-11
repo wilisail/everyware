@@ -10,6 +10,8 @@ A shared C controller manages STOPPED, RUNNING and FAULT states, a timed gate pu
 
 MQTT publishes status and events through a real broker to an independent subscriber. The HMI shows received JSON, transaction frames, register values, alarms and an item-level signal trail. The failure lessons distinguish lost telemetry from lost device I/O: MQTT loss makes reports stale while sorting continues; Modbus loss stops the model and latches a fault.
 
+Try the public interactive workbench: https://everyware-production.up.railway.app/
+
 ## How we built it
 
 The implementation combines C, Python, HTML/SVG and JavaScript with pyModbusTCP, Eclipse Paho and aMQTT. Data-only JSON recipes provide play/pause/step exercises, expected/observed checkpoints and exported controller traces. A Structured Text file explains corresponding PLC-style logic; the workbench executes C.
@@ -28,6 +30,8 @@ QNX downloads repeatedly timed out in Codespaces. A separate, owner-triggered bu
 ## Accomplishments that we're proud of
 
 The project connects a running native C controller to real network protocols, exposes the actual exchanges, provides repeatable failure lessons and produces a reviewed QNX 8 target artifact from the same controller source. The build workflow retains project evidence without publishing the licensed SDK or credentials.
+
+The public Docker deployment on Railway passed normal sorting, MQTT loss/recovery and Modbus loss/recovery through HTTPS: all 11 observed checkpoints passed. Recorded host checks: https://github.com/wilisail/everyware/tree/main/docs/evidence/railway-2026-12-11
 
 ## What we learned
 

@@ -13,7 +13,7 @@ Prepared 11 December 2026. These are entry drafts, not a submission confirmation
 | QNX evidence | https://github.com/wilisail/everyware/tree/main/docs/evidence/qnx-2026-12-11 |
 | Successful QNX build | https://github.com/wilisail/everyware/actions/runs/48762054325 |
 | QNX version / target / toolchain | QNX SDP 8 baseline; target QNX 8 x86-64; qcc gcc_ntox86_64, GCC toolchain 12.2.0; QNX OS execution not demonstrated |
-| Public site / try-it URL | Use the verified reviewer or live-workbench URL after hosting succeeds; do not use the private Codespaces port URL |
+| Public site / try-it URL | https://everyware-production.up.railway.app/ |
 | YouTube video | Paste the video's actual public YouTube URL after upload |
 | Optional Best Codelab/Tutorial URL | https://github.com/wilisail/everyware/blob/main/docs/qnx-remote-build.md |
 | Licence | MIT for this project's code; third-party notices retained |

@@ -6,16 +6,20 @@ The permanent reviewer page and the interactive workbench have different jobs.
 - The public Docker deployment runs the same Linux C controller, Python HMI/gateway and real loopback protocols as Codespaces. Only HTTP is exposed publicly.
 - The QNX SDK remains on the separate private build runner. The public host contains no SDK, myQNX password or licence key.
 
+## Live workbench
+
+[Open the public Everyware workbench](https://everyware-production.up.railway.app/). Service health was verified over public HTTPS on 11 December 2026: native C worker alive, Modbus connected, and broker/publisher/subscriber connected with fresh MQTT status. The Railway service uses port 8080; that is valid because the container reads the supplied PORT. The browser uses normal HTTPS.
+
 ## Deploy the interactive workbench without a payment card
 
 Render's account verification requested a payment card during the user's setup. That route is paused. The already-tested Dockerfile is portable; no controller or protocol rewrite is needed.
 
 Use [Railway](https://railway.com/new) with its Free plan or no-card introductory trial:
 
-1. Continue with GitHub. Choose **Deploy from GitHub repo**, authorize only `wilisail/everyware`, and select that repository on `main`.
+1. Continue with GitHub. Choose **Deploy from GitHub repo**, authorize only `wilisail/everyware`, and select that repository on `main`. If using a public-repository URL field, enter the full `https://github.com/wilisail/everyware` URL. An Agent chat containing only an owner/repository name does not itself attach a service.
 2. Keep the repository root as the source. Railway detects the root `Dockerfile`; leave build/start command overrides empty.
-3. In service Variables, set `PORT` to `10000`. This is a public port setting, not a secret.
-4. Deploy one service. Under Settings / Networking, generate a public domain targeting port `10000`.
+3. Keep Railway's supplied `PORT` (the deployed service uses `8080`), or set one explicitly. This is a public port setting, not a secret.
+4. Click the staged changes banner's **Deploy** button and wait for a successful deployment. In the **everyware service** Settings / Networking, generate a public domain targeting that same port. **Project Settings / Visibility** controls dashboard visibility and can remain Private.
 5. Open the returned HTTPS domain and `/api/health`. Record the actual domain only after the workbench responds.
 
 Railway's current pricing and Free-plan documentation, checked 11 December 2026, explicitly state that Free needs no card. The live pages list $5 monthly resource usage and sleeping/waking services; older cached docs can show $1. Check the actual allowance in the account dashboard. New accounts receive a separate one-time $5 trial grant valid for up to 30 days. The trial may require switching to Free and redeploying when it ends. Stay on Free/Trial, with one service and no added database, disk or paid resources.
@@ -44,6 +48,6 @@ In repository Settings → Pages, choose Deploy from a branch, main and /docs, t
 
 GitHub's repository connection cannot change the Pages account setting. No extra token or QNX credentials should be added for this step. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 
-After the full host is live, put its returned HTTPS URL into docs/site-config.json as live_demo_url. The page enables its Launch interactive workbench link from that value. A missing URL is shown as pending, rather than inventing a live deployment.
+The verified public HTTPS URL is recorded in docs/site-config.json as live_demo_url. The page enables its Launch interactive workbench link from that value. A missing URL is shown as pending, rather than inventing a live deployment.
 
 For the final Devpost video, retain the Linux-operation / verified-QNX-cross-compilation distinction. QNX OS execution is not demonstrated.

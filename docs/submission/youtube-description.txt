@@ -6,6 +6,9 @@ The project includes guided exercises for jam recovery, MQTT telemetry loss, Mod
 
 QNX connection: the same C controller was successfully cross-compiled for QNX 8 x86-64 using the official SDK and qcc. The genuine build and all seven evidence checks passed on 11 December 2026. The host workbench runs on Linux; QNX OS execution has not been demonstrated.
 
+Try the public interactive workbench (free hosting is subject to sleep/usage limits):
+https://everyware-production.up.railway.app/
+
 Source and run instructions:
 https://github.com/wilisail/everyware
 

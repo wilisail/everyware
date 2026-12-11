@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-11T13:13:13.078351+00:00",
+  "base": "https://everyware-production.up.railway.app",
+  "passed": true,
+  "scenarios": [
+    {
+      "id": "mixed-sort",
+      "mode": "completed",
+      "passed": true,
+      "checks": [
+        {
+          "step": 3,
+          "focus": "plc",
+          "note": "Two items are waiting, but the belt and gate have not been started.",
+          "time_ms": 0,
+          "passed": true,
+          "fields": [
+            {
+              "path": "queued",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "path": "controller.state",
+              "expected": "STOPPED",
+              "actual": "STOPPED",
+              "passed": true
+            },
+            {
+              "path": "actuators.gate_plastic",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "focus": "modbus",
+          "note": "The item is at the eye and the verified device gate selects plastic.",
+          "time_ms": 3000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "controller.inputs.photoeye",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "controller.inputs.item_kind",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "actuators.gate_plastic",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "focus": "hmi",
+          "note": "Compare bins with the signal trail; these destinations came from the running model.",
+          "time_ms": 10000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "plastic",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "other",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "last_arrival.route",
+              "expected": "other",
+              "actual": "other",
+              "passed": true
+            },
+            {
+              "path": "last_arrival.matches_label",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mqtt-loss",
+      "mode": "completed",
+      "passed": true,
+      "checks": [
+        {
+          "step": 1,
+          "focus": "mqtt",
+          "note": "Wait for the real publisher/subscriber connection and a received status.",
+          "time_ms": 100,
+          "passed": true,
+          "fields": [
+            {
+              "path": "mqtt.connected",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "mqtt.stale",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "focus": "mqtt",
+          "note": "This outage loses telemetry, not the local control loop.",
+          "time_ms": 10100,
+          "passed": true,
+          "fields": [
+            {
+              "path": "controller.state",
+              "expected": "RUNNING",
+              "actual": "RUNNING",
+              "passed": true
+            },
+            {
+              "path": "modbus.connected",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "mqtt.connected",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "path": "mqtt.stale",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "plastic",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "other",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "focus": "mqtt",
+          "note": "Wait for counts actually received by the subscriber; do not substitute controller values.",
+          "time_ms": 10800,
+          "passed": true,
+          "fields": [
+            {
+              "path": "mqtt.stale",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "path": "mqtt.plastic",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "mqtt.other",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 10,
+          "focus": "hmi",
+          "note": "No controller Reset was needed. Missed QoS-0 events are not replayed by MQTT.",
+          "time_ms": 10800,
+          "passed": true,
+          "fields": [
+            {
+              "path": "controller.state",
+              "expected": "RUNNING",
+              "actual": "RUNNING",
+              "passed": true
+            },
+            {
+              "path": "mqtt.connected",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modbus-loss",
+      "mode": "completed",
+      "passed": true,
+      "checks": [
+        {
+          "step": 5,
+          "focus": "modbus",
+          "note": "Register readback is stale and the model's explicit fail-stop has cleared its coils.",
+          "time_ms": 1000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "modbus.connected",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "path": "controller.fault",
+              "expected": "INPUT_LINK_LOST",
+              "actual": "INPUT_LINK_LOST",
+              "passed": true
+            },
+            {
+              "path": "actuators.belt",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "focus": "hmi",
+          "note": "The item remains on the stopped line.",
+          "time_ms": 2000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "item.present",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "other",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "path": "controller.state",
+              "expected": "FAULT",
+              "actual": "FAULT",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "focus": "plc",
+          "note": "Communication recovery does not clear the controller latch.",
+          "time_ms": 2000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "modbus.connected",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "controller.state",
+              "expected": "FAULT",
+              "actual": "FAULT",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "focus": "hmi",
+          "note": "The original item reaches the other bin after recovery.",
+          "time_ms": 7000,
+          "passed": true,
+          "fields": [
+            {
+              "path": "other",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "last_arrival.route",
+              "expected": "other",
+              "actual": "other",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "HTTP/C/Modbus/MQTT host exercise; not QNX execution.",
+  "request_timeout_seconds": 20
+}

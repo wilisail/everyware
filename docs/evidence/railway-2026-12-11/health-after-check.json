@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "app": "everyware",
+  "ready": true,
+  "runtime": "Linux host simulation",
+  "qnx_runtime_validated": false,
+  "controller": {
+    "process_alive": true,
+    "state": "STOPPED",
+    "fault": "",
+    "worker_error": ""
+  },
+  "modbus": {
+    "connected": true,
+    "server_running": true
+  },
+  "mqtt": {
+    "enabled": true,
+    "broker_running": true,
+    "publisher_connected": true,
+    "subscriber_connected": true,
+    "connected": true,
+    "stale": false
+  },
+  "scope": "Service health; controller FAULT is shown separately and is not reset by this check."
+}
