@@ -247,7 +247,10 @@ function renderSupervision(data){
  var arrival=view.last_sorted;
  text('signalArrival',arrival?'Item '+arrival.item_id+' → '+arrival.route:'No arrival yet');
  text('signalCheck',arrival?(arrival.matches_label?'Matches preset label':'CHECK: differs from preset label')+' · '+arrival.time_s.toFixed(1)+'s':'Destination comes from branch capture');
- var body=document.getElementById('activeAlarms');body.replaceChildren();
+ var body=document.getElementById('activeAlarms'),alarmRows=JSON.stringify(view.alarms.active);
+ // Keep the click target and keyboard focus while unchanged snapshots arrive.
+ if(body.dataset.alarmRows!==alarmRows){
+ body.replaceChildren();
  if(!view.alarms.active.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No current alarms.';tr.appendChild(td);body.appendChild(tr);}
  view.alarms.active.forEach(function(alarm){
   var tr=document.createElement('tr');
@@ -258,6 +261,8 @@ function renderSupervision(data){
   button.addEventListener('click',function(){sendCommand('ack_alarm',{alarm_id:alarm.id});});seen.appendChild(button);
   cell(alarm.action);body.appendChild(tr);
  });
+ body.dataset.alarmRows=alarmRows;
+ }
  if(document.getElementById('alarmHistory').closest('details').open){
   tableRows('alarmHistory',view.alarms.history.map(function(row){return [row.time_s.toFixed(1)+'s',row.id+' / '+row.code,row.transition,row.acknowledged?'yes':'no',row.at];}));
  }
