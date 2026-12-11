@@ -1,6 +1,6 @@
 # Everyware: Garbage Collector — assistant-first checklist
 
-Checkpoint: **10 December 2026 (WIB)**. This supplements the [daily plan](qnx-conveyor-plan.md). It changes the order of work so account-bound actions can be grouped later; it does not mark unimplemented features complete.
+Checkpoint: **11 December 2026 (WIB)**. This supplements the [daily plan](qnx-conveyor-plan.md). It changes the order of work so account-bound actions can be grouped later; it does not mark unimplemented features complete.
 
 ## Confirmed now
 
@@ -16,13 +16,24 @@ Checkpoint: **10 December 2026 (WIB)**. This supplements the [daily plan](qnx-co
 - [x] **Part 8 learning/draft submission pack complete, 10 December:** [start page](START-HERE.md), [guided workbook](guided-session.md), [class/wiring notes](industrial-class-prep.md), [submission checklist](submission/README.md), [English draft](submission/devpost-draft.md), [timed video script](submission/demo-script.md) and [evidence record template](submission/evidence-record-template.md). QNX results and account-bound final deliverables remain pending.
 - [x] **61 tests** passed at the 10 December implementation checkpoint. Earlier live HTTP/import/download and clean-workspace checks remain recorded. QNX-adapter fixtures test the tooling; they are not genuine QNX build/runtime evidence.
 - [x] The user reports that the myQNX account is active.
-- [ ] QNX SDP 8 licence acceptance/deployment is confirmed.
+- [x] QNX SDP 8 licence acceptance/deployment — **confirmed by the user on 11 December**; the assistant has not inspected the authenticated account.
+- [x] The user supplied a Codespace readiness report: **Ubuntu 24.04 / x86-64**, qcc unavailable, QNX_HOST/QNX_TARGET unset. The OS family matches the published list; container/edition qualification remains unverified.
+- [x] The user supplied a cloud disk check: **32 GB filesystem, 18 GB available**. This covers the roughly 100 MB Software Center installer; the SDK footprint is still to be checked.
+- [x] The user reports uploading the Linux Software Center installer to Codespaces. Its checksum and successful installation are **not yet confirmed**.
 - [ ] Genuine QNX compilation succeeds.
 - [ ] A QNX OS target runs the controller.
 - [x] Real Modbus TCP connection operates on cloud Linux.
 - [x] MQTT broker, publisher and subscriber operate on cloud Linux.
 
 The add-item buttons supply a known class label. The position-based photoeye and class travel through Modbus input registers to C; its commands travel back through Modbus writes. The virtual plant routes using device coils. The C subprocess interface remains local; Start/Stop/Reset are supervisory HTTP commands. Classification by a real camera, physical actuator feedback and validated conveyor dynamics are future work.
+
+## Current hands-on setup checkpoint — 11 December
+
+[User-supplied Codespace status](evidence/codespace-setup-2026-12-11.json) records the latest setup evidence separately from the [10 December implementation-host attempt](evidence/qnx-checkpoint.json). The user's Codespace is Ubuntu 24.04; the earlier assistant implementation host was Debian 13. These are different environments, not contradictory checks.
+
+The reported **Open Anyway / large-file** prompt concerns previewing the approximately 99.85 MB installer in the editor. If it is that preview warning, cancel or close the preview and continue from the cloud terminal. An upload or an editor preview does not install Software Center or the SDK. Next: verify the uploaded installer checksum, run the headless Software Center installer, then complete private SDK/licence activation and the genuine compiler build. No installer, credentials or licence files belong in the public repository.
+
+The delivered milestone remains **55/100**; this setup progress does not substitute for the guided exercises, successful QNX build or final submission.
 
 ## Assistant preparation first, then your guided batch
 

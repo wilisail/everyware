@@ -1,6 +1,8 @@
 # Part 7 — QNX build and evidence tooling
 
-Checkpoint: **10 December 2026 (WIB)**. Assistant preparation is **51/100**. The main guided user batch remains after **55%**; see the [progress table](assistant-first-checklist.md). Part 7 completes the adapter and verification tools. **A genuine QNX compile and target runtime have not succeeded in this environment.**
+**Latest user Codespace checkpoint — 11 December:** Ubuntu 24.04 / x86-64, qcc unavailable, SDK environment unset, 18 GB available on the workspace filesystem. The user confirms web licence deployment and reports the Linux Software Center installer upload; checksum, Software Center/SDK installation, compiler activation and a genuine QNX build remain unconfirmed. [Sanitized user-supplied record](evidence/codespace-setup-2026-12-11.json). The Debian 13 observations below refer to the separate 10 December implementation environment.
+
+Implementation checkpoint: **10 December 2026 (WIB)**. Assistant preparation is **51/100**. The main guided user batch remains after **55%**; see the [progress table](assistant-first-checklist.md). Part 7 completes the adapter and verification tools. **A genuine QNX compile and target runtime have not succeeded in this environment.**
 
 The conveyor remains one virtual line, one diverter and plastic/other bins. The [three-gate proposal](future-expansion.md) is deferred.
 

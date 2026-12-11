@@ -1,0 +1,59 @@
+{
+  "recorded_date_wib": "2026-12-11",
+  "scope": "User-supplied Codespace readiness and storage output plus user-reported account/upload actions. Not direct assistant access to that Codespace or authenticated myQNX account.",
+  "readiness": {
+    "timestamp": "2026-12-11T04:07:03.467117+00:00",
+    "host": {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "distro": "ubuntu",
+      "version": "24.04",
+      "listed_os_family": true,
+      "support_note": "OS family appears in SDP 8.0.6 host list; container/edition support remains unverified."
+    },
+    "compiler": null,
+    "variant": "gcc_ntox86_64",
+    "environment": {
+      "QNX_HOST_set": false,
+      "QNX_TARGET_set": false
+    },
+    "ready_for_compile_attempt": false,
+    "qnx_version_macro": null,
+    "licence": "Not inspected; a licensed compiler/link attempt is still required.",
+    "runtime_validated": false,
+    "status": "blocked",
+    "reason": "QNX qcc is unavailable. Activate the privately installed SDK environment first."
+  },
+  "cloud_workspace_storage": {
+    "path": "/workspaces",
+    "filesystem": "/dev/loop4",
+    "size": "32G",
+    "used": "12G",
+    "available": "18G",
+    "use_percent": 41,
+    "source": "User-pasted df -h output; does not establish remaining GitHub billing/storage allowance or SDK installation size."
+  },
+  "web_licence": {
+    "accepted_and_deployed": true,
+    "evidence": "User confirmation; not independently inspected by assistant."
+  },
+  "software_center_installer": {
+    "filename": "qnx-setup-2.0.4-202501021438-linux.run",
+    "published_size": "99.85 MB",
+    "upload_status": "Reported by user; filesystem presence not independently checked.",
+    "checksum_verified": false,
+    "installation_confirmed": false,
+    "editor_prompt": "User reports Open Anyway / approximately 99 MB size warning; exact prompt not supplied. If it is a large-file preview warning, cancel/close preview."
+  },
+  "sdk_installation_confirmed": false,
+  "qnx_build_succeeded": false,
+  "qnx_runtime_validated": false,
+  "prior_implementation_attempt": "qnx-checkpoint.json",
+  "next_actions": [
+    "Verify uploaded installer checksum in the user's Codespace.",
+    "Run official headless Software Center installer without desktop auto-start.",
+    "Complete private SDK installation and machine licence activation.",
+    "Configure SDK environment, rerun readiness, compile with qcc and verify actual build evidence."
+  ],
+  "public_record_policy": "No credentials, licence keys or installer binaries included."
+}
