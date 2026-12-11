@@ -1,0 +1,25 @@
+Everyware: Garbage Collector — a virtual conveyor workbench for learning control logic and connected equipment.
+
+This captioned screenshot walkthrough shows normal sorting, live C-controller readings, real Modbus TCP requests/replies and register values, MQTT messages received by an independent subscriber, and an item-level signal trail. Topic views were captured at different moments and are not a continuous recording.
+
+The project includes guided exercises for jam recovery, MQTT telemetry loss, Modbus device-I/O loss and a stuck photoeye. MQTT carries reports; Modbus carries device I/O. Current item categories are preset simulation inputs.
+
+QNX connection: the same C controller was successfully cross-compiled for QNX 8 x86-64 using the official SDK and qcc. The genuine build and all seven evidence checks passed on 11 December 2026. The host workbench runs on Linux; QNX OS execution has not been demonstrated.
+
+Source and run instructions:
+https://github.com/wilisail/everyware
+
+Verified QNX build:
+https://github.com/wilisail/everyware/actions/runs/48762054325
+
+Reviewed source/target/artifact reports:
+https://github.com/wilisail/everyware/tree/main/docs/evidence/qnx-2026-12-11
+
+QNX build tutorial:
+https://github.com/wilisail/everyware/blob/main/docs/qnx-remote-build.md
+
+Stack: C, Python, HTML/SVG, JavaScript, Modbus TCP, MQTT, pyModbusTCP, Eclipse Paho, aMQTT and GitHub Actions.
+
+All equipment is simulated. The Structured Text file is a reading comparison, not an executed PLC program. Runtime camera/AI classification and physical hardware are future extensions. Development was AI-assisted.
+
+#QNX #Modbus #MQTT #IndustrialAutomation #Everyware

@@ -2,6 +2,8 @@
 
 **[Start here: guided learning and draft submission pack](docs/START-HERE.md)** · [Workbench](#open-the-working-preview-in-your-codespace) · [Progress table](docs/assistant-first-checklist.md) · **[Commercial](Commercial/README.md)** — article note, FY2024–FY2025 manufacturing benchmarks and [slides](Commercial/Everyware-Commercial-FY2024-FY2025.pdf).
 
+**[Public reviewer page source](docs/index.html)** · **[Deploy the complete interactive workbench](docs/public-hosting.md)** · **[Devpost fields and YouTube copy](docs/submission/entry-fields.md)**. The public Docker path builds and runs the C/Python workbench, with Modbus/MQTT kept on loopback. [Container validation passed](https://github.com/wilisail/everyware/actions/runs/48782830224): normal sorting and both protocol-loss/recovery lessons passed their observed checkpoints. The actual public URL is added after deployment is verified.
+
 **[QNX remote build](docs/qnx-remote-build.md)** — a manually triggered GitHub Actions job installs the official SDK on a separate runner, builds the controller and checks its evidence. The workbench shows the latest run status. **Verified 11 December: [workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) installed the official SDK, compiled the shared controller for QNX 8 x86-64 and passed all source/artifact checks. [Reviewed evidence](docs/evidence/qnx-2026-12-11/README.md). QNX OS execution remains untested.**
 
 **Everyware is a working virtual conveyor control workbench.** Queue plastic/non-plastic items, follow the photoeye input and controller decision, inspect timers and recover from faults. The immediate goal is a functional tool for learning and testing control behaviour. Later applications in factories, warehouses and shops can be shaped by the problems users recognise and the results they can verify.
@@ -10,9 +12,11 @@
 
 *Make exceptions visible, and give people a clear next action.*
 
-**Status, 11 December 2026: genuine QNX controller cross-compilation verified; user demo review, public video and submission confirmation remain pending.** All eight preparation parts were delivered at the historical 55/100 checkpoint on 10 December. Continue with [Start here](docs/START-HERE.md) and the [test/capture checklist](docs/submission/test-and-capture.md). **76 local tests passed**, followed by the genuine successful QNX workflow; synthetic test fixtures remain separate from that build. The host replay workflow also passed at preparation time. QNX OS execution has not been performed. The working sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md).
+**Status, 11 December 2026: genuine QNX controller cross-compilation and public-host container checks verified; public deployment, final video and submission confirmation remain pending.** All eight preparation parts were delivered at the historical 55/100 checkpoint on 10 December. Continue with [Start here](docs/START-HERE.md) and the [test/capture checklist](docs/submission/test-and-capture.md). **79 local tests passed**, followed by successful Docker build/HTTP scenario checks; synthetic QNX test fixtures remain separate from the genuine successful QNX workflow. A [captioned screenshot walkthrough](docs/assets/everyware-protocol-lab-draft.mp4) now includes the recorded QNX result. QNX OS execution has not been performed. The working sorter remains one virtual belt, one diverter and plastic/other bins; [three gates are deferred](docs/future-expansion.md).
 
 ## How the working stack fits together
+
+[Languages, protocols and future ML](docs/languages-and-ai.md): Arduino C++, PLC Structured Text, this project's executed C logic, and how a later Python classifier can provide inputs without blocking control timing.
 
 ```mermaid
 flowchart TD
@@ -201,6 +205,7 @@ A Linux-only simulation with QNX mentioned in its documentation is not sufficien
 - [QNX virtual-image support](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 - [Git repository object formats](https://git-scm.com/docs/git-init)
 
-Latest preparation checkpoint: **10 December 2026** — all eight assistant parts are delivered, including the [guided session and draft submission pack](docs/START-HERE.md). User checkpoint: **8 December** — the cloud preview is open and working, and the myQNX account is reported active. Remaining user actions and evidence gates are listed in the [batch checklist](docs/assistant-first-checklist.md). QNX licence deployment, genuine compilation/runtime, user review and final video/submission remain unconfirmed.
+Latest verification checkpoint: **11 December 2026** — the genuine QNX 8 x86-64 compile/link and seven evidence checks passed; 79 local tests and the public-host Docker scenario check also passed. The user supplied operating workbench captures, now assembled with the reviewed QNX build into the [screenshot draft](docs/assets/everyware-protocol-lab-draft.mp4). Public host setup, final functioning footage/YouTube upload and Devpost confirmation remain pending. QNX OS execution is untested.
+
 
 

@@ -1,6 +1,6 @@
 # Submission pack — QNX cross-compile verified, demo and submission pending
 
-[Start here](../START-HERE.md) · [Progress](../assistant-first-checklist.md) · [Devpost draft](devpost-draft.md) · [Video script](demo-script.md) · [Evidence record](evidence-record-template.md)
+[Entry fields / YouTube copy](entry-fields.md) · [Start here](../START-HERE.md) · [Progress](../assistant-first-checklist.md) · [Devpost draft](devpost-draft.md) · [Video script](demo-script.md) · [Evidence record](evidence-record-template.md)
 
 Updated **11 December 2026 (WIB)**. The Linux host workbench and a genuine QNX 8 x86-64 cross-compile are verified. [Workflow #1](https://github.com/wilisail/everyware/actions/runs/48762054325) and [reviewed evidence](../evidence/qnx-2026-12-11/README.md) passed. **Not submitted:** user lesson review and public-video/submission links remain pending. QNX OS execution was not performed; it is separate from the host-tools cross-compilation result. The historical assistant-preparation checkpoint was 55/100.
 

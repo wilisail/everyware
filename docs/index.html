@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Everyware is a virtual conveyor workbench with a C controller, real Modbus TCP and MQTT, guided tests, and a verified QNX 8 target build.">
+<title>Everyware — Control & Protocol Lab</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#192d38;background:#f4f7f8;--ink:#142c38;--green:#156b51;--line:#d7e1e5;--muted:#58707d}
+*{box-sizing:border-box}body{margin:0}a{color:#17618c;text-underline-offset:3px}header{background:var(--ink);color:#fff}nav,.wrap{max-width:1160px;margin:auto;padding:22px 28px}nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:23px;font-weight:750;color:#fff;text-decoration:none}.navlinks{display:flex;flex-wrap:wrap;gap:20px}.navlinks a{color:#d8e8ee;font-size:14px;text-decoration:none}.hero{padding-top:50px;padding-bottom:34px}.eyebrow{color:var(--green);font-size:13px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.9px;max-width:850px;margin:16px 0 20px}h2{font-size:28px;letter-spacing:-.6px;margin:0 0 14px}h3{font-size:18px;margin:0 0 10px}p{line-height:1.65;margin:0 0 14px}.lead{font-size:19px;max-width:810px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:23px 0}.button{display:inline-flex;align-items:center;min-height:46px;padding:12px 18px;border-radius:7px;border:1px solid var(--line);background:white;text-decoration:none;color:var(--ink);font-weight:650;font-size:14px}.button.primary{background:var(--green);border-color:var(--green);color:#fff}.button[aria-disabled=true]{background:#e7ecef;color:#5b707d;pointer-events:none}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:#fff}.chip.ok{background:#eaf6ef;border-color:#bedbca;color:#176442}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:26px;margin:22px 0}.notice{border-left:4px solid #266e9e;padding:13px 17px;background:#edf4f8;color:#365668;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:8px;padding:18px;background:#fff}.card p{font-size:14px;color:var(--muted)}section{scroll-margin-top:20px;padding-top:16px}.heroimg,img,video{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}figure{margin:18px 0}figcaption,.small{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}.proof{border-top:4px solid var(--green)}.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.proof dl{margin:0}.proof dt{font-size:12px;color:var(--muted);margin-top:12px}.proof dd{margin:5px 0 12px;font-weight:650;line-height:1.45}.proof code{font-size:12px;overflow-wrap:anywhere;font-weight:400}.linklist{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.linklist a{font-size:14px}.checks{padding-left:20px;line-height:1.9}.status{font-size:14px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:34px;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.proof-grid{grid-template-columns:1fr}nav,.wrap{padding:20px}.hero{padding-top:32px}.panel{padding:20px}h1{letter-spacing:-1.2px}}
+@media(max-width:450px){.cards{grid-template-columns:1fr}.actions .button{width:100%;justify-content:center}.navlinks{gap:13px}}
+</style>
+<style>img{height:auto}</style>
+</head>
+<body>
+<header><nav><a class="brand" href="./">Everyware: Garbage Collector</a><div class="navlinks"><a href="#try">Workbench</a><a href="#walkthrough">Walkthrough</a><a href="#qnx">QNX evidence</a><a href="#source">Code & guides</a></div></nav></header>
+<main class="wrap">
+<div class="hero">
+<div class="eyebrow">Developer tooling & protocol lab</div>
+<h1>Watch a signal become a decision.</h1>
+<p class="lead">A virtual conveyor for exploring control states, device I/O and reporting. A running C controller exchanges real Modbus TCP data, while MQTT carries observations to a separate subscriber.</p>
+<div class="actions"><a id="launch" class="button primary" href="#try" aria-disabled="true">Public workbench deployment pending</a><a class="button" href="#walkthrough">Watch the recorded walkthrough</a><a class="button" href="https://github.com/wilisail/everyware">Open source</a></div>
+<div class="chips"><span class="chip">Equipment: simulated</span><span class="chip">Host runtime: Linux C + Python</span><span class="chip ok">QNX 8 controller cross-compile: verified</span><span class="chip">Runtime AI classifier: planned</span></div>
+<figure><img class="heroimg" src="assets/conveyor.webp" alt="Recorded conveyor view with the controller running, one plastic and three other items sorted, and ten waiting items." width="1527" height="841"><figcaption>Recorded host-workbench view. Item categories are preset inputs; the yellow photoeye detects presence. The equipment is virtual.</figcaption></figure>
+</div>
+
+<section id="try">
+<div class="panel">
+<h2>Try the interactive workbench</h2>
+<p id="deployStatus" class="status">The full public host is being configured. The source, recorded walkthrough and verified build records below are available independently.</p>
+<p>The interactive host runs the C controller, Python gateway/HMI, Modbus device and MQTT broker together. Only the HTTP interface is public; the protocol ports stay on the host's loopback interface.</p>
+<div class="notice">A free host can sleep between visits and has a usage allowance. This is one shared simulated line: controls affect the same trial, and counts/alarms reset when the process restarts.</div>
+<div class="actions"><a class="button" href="https://github.com/wilisail/everyware/blob/main/docs/public-hosting.md">Deploy your own Free copy / instructions</a></div>
+</div>
+</section>
+
+<section id="walkthrough">
+<h2>A small line with observable layers</h2>
+<div class="cards">
+<article class="card"><h3>C controller</h3><p>States, interlocks, edge detection and timers. Clearing a cause, resetting a fault and starting movement are separate operations.</p></article>
+<article class="card"><h3>Modbus TCP</h3><p>Read sensor registers, write device coils, and verify readback. Inspect matching TX/RX transaction IDs.</p></article>
+<article class="card"><h3>MQTT reports</h3><p>Publisher → broker → independent subscriber. Fresh status is separate from device communication and local control.</p></article>
+<article class="card"><h3>Guided tests</h3><p>Play, pause and inspect five lessons. Compare expected and observed results, then export the controller trace.</p></article>
+</div>
+<div class="panel">
+<h3>Captioned screenshot walkthrough</h3>
+<video controls preload="metadata" poster="assets/conveyor.webp" aria-label="Everyware protocol lab and recorded QNX build walkthrough"><source src="assets/everyware-protocol-lab-draft.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/everyware-protocol-lab-draft.mp4">Download the MP4</a>.</video>
+<p class="small">A screenshot walkthrough captured at different moments, with the reviewed QNX build result added. It is not continuous screen-recorded footage. Outage/recovery footage is still being collected.</p>
+</div>
+<div class="grid">
+<figure><img loading="lazy" src="assets/modbus-frames.webp" alt="Modbus TCP read and write requests paired with replies by transaction ID." width="1516" height="927"><figcaption>Actual observed Modbus-library frames in the host simulation. This view shows healthy exchanges.</figcaption></figure>
+<figure><img loading="lazy" src="assets/mqtt.webp" alt="Connected MQTT publisher and independent subscriber receiving fresh JSON status." width="1534" height="909"><figcaption>Received MQTT status and topic payloads. This frame shows normal, fresh reporting.</figcaption></figure>
+</div>
+</section>
+
+<section id="qnx">
+<div class="panel proof">
+<div class="eyebrow">Reviewed result / 11 December 2026</div>
+<h2>A real QNX target build, with its evidence.</h2>
+<p>The official QNX SDP 8 baseline was installed on a separate GitHub runner. The shared controller compiled and linked with real <code>qcc</code> for QNX 8 x86-64. All seven source/report/artifact checks passed.</p>
+<div class="proof-grid">
+<dl><dt>Selected compiler target</dt><dd>gcc_ntox86_64 / QNX 8 x86-64</dd><dt>Compiler report</dt><dd>GCC toolchain 12.2.0 / QNX target macro 800</dd><dt>Recorded source commit</dt><dd><code>4c02bcefa5c6fba5c970a63db71294c32507a1a8</code></dd></dl>
+<dl><dt>Build host and duration</dt><dd>Ubuntu 24.04 x86-64 / 2m 39s</dd><dt>Project binary SHA-256</dt><dd><code>767cfe65607b242eea03589b6b8328643187278e8cad5514ce0fa3067b0e2bdd</code></dd><dt>QNX OS execution</dt><dd>Not demonstrated. The interactive host runs Linux.</dd></dl>
+</div>
+<div class="linklist"><a href="https://github.com/wilisail/everyware/actions/runs/48762054325">Successful build #1</a><a href="https://github.com/wilisail/everyware/tree/main/docs/evidence/qnx-2026-12-11">Reviewed record</a><a href="evidence/qnx-2026-12-11/build-report.json">Build report JSON</a><a href="evidence/qnx-2026-12-11/evidence-check.json">Seven checks JSON</a></div>
+<p class="small">These are recorded project outputs for the displayed source, not a live target-runtime status. The precise SDP patch release was not separately captured or inferred from the compiler version.</p>
+</div>
+</section>
+
+<section id="source">
+<h2>Inspect, reproduce and extend</h2>
+<div class="grid">
+<div class="panel"><h3>Code and learning path</h3><p>C implements the control decisions. Python implements the Modbus gateway and MQTT clients/broker. HTML/JavaScript provide the HMI over HTTP. The Structured Text file is a reading comparison.</p><div class="linklist"><a href="https://github.com/wilisail/everyware">Source / MIT licence</a><a href="https://github.com/wilisail/everyware/blob/main/docs/guided-session.md">Guided workbook</a><a href="https://github.com/wilisail/everyware/blob/main/docs/qnx-remote-build.md">QNX build tutorial</a><a href="https://github.com/wilisail/everyware/blob/main/docs/submission/entry-fields.md">Submission copy</a></div></div>
+<div class="panel"><h3>Verified host deployment path</h3><ul class="checks"><li>79 local implementation tests passed.</li><li>The Docker image built successfully in GitHub Actions.</li><li>Sorting, MQTT loss/recovery and Modbus loss/recovery passed through HTTP inside the container.</li></ul><a href="https://github.com/wilisail/everyware/actions/runs/48782830224">Open the container validation run</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Everyware / control and protocol learning / AI-assisted development</span><span>Virtual equipment. Preset classes. No physical PLC or industrial safety validation.</span></div></footer>
+<script>
+(function(){
+"use strict";
+fetch("site-config.json",{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("Configuration unavailable");return response.json();}).then(function(config){
+ if(!config.live_demo_url)return;
+ var url=new URL(config.live_demo_url);
+ if(url.protocol!=="https:"||url.username||url.password)throw new Error("Invalid public workbench URL");
+ var link=document.getElementById("launch");
+ link.href=url.href;link.removeAttribute("aria-disabled");link.textContent="Launch interactive workbench";
+ link.target="_blank";link.rel="noopener";
+ document.getElementById("deployStatus").textContent="The public interactive workbench is available at "+url.hostname+". Open it to operate the real Linux host simulation.";
+}).catch(function(){/* Source and reviewed evidence remain available without live-host metadata. */});
+})();
+</script>
+</body>
+</html>
